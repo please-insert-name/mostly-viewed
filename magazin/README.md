@@ -2,7 +2,8 @@
 
 Monatsmagazin für digitale Kultur, gesetzt mit LuaLaTeX.
 
-- **Fertiges Heft, Fassung 2:** `Mostly-Viewed-Ausgabe-Zero-v2.pdf` (Ausgabe Zero, Dezember 2026, Schwerpunkt „Digital Art und KI“, 34 Seiten A4; erzählerisch neu geschriebene Beiträge)
+- **Fertiges Heft, Fassung 3:** `Mostly-Viewed-Ausgabe-Zero-v3.pdf` (36 Seiten; wie Fassung 2, zusätzlich mit einem Gespräch mit dem Auftraggeber)
+- **Fassung 2:** `Mostly-Viewed-Ausgabe-Zero-v2.pdf` (Ausgabe Zero, Dezember 2026, Schwerpunkt „Digital Art und KI“, 34 Seiten A4; erzählerisch neu geschriebene Beiträge)
 - **Fassung 1:** `Mostly-Viewed-Ausgabe-Zero.pdf` (unverändert aufbewahrt; die zugehörigen Texte liegen unter `redaktion/v1-texte/`)
 - **Satz:** `tex/ausgabe-zero.tex` (Heft), `tex/mostlyviewed.cls` (Dokumentklasse), `tex/seiten/` (Cover, Editorial, Inhalt, Zahlen, Werkstatt, Impressum, Rückseite), `tex/artikel/` (Beiträge)
 - **Bilder:** `bilder/` (generiert mit Higgsfield)
@@ -21,3 +22,7 @@ lualatex ausgabe-zero.tex && lualatex ausgabe-zero.tex
 ## Redaktioneller Ablauf
 
 Themenvorgabe → Recherche-Dossiers → Heftplan → Text → Faktencheck → Lektorat → Blattkritik (simuliertes Leserpanel) → Neufassung → erneuter Faktenabgleich → Schlusskorrektur → Bild → Satz → Schlussredaktion am PDF → Freigabe durch den Herausgeber. Details stehen im Heft unter „Werkstatt“.
+
+## Private Demo-Ausgabe
+
+Der Ordner `privat/` ist von Git ausgenommen. Dort liegt eine Sonderausgabe mit Abbildungen der besprochenen Werke (fremde Rechte) und Kontaktangaben. Sie wird über neutrale Haken in der Klasse eingebunden (`\mvprivatmodus`) und gehört nicht in dieses öffentliche Repository.

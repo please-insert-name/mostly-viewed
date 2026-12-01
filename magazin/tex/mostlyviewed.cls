@@ -358,7 +358,7 @@
 \providecommand{\mvprivatfuss}{}
 \providecommand{\mvcoverextra}{}
 \providecommand{\mvrueckkanal}{}
-\providecommand{\mvinterview}{}
+\providecommand{\mvgespraechvor}{}
 \providecommand{\mvnachweise}{}
 \providecommand{\mvillustrationshinweis}{Sie zeigen keine realen Kunstwerke, Personen oder Orte.}
 \providecommand{\mvbildzusatz}{Die besprochenen Kunstwerke selbst zeigen wir nicht; alle Bilder sind eigene Illustrationen.}

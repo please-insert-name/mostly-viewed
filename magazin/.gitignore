@@ -9,3 +9,6 @@ tex/test/
 tex/cover-test.*
 tex/ausgabe-zero.pdf
 *.log
+
+# Private Demo-Ausgabe (fremde Werkabbildungen, Kontaktdaten): nie ins öffentliche Repository
+privat/

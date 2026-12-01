@@ -83,6 +83,7 @@
      {\fontsize{6.6pt}{8pt}\selectfont\color{mvink}\mvlabel{\mvrubrikname}}}%
   \fancyfoot[LE]{{\fontsize{11pt}{11pt}\mvdisplay\selectfont\thepage}\hspace{3mm}%
      {\fontsize{6.2pt}{8pt}\selectfont\color{mvgrey}\mvlabel{Mostly Viewed · \mvissue}}}%
+  \fancyfoot[C]{\mvprivatfuss}%
   \fancyfoot[RO]{{\fontsize{6.2pt}{8pt}\selectfont\color{mvgrey}\mvlabel{\mvmonth}}\hspace{3mm}%
      {\fontsize{11pt}{11pt}\mvdisplay\selectfont\thepage}}%
 }
@@ -93,6 +94,7 @@
      {\fontsize{6.6pt}{8pt}\selectfont\color{mvpaper}\mvlabel{\mvrubrikname}}}%
   \fancyfoot[LE]{{\color{mvpaper}\fontsize{11pt}{11pt}\mvdisplay\selectfont\thepage}\hspace{3mm}%
      {\fontsize{6.2pt}{8pt}\selectfont\color{mvline}\mvlabel{Mostly Viewed · \mvissue}}}%
+  \fancyfoot[C]{\mvprivatfuss}%
   \fancyfoot[RO]{{\fontsize{6.2pt}{8pt}\selectfont\color{mvline}\mvlabel{\mvmonth}}\hspace{3mm}%
      {\color{mvpaper}\fontsize{11pt}{11pt}\mvdisplay\selectfont\thepage}}%
 }
@@ -246,6 +248,7 @@
   \begin{minipage}[t]{\dimexpr\linewidth-15mm\relax}\vspace{0pt}\raggedright
     {\fontsize{15.5pt}{16.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}%
     \mvmetazeile{#3}\end{minipage}\par\vspace{3mm}%
+  \ifcsname mvwb@#1\endcsname\csname mvwb@#1\endcsname\fi
   {\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}#4\par}\vspace{2.6mm}%
   {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvline}\mvlabel{Ihr Urteil}\hspace{2.5mm}\mvkreuz\hspace{1.2mm}\mvlabel{Kunst}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{Kann weg}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{Unentschieden}\par}\vspace{3.2mm}%
   {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvurt}\mvlabel{Unser Urteil}\par}\vspace{1.6mm}%
@@ -349,4 +352,18 @@
 
 \setlist{leftmargin=1.2em,itemsep=0.5mm,topsep=1mm,parsep=0pt}
 \urlstyle{same}
+% ---------------------------------------------------------------- Haken fuer Sonderausgaben
+\providecommand{\mvprivatfuss}{}
+\providecommand{\mvcoverextra}{}
+\providecommand{\mvrueckkanal}{}
+\providecommand{\mvinterview}{}
+\providecommand{\mvnachweise}{}
+\providecommand{\mvillustrationshinweis}{Sie zeigen keine realen Kunstwerke, Personen oder Orte.}
+\providecommand{\mvbildzusatz}{Die besprochenen Kunstwerke selbst zeigen wir nicht; alle Bilder sind eigene Illustrationen.}
+\providecommand{\mvtitelschluss}{\restbild[0.667\textwidth]{klappe.jpg}{Bei Philip K. Dick hält, wer sich kein echtes Tier leisten kann, ein elektrisches. Was im Inneren vorgeht, sieht man auch mit offener Klappe nicht.}}
+\providecommand{\mvherausgeber}{Der Herausgeber von Mostly Viewed. Name und Anschrift werden vor einer Veröffentlichung an dieser Stelle ergänzt.}
+\newcommand{\werkbildfuer}[4][52mm]{\expandafter\gdef\csname mvwb@#2\endcsname{%
+  \noindent\cropbild{\linewidth}{#1}{#3}\par\vspace{1.2mm}%
+  {\noindent\raggedright\fontsize{5.6pt}{7.4pt}\mvmed\selectfont\color{mvline}#4\par}\vspace{3mm}}}
+\ifdefined\mvprivatmodus\input{../privat/overlay.tex}\fi
 \endinput

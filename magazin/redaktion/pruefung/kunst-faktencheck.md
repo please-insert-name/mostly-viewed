@@ -116,7 +116,7 @@ Legende: OK = bestätigt; KORR = korrigiert (siehe Änderungsliste); N/B = nicht
 
 ## Änderungsliste (alt → neu)
 
-Siehe Tabelle (Ergebnis „KORR“ / „N/B“) und die Abschlussmeldung. Wortzahlen nach Korrektur: 01: 149, 02: 127, 03: 135, 04: 127, 05: 123, 06: 120, 07: 146, 08: 125, 09: 126, 10: 148.
+Siehe Tabelle (Ergebnis „KORR“ / „N/B“) und die Abschlussmeldung. Wortzahlen nach Korrektur: 01: 149, 02: 127, 03: 135, 04: 127, 05: 123, 06: 120, 07: 146, 08: 125, 09: 126, 10: 150.
 
 ## Nicht am Original geprüft (Restrisiko)
 

@@ -324,6 +324,11 @@
 
 \newcommand{\servicevorspann}{\begingroup\setcounter{DefaultLines}{3}\fontsize{11.4pt}{15.8pt}\selectfont\rightskip=58mm\relax}
 
+
+% Bild, das den Rest der Seite fuellt: \restbild{datei}{unterschrift}
+\newcommand{\restbild}[2]{\par\vspace{5mm}\dimen0=\dimexpr\pagegoal-\pagetotal-24mm\relax
+  \ifdim\dimen0>45mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#1}\par\bildunterschrift{#2}\fi}
+
 % Dreispaltiger Fliesstext
 \newenvironment{fliess}[1][3]{\begin{multicols}{#1}}{\end{multicols}}
 

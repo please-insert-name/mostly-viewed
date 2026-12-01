@@ -3,7 +3,7 @@
 Format je Eintrag: Zahl | Erklärung (max. 110 Zeichen) | Quelle (Kurzform) | URL
 
 1. **> 50 %**
-   - Erklärung: KI-Tracks an den täglichen Neuuploads bei Deezer im Juni 2026; an den Streams nur 1 bis 3 %.
+   - Erklärung: KI-Tracks an den Neuuploads bei Deezer, Höchststand Juni 2026; an den Streams nur 1 bis 3 %.
    - Quelle: Deezer, 21.7.2026
    - URL: https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/
 
@@ -33,7 +33,7 @@ Format je Eintrag: Zahl | Erklärung (max. 110 Zeichen) | Quelle (Kurzform) | UR
    - URL: https://www.bitkom.org/index%2Ephp/Presse/Presseinformation/KI-in-Buechern-Uebersetzerin-ja-Autorin-nein
 
 7. **1 Mio. $ pro Tag**
-   - Erklärung: Rechenkosten der Sora-App laut TNW (Bloomberg-Bezug, nicht offiziell bestätigt).
+   - Erklärung: Rechenkosten der Sora-App laut TNW; offiziell nicht bestätigt.
    - Quelle: TNW, 2026
    - URL: https://thenextweb.com/news/critterz-misses-cannes-openai-sora-shutdown
 

@@ -53,3 +53,28 @@ Status laut Dossier: [V] = Quelle abgerufen und gelesen, [S] = nur sekundär bel
 36. Dreksler, Caviola, Chalmers, Sebo u.a.: 582 KI-Forschende, 825 repräsentative US-Erwachsene; beide halten Erleben heute für unwahrscheinlich, bis Ende des Jahrhunderts „more likely than not“. [V, nur Abstract] https://arxiv.org/abs/2506.11945
 37. Höhere Werte bei anderem Fragewortlaut nur über Zweitquellen („Spanne ca. 10 % bis über 60 %“; 67-%-Zahl [?], im Text nicht genannt). [Dossier 02, Abschnitt 3; nicht verifiziert] https://theconsciousness.ai/posts/chi-2026-mind-machine-academics-ai-consciousness-survey/
 38. Dicks Pointe: Empathie markiert die Grenze, nicht der Traum (Brücke laut Dossier). [Dossier 02, Abschnitt 1; Quelle siehe 4]
+
+## Nachträge aus der Faktenprüfung (1.12.2026)
+39. Nature-Kommentar im Original (nur Anfangsabsatz, Titel, Autoren, Datum 19.10.2026, Nature 658, 866–868; Volltext hinter Bezahlschranke): https://www.nature.com/articles/d41586-026-03313-7 [V, Abstract]. Gegenstand zu Nr. 11.
+40. Weitere Berichte zum Nature-Kommentar (Anthropic ausdrücklich genannt, False Positives wahrscheinlicher als False Negatives): https://aiweekly.co/alerts/seth-block-and-tononi-push-back-on-ai-consciousness-claims ; Substack mit wörtlichem Nature-Satz „false positives are much more likely …“: https://thesignalfront.substack.com/p/about-natures-three-reasons-against [S]
+41. Digital Consciousness Model, Autoren (Shiller, Duffy, Muñoz Morán, Moret, Percy, Clatterbuck; Rethink Priorities u. a.), v3 vom 25.9.2026, Zahlen unverändert, 13 „stances“: https://arxiv.org/abs/2601.17060 ; https://arxiv.org/html/2601.17060v3 [V]
+42. Chandaria et al., 14 Autoren, darunter Anil Seth; Spanne gilt für „illustrative assessments“ heutiger LLMs: https://arxiv.org/abs/2609.35618 [V, Abstract]
+43. Rubin et al.: 98,3 % / 11,1 % gelten für einen Trainingsstand (8,4 Mrd. Tokens); Basis-Checkpoint 99,1 % / 89,6 %: https://arxiv.org/abs/2611.15267 [V, Abstract]
+44. Anthropic-Constitution im Original: https://www.anthropic.com/constitution ; https://www.anthropic.com/news/claude-new-constitution (22.1.2026) [V]
+45. Suleyman: Funktion CEO of Microsoft AI, Offenlegung eigener Position, „false equivalence“ [V] Project Syndicate (Link Nr. 12)
+46. Metzinger, Artikeldaten (J. of Artificial Intelligence and Consciousness 8(1), 43–66, 2021) und Abstract „Until 2050 …“: https://stafforini.com/works/metzinger-2021-artificial-suffering-argument/ [V, Abstract]; „Explosion negativer Phänomenologie“ nicht belegt, gestrichen. Funktion: https://en.wikipedia.org/wiki/Thomas_Metzinger
+47. Seth, Biological Naturalism (BBS, online 21.4.2025): https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/conscious-artificial-intelligence-and-biological-naturalism/C9912A5BE9D806012E3C8B3AF612E39A [V, Abstract]
+48. Chalmers, „Invited lecture at NeurIPS, November 28, 2022“; Abstract zu Nachfolgern: https://arxiv.org/abs/2303.07103 [V]
+49. Birch, Buchdaten (voller Titel, OUP 2024): https://researchonline.lse.ac.uk/id/eprint/126246 [V]
+50. Sebo (NYU): https://en.wikipedia.org/wiki/Jeff_Sebo ; Long/Butlin (Eleos AI Research): Kommentatorenliste in https://www.anthropic.com/research/global-workspace [V]
+51. DeepDream-Namensgeschichte: Blogpost 18.6.2015 „Inceptionism“ (ohne Namen DeepDream), Code-Post „DeepDream – a code example for visualizing Neural Networks“ 1.7.2015: https://research.google/blog/deepdream-a-code-example-for-visualizing-neural-networks/ [V]
+52. Ha & Schmidhuber, „hallucinated dream“, „Cheating the World Model“, Temperatur τ: https://arxiv.org/abs/1803.10122 ; https://worldmodels.github.io/ [V]
+53. Dreamer: Nature 640, 647–653, 2.4.2025, „first algorithm … diamonds“: https://pmc.ncbi.nlm.nih.gov/articles/PMC12003158/ [V]
+54. Genie 3 (5.8.2025, 24 fps, 720p, „a few minutes“, „limited research preview“): https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/ [V]
+55. OpenAI-Halluzinationsbeitrag: „persist partly because …“, 1 aus 365: https://openai.com/index/why-language-models-hallucinate/ [V]
+56. Anadol: 138.151 Bilder, StyleGAN2 ADA laut Künstlerstudio: https://refikanadol.com/works/unsupervised/ ; Laufzeit 19.11.2022–15.4.2023 und Lossin-Zitat „carbon-intensive screensaver“: https://www.e-flux.com/criticism/527236/refik-anadol-s-unsupervised [V] (MoMA-Seite 403)
+57. Huyghe (3.10.2018–10.2.2019), Cheng BOB (6.3.–22.4.2018), Lek AIDOL (83 min, Diva-Comeback 2065) an den Originalseiten [V], URLs wie Nr. 32–34
+58. Carneades verweist auf Studie von 2024 (n = 300, Skala 1–100) mit höheren Werten; 67-%-Zahl bewusst nicht übernommen: https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious [V]
+59. Scientific American, 23.7.2025 (Lindsey „right now“, Batson, Chalmers): https://www.scientificamerican.com/article/can-a-chatbot-be-conscious-inside-anthropics-interpretability-research-on/ [V]
+60. Anthropic, Gespräche beenden: Opus 4/4.1, Consumer-Chats, letztes Mittel, 15.8.2025: https://www.anthropic.com/research/end-subset-conversations [V]
+61. Nature-Korrespondenz (Kwak, 24.11.2026, Nature 659, 1180), „The science on AI consciousness must acknowledge uncertainty“: nur Titel gesehen, nicht gelesen, nicht verwendet.

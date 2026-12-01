@@ -7,3 +7,5 @@
 *.synctex.gz
 tex/test/
 tex/cover-test.*
+tex/ausgabe-zero.pdf
+*.log

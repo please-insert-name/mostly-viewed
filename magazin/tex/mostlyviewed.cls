@@ -175,8 +175,9 @@
   \ifcsname mvbild@\arabic{mvzw}\endcsname\csname mvbild@\arabic{mvzw}\endcsname
     \global\expandafter\let\csname mvbild@\arabic{mvzw}\endcsname\undefined\fi
   \vspace{5.2mm plus 1mm minus .5mm}%
+  \vskip 0pt plus 22mm\penalty-150\vskip 0pt plus -22mm
   {\noindent\raggedright\fontsize{12.2pt}{13.6pt}\mvdisplaybold\selectfont #1\par}%
-  \vspace{1.9mm}\nopagebreak\noindent\ignorespaces}
+  \nopagebreak\vspace{1.9mm}\nopagebreak\noindent\ignorespaces}
 
 % Zitat (in Spalte)
 \newcommand{\zitat}[2][]{\par\vspace{5mm plus 1mm}%
@@ -316,18 +317,29 @@
 
 
 % --- Zahlen des Monats
-\newcommand{\zahl}[3]{\begin{minipage}[t][58mm][t]{0.46\textwidth}\setlength{\parindent}{0pt}\raggedright
+\newcommand{\zahl}[3]{\begin{minipage}[t][84mm][t]{0.46\textwidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
-  {\fontsize{50pt}{50pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{3.5mm}%
-  {\fontsize{12.5pt}{16pt}\mvserifdisplay\itshape\selectfont #2\par}\vspace{2.5mm}%
+  {\fontsize{46pt}{46pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{4.5mm}%
+  {\fontsize{14.5pt}{19pt}\mvserifdisplay\itshape\selectfont #2\par}\vspace{3mm}%
   {\colorlet{mvmeta}{mvline}\mvmetazeile{#3}}\end{minipage}}
 
 \newcommand{\servicevorspann}{\begingroup\setcounter{DefaultLines}{3}\fontsize{11.4pt}{15.8pt}\selectfont\rightskip=58mm\relax}
 
 
-% Bild, das den Rest der Seite fuellt: \restbild{datei}{unterschrift}
-\newcommand{\restbild}[2]{\par\vspace{5mm}\dimen0=\dimexpr\pagegoal-\pagetotal-24mm\relax
-  \ifdim\dimen0>45mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#1}\par\bildunterschrift{#2}\fi}
+% Bild, das den Rest der Seite fuellt: \restbild[maxhoehe]{datei}{unterschrift}
+\newcommand{\restbild}[3][400mm]{\par\vspace{5mm}\dimen0=\dimexpr\pagegoal-\pagetotal-24mm\relax
+  \ifdim\dimen0>\dimexpr#1\relax\dimen0=\dimexpr#1\relax\fi
+  \ifdim\dimen0>45mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#2}\par\bildunterschrift{#3}\fi}
+
+% Kasten ueber volle Breite mit nebeneinander stehenden Punkten
+\newenvironment{breitkasten}[1]{\par\vspace{6mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
+  left=6mm,right=6mm,top=5.5mm,bottom=6mm,before skip=0mm,after skip=0mm,fontupper=\fontsize{8.2pt}{11.6pt}\sffamily\selectfont]
+  \setlength{\parindent}{0pt}{\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{#1}}\par\vspace{3.5mm}}{\end{tcolorbox}\par}
+\newenvironment{hellbreitkasten}[1]{\par\vspace{6mm}\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=mvink,coltext=mvink,boxrule=0pt,toprule=2.2pt,arc=0pt,
+  left=6mm,right=6mm,top=5.5mm,bottom=6mm,before skip=0mm,after skip=0mm,fontupper=\fontsize{8.2pt}{11.6pt}\sffamily\selectfont]
+  \setlength{\parindent}{0pt}{\fontsize{6.6pt}{8pt}\selectfont\color{mvink}\mvlabel{#1}}\par\vspace{3.5mm}}{\end{tcolorbox}\par}
+\newcommand{\kspalte}[2]{\begin{minipage}[t]{#1}\raggedright #2\end{minipage}}
+
 
 % Dreispaltiger Fliesstext
 \newenvironment{fliess}[1][3]{\begin{multicols}{#1}}{\end{multicols}}

@@ -1,0 +1,76 @@
+% Mostly Viewed -- Ausgabe Zero (Dezember 2026)
+\documentclass{mostlyviewed}
+\graphicspath{{../bilder/}}
+\hypersetup{pdftitle={Mostly Viewed – Ausgabe Zero},pdfauthor={Mostly Viewed},pdfsubject={Schwerpunkt: Digital Art und KI}}
+\begin{document}
+\input{seiten/cover}
+\input{seiten/editorial}
+\input{seiten/inhalt}
+
+% ============================================================ Titel
+\rubrik{Titel · KI und Bewusstsein}{mvlime}\label{titel}
+\aufmacher{schaf-schlaf.jpg}{Titel}{Träumt sie?}{Ein Huhn erreicht 0,47, ein Sprachmodell 0,08: Forschende rechnen neuerdings mit Bewusstsein. Über eine Frage, die niemand entscheiden kann, und die Kunst, die sie besser stellt als jedes Labor.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}
+\hell\rubrik{Titel · KI und Bewusstsein}{mvviolet}
+\zwischenreset
+\bildbei{2}{huhn.jpg}{96mm}{0,47 zu 0,006: Im „Digital Consciousness Model“ liegt das Huhn weit vor dem Chatprogramm ELIZA aus den Sechzigern. Illustration, kein Versuchsaufbau.}
+\bildbei{4}{spiegel.jpg}{96mm}{Selbstauskunft mit Vorbehalt: Was ein Sprachmodell über sein Inneres sagt, muss mit seinem Inneren wenig zu tun haben.}
+\begin{fliess}
+\input{artikel/bewusstsein}
+\end{fliess}
+\input{seiten/eigenesache}
+
+% ============================================================ Zahlen
+\input{seiten/zahlen}
+
+% ============================================================ Report
+\rubrik{Report · Kulturbetrieb}{mvred}\label{report}
+\aufmacher{rahmen.jpg}{Report}{Die große Rück\-verhandlung}{Gericht, Synchronstudio, Streamingdienst: 2026 holt der Kulturbetrieb die KI-Branche an den Verhandlungstisch. Es entscheiden nicht die Modelle, sondern Geld, Zustimmung und Kennzeichnung.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}
+\hell\rubrik{Report · Kulturbetrieb}{mvred}
+\zwischenreset
+\bildbei{2}{mikro.jpg}{96mm}{Wem gehört eine Stimme? Im deutschen Synchrongeschäft wird die Frage gerade vor Behörden verhandelt.}
+\bildbei{4}{flut.jpg}{96mm}{Mehr als die Hälfte der täglichen Neuuploads bei Deezer war im Juni 2026 KI-generiert. Gehört wird davon wenig.}
+\begin{fliess}
+\input{artikel/kulturbetrieb}
+\end{fliess}
+
+% ============================================================ Ist das Kunst?
+\rubrik{Urteil · Ist das Kunst?}{mvlime}\label{kunst}
+\aufmacher{tonne.jpg}{Zehn Werke, zehn Urteile}{Ist das Kunst?}{Ein KI-Porträt brachte 432.500 Dollar, eine KI-Schauspielerin die Gewerkschaft gegen sich auf. Wir verteilen drei Schilder: Kunst, Kann weg, Unentschieden. Widerspruch ausdrücklich erlaubt.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}
+\dunkel\rubrik{Urteil · Ist das Kunst?}{mvlime}\colorlet{mvmeta}{mvline}
+\begin{fliess}[2]
+\input{artikel/kunst}
+\end{fliess}
+\colorlet{mvmeta}{mvgrey}
+
+% ============================================================ Preprint
+\hell\rubrik{Preprint · Neues von arXiv}{mvviolet}\label{preprint}
+\noindent\begin{minipage}[b]{0.52\textwidth}
+\kopf{Preprint}{Frisch vom Server}{Was die Forschung im Herbst 2026 über KI, Kunst und Kreativität hochgeladen hat – gelesen, sortiert, übersetzt.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{62mm}{papier.jpg}\vspace{7mm}\end{minipage}
+\servicevorspann
+\input{artikel/preprint}
+\end{multicols}
+
+% ============================================================ Repo-Schau
+\hell\rubrik{Repo-Schau · Neues von GitHub}{mvcyan}\label{repos}
+\noindent\begin{minipage}[b]{0.52\textwidth}
+\kopf{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf GitHub, mit denen sich malen, plotten, patchen und live coden lässt.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{62mm}{plotter.jpg}\vspace{7mm}\end{minipage}
+\servicevorspann
+\input{artikel/repos}
+\end{multicols}
+
+% ============================================================ Kalender
+\hell\rubrik{Kalender 2027}{mvred}\label{kalender}
+\input{seiten/kalenderkopf}
+\begin{multicols}{2}
+\input{artikel/kalender}
+\end{multicols}
+
+% ============================================================ Werkstatt, Impressum
+\input{seiten/werkstatt}
+\input{seiten/impressum}
+\input{seiten/rueckseite}
+\end{document}

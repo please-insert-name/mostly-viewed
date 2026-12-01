@@ -1,0 +1,103 @@
+# Recherche-Dossier 01: Wie verändert KI den digitalen Kulturbetrieb?
+
+Mostly Viewed, Ausgabe Zero (Dezember 2026), Schwerpunkt "Digital Art und KI". Recherchestand: 1.12.2026.
+
+**Lesehinweise.** Nur Fakten mit Quelle. Gelesen = Seite per Abruf geprüft (L). Nur Suchsnippet = nur über Suchzusammenfassung gesehen, vor Druck gegenprüfen (S). "NICHT VERIFIZIERT" heißt: nicht belegt, nicht verwenden. Wörtliche Zitate nur, wo ich sie in der Quelle gelesen habe.
+
+---
+
+## 1. Recht und Gerichte (stärkster Strang, mit DACH-Schwerpunkt)
+
+**GEMA v. OpenAI (LG München I).** Urteil am 11.11.2025, Az. 42 O 14139/24. Neun Songtexte. Das Gericht sah Urheberrechtsverletzung durch Memorisierung in den Modellen und Wiedergabe in den Outputs. Es verhängte Unterlassung, Schadensersatz und Auskunft. Nicht rechtskräftig. Dass Berufung eingelegt wurde, ist nicht belegt. Vorsitzende Richterin Elke Schwager: "dann erwerben Sie sie und nutzen nicht das Eigentum anderer." (L) https://www.lto.de/recht/nachrichten/n/42o1413924-lg-muenchen-i-gema-openai-chatgpt-songtexte-ki
+
+**GEMA v. Suno (LG München I).** Urteil am 31.7.2026, Az. 42 O 763/25, den Klagen wurde "überwiegend stattgegeben". Nicht rechtskräftig. Laut Pressemitteilung des Gerichts: Trainingsdaten sind in den Suno-Modellen v3.5 und v4 memorisiert, die auf Servern in Deutschland liegen. Das ist Vervielfältigung, nicht von der TDM-Schranke (§ 44b UrhG) gedeckt. Die Outputs rechnet das Gericht Suno zu, nicht den Nutzern. Bereits das Angebot des Generators verletzt das Recht der öffentlichen Wiedergabe. Das Gericht bejahte internationale Zuständigkeit auch für das US-Training und sah dort keine Fair Use, wobei es *Bartz* und *Kadrey* ausdrücklich abgrenzte. Sechs Werke: "Atemlos durch die Nacht", "Rasputin", "Big in Japan", "Forever Young", Refrain "Mambo No. 5", "Daddy Cool". Die Schadenshöhe ist offen. (L, nur Pressemitteilung, nicht das Volltexturteil) https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php
+Suno widerspricht laut Suchzusammenfassung (S, Reaktion nicht selbst gelesen).
+
+**Getty v. Stability AI (England).** Die High Court-Entscheidung stammt vom November 2025 (exaktes Tagesdatum nicht gelesen). Getty verlor den Hauptanspruch (sekundäre Verletzung), gewann nur einen engen Markenpunkt (Wasserzeichen). Getty darf in vollem Umfang in Berufung gehen. Die Berufungsverhandlung lief im November 2026. Laut BCLP (Notiz vom 17.11.2026) ist ein schriftliches Urteil erst im Frühjahr/Sommer 2027 zu erwarten, was eine Schätzung einer Kanzlei ist. (S) https://cms.law/en/gbr/legal-updates/getty-images-v-stability-ai-permission-to-appeal-sought-by-getty-images-at-consequentials-hearing und https://www.bclplaw.com/en-US/events-insights-news/key-ai-appeal-court-hearing-getty-v-stability-ai-flags-ai-model-training-and-use-conflicts-and-uk-v-eu-v-us-differences.html
+
+**Bartz v. Anthropic (USA).** Endgültige Genehmigung am 20.7.2026 durch Richterin Araceli Martínez-Olguín (N.D. Cal.): 1,5 Mrd. US-Dollar, rund 3.000 Dollar pro Werk, etwa 500.000 Titel. Die Anwaltshonorare wurden auf mehr als 101 Mio. Dollar gekürzt (beantragt: 187,5 Mio.). Das Fair-Use-Urteil von Richter Alsup (Juni 2025) bleibt: Training mit legal erworbenen Büchern Fair Use, Piraterie-Downloads nicht. Ein Vergleich schafft keinen Präzedenzfall. (L für Datum, Betrag, ca. 3.000 Dollar: https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/ und https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved; Honorar 101 Mio. nur S: Jurist/Bloomberg-Law-Treffer)
+
+**Thaler v. Perlmutter.** Der Supreme Court lehnte die Annahme am 2.3.2026 ab (No. 25-449). Damit gilt die Entscheidung des D.C. Circuit weiter: Urheberschutz braucht menschliche Autorenschaft. Offen bleibt, wie viel menschlicher Beitrag nötig ist. (S) https://www.mayerbrown.com/en/insights/publications/2026/03/supreme-court-denies-review-in-ai-authorship-case
+
+**Disney/Universal/Warner Bros. v. Midjourney (USA).** Klage seit Juni 2025. Mitte Juni 2026 lehnte das Gericht Midjourneys Antrag ab, die Studios müssten ihre eigene KI-Nutzung offenlegen. Midjourney beantragte Überprüfung. Laut Midjourney-Schriftsatz vom 29.6.2026 wäre Studio-Training mit Dritt-Werken "powerful evidence that the relevant industry considers such conduct to be fair use." Kein Urteil, kein Vergleich gefunden. (L) https://www.theartnewspaper.com/2026/07/09/midjourney-demands-hollywood-AI-secrets
+
+**EU AI Act, Art. 50.** Transparenz- und Kennzeichnungspflichten gelten seit 2.8.2026. Bestandssysteme haben für die maschinenlesbare Markierung bis 2.12.2026. Bußgeld bis 15 Mio. Euro oder 3 % des Jahresumsatzes. Die Bundesnetzagentur ist Aufsicht. Der "Digital Omnibus" (VO (EU) 2026/1744) verschob nur die Hochrisiko-Pflichten. Der finale freiwillige Code of Practice zur Kennzeichnung erschien am 10.6.2026. (L, aber Beratungsseite, Sekundärquelle; Primärtext prüfen) https://www.ki-weiterbildungszentrum.de/eu-ai-act-pflichten-2026/ ; Code: (S) https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content
+
+**US Copyright Office, Teil 3 (Training).** Pre-Publication-Fassung im Mai 2025, Chefin Shira Perlmutter wurde am Folgetag entlassen. Ob Teil 3 final veröffentlicht wurde, ist NICHT VERIFIZIERT. (S) https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf
+
+## 2. Lizenzdeals, Musik, Streaming
+
+**Suno und Udio.** Universal einigte sich am 29.10.2025 mit Udio, Warner folgte etwa eine Woche später. Warner und Suno einigten sich im November 2025, Suno kauft Songkick von Warner. Warner-Künstler können einer Nutzung ihrer Namen und Stimmen zustimmen (Opt-in). Suno plant 2026 lizenzierte Modelle. Universal und Sony verklagen Suno nach den gefundenen Quellen weiter. Ein späterer Deal ist NICHT VERIFIZIERT. (S) https://www.musicbusinessworldwide.com/warner-music-group-settles-with-suno-strikes-first-of-its-kind-deal-with-ai-song-generator/
+Udio schaltete Downloads am 29.10.2025 ab. Ein 48-Stunden-Fenster lief vom 3. bis 5.11.2025. Die Songs liegen in einem "walled garden". (S) https://www.digitalmusicnews.com/2025/10/31/udio-downloads-disabled-umg-deal/
+Suno sammelte am 19.11.2025 250 Mio. Dollar bei 2,45 Mrd. Dollar Bewertung ein, mit rund 200 Mio. Dollar Jahresumsatz. (S) https://techcrunch.com/2025/11/19/legally-embattled-ai-music-startup-suno-raises-at-2-45b-valuation-on-200m-revenue/
+
+**Deezer.** Am 21.7.2026 meldete Deezer: Im Juni 2026 lagen KI-Tracks erstmals bei mehr als 50 % der täglichen Neuuploads, nahezu 90.000 vollständig KI-generierte Tracks pro Tag (die Pressemitteilung nennt die Zahl widersprüchlich auch als "Monatsdurchschnitt"). Am Streaming-Volumen machen sie nur 1 bis 3 % aus. 2025 waren bis zu 85 % der Streams voll-KI-generierter Tracks betrügerisch (Gesamtkatalog: 8 %). 13,4 Mio. KI-Tracks wurden 2025 erkannt. Erkennungsrate laut Deezer 99,8 %. Verlauf: April 2026 44 % (75.000 pro Tag), Januar 2026 39 % (60.000), Januar 2025 rund 10.000 bzw. 10 %. (L: https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/ ; Verlaufszahlen S: https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/)
+
+**Charts.** Breaking Rust ("Walk My Walk") stand im November 2025 an der Spitze der Billboard Country Digital Song Sales. Xania Monet debütierte als erster bekannter KI-Act in einer Billboard-Airplay-Chart (Adult R&B Airplay, Platz 30). Eine Genre-Download-Chart ist mit rund 2.000 verkauften Downloads zu gewinnen. (S) https://www.billboard.com/pro/ai-music-artists-charts-popular/ . Zu deutschen Offiziellen Charts: NICHT VERIFIZIERT, nichts gefunden.
+
+**Bandcamp.** Am 13.1.2026 verbot Bandcamp Musik, die "wholly or in substantial part" von KI erzeugt ist, und KI-Nachahmung anderer Künstler:innen oder Stile. "Substantial" ist nicht definiert. (L) https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/
+
+**CISAC/PMP-Studie (Dezember 2024, Prognose, keine Messung).** Bis 2028 24 % der Musik- und 21 % der Audiovisual-Einnahmen von Kreativen gefährdet, kumuliert 22 Mrd. Euro in fünf Jahren. (S) https://www.cisac.org/cisacpmp-strategy-ai-study
+
+## 3. Film, Video, Games, Literatur
+
+**Sora ist tot.** OpenAI kündigte am 24.3.2026 das Aus an. Web/App gingen am 26.4. offline, die API soll am 24.9. folgen. Die App hatte laut TNW rund 1 Mio. Nutzer im Peak und kostete etwa 1 Mio. Dollar Rechenleistung pro Tag. Disney, im Dezember 2025 mit 1 Mrd. Dollar Beteiligung und Lizenz für über 200 Figuren angekündigt, stieg aus. Laut Reuters (S) war noch kein Geld geflossen. (L: https://thenextweb.com/news/critterz-misses-cannes-openai-sora-shutdown ; Dealdetails S: https://www.axios.com/2025/12/11/openai-disney-sora ; Shutdown S: https://www.bloomberg.com/news/articles/2026-03-24/openai-plans-to-discontinue-support-for-sora-ai-video-generator). Hypebeast berichtete abweichend, die App bleibe bestehen. Die Mehrzahl der Quellen widerspricht.
+Folge: Der OpenAI-gestützte KI-Animationsfilm "Critterz" (Budget unter 30 Mio. Dollar) verpasste die Cannes-Festivalpremiere, lief nur im Markt, nächstes Fenster Cannes 2027. (L, gleiche TNW-Quelle)
+
+**Festivals.** Tribeca zeigte am 10.6.2026 "Dreams of Violets" (Ash Koosha, 75 Min., vollständig KI-generiert) als ersten solchen Spielfilm bei einem großen Festival. Kritiken gemischt bis scharf ablehnend (TheWrap: ungleichmäßig, aber ungewöhnlich; AV Club: "terrible mistake" sinngemäß, nicht wörtlich geprüft). (S) https://www.thewrap.com/creative-content/movies/dreams-of-violets-review-ai-movie/ . Cannes nahm KI-Filme laut einer Quelle nicht in den Wettbewerb, Higgsfield zeigte "Hell Grind" im Marché. (S) https://www.tubefilter.com/2026/05/26/cannes-film-festival-generative-ai-bytedance-seedance-hell-grind/
+
+**Hollywood-Tarife.** SAG-AFTRA und AMPTP einigten sich am 2.5.2026 vorläufig. KI-Details nicht gelesen, Ratifizierung NICHT VERIFIZIERT. Der WGA-Abschluss läuft vier Jahre, mit 321 Mio. Dollar für den Gesundheitsfonds (S). (L für Datum: https://www.nbcnewyork.com/entertainment/entertainment-news/sag-aftra-amptp-tentative-agreement/6497734/) "Tilly Norwood" (Eline Van der Velden) löste im Herbst 2025 Proteste aus. (S) https://fortune.com/2025/10/01/tilly-norwood-ai-actress-backlash-hollywood-eline-van-der-velden-sag-aftra/
+
+**Games.** GDC-Umfrage (November 2026, über 2.600 Befragte, 69 Länder): 40 % nutzen generative KI im Job (Vorjahr 36 %), 27 % der AAA-Beschäftigten werden dazu "ermutigt oder gedrängt". (L) https://www.gamingonlinux.com/2026/11/gdc-november-2026-survey-shows-40-percent-of-developers-using-generative-ai/ . Die 52-%-Zahl "schadet der Branche" (Vorjahr 30 %) stammt aus der GDC-Erhebung zu Jahresbeginn 2026 (S, andere Quellen nennen 55 %, deshalb abgleichen). Die Indie Game Awards entzogen "Clair Obscur: Expedition 33" am 18.12.2025 zwei Preise (Game of the Year, Debut Game) wegen KI-Einsatz. Preisvergabe stattdessen an Blue Prince und Sorry We're Closed. (S) https://www.engadget.com/gaming/the-indie-game-awards-snatches-back-two-trophies-from-clair-obscur-over-its-use-of-generative-ai-164730842.html
+
+**Literatur.** Hachette stoppte im März 2026 den Horrorroman "Shy Girl" (Mia Ballard) in den USA und zog die UK-Ausgabe ab. Auslöser war der Detektor Pangram (78 % KI-Anteil laut Quellen, Methode umstritten). Die Autorin bestreitet KI-Nutzung und beschuldigt eine Lektorin bzw. Bekannte. (L) https://techcrunch.com/2026/03/21/publisher-pulls-horror-novel-shy-girl-over-ai-concerns . Bitkom (6.10.2026, n=1.006, ab 16 J.): 72 % wollen KI-Einsatz in Büchern gekennzeichnet sehen, 65 % fürchten Ersatz menschlicher Autor:innen, nur 29 % würden ein komplett KI-geschriebenes Buch lesen, 79 % befürworten KI beim Übersetzen. (L) https://www.bitkom.org/index%2Ephp/Presse/Presseinformation/KI-in-Buechern-Uebersetzerin-ja-Autorin-nein . Börsenverein/Highberg (Februar 2026, 196 Verlagsfachleute): 69 % nutzen KI zur Effizienzsteigerung in der Produktion. (S) https://www.boersenverein.de/fileadmin/bundesverband/dokumente/presse/mediendossiers/Dossier_KI_in_Buchverlagen_2026.pdf
+
+## 4. Arbeitsmarkt (DACH im Fokus)
+
+**Illustrator:innen Deutschland.** SKOPOS-Studie für die Illustratoren Organisation e.V., Bericht vom 12.9.2025, n=856, Online-Befragung über Mitglieder und Social Media, also nicht repräsentativ. Ergebnisse: 63 % spüren Auswirkungen von KI-Bildgeneratoren auf ihr Geschäft (2023: 23 %, die Frage wurde 2025 weicher formuliert, direkter Vergleich eingeschränkt). Spitzenreiter Editorial 73 %. 84 % empfinden die Entwicklung als bedrohlich, 26 % als hilfreiches Werkzeug. 56 % nutzen grundsätzlich keine generative KI. Keine:r erstellt finale Arbeiten überwiegend mit KI. Nur noch 50 % blicken positiv in die Zukunft (2023: 65 %). (L, PDF selbst ausgewertet) https://illustratoren-organisation.de/wp-content/uploads/2020/06/000_SKOPOS-Bericht-Illustratoren-Organisation-e.V.-Regelmaessige-Erhebung-zur-Berufssituation-2025_final_.pdf
+UK: Eine Umfrage der Association of Illustrators laut Ocula "almost half" der Illustrator:innen mit Auftragsverlust durch KI. Zahlen und Methode nicht gelesen (Seite gesperrt). (S) https://ocula.com/magazine/art-news/almost-half-uk-illustrators-lost-work-ai-survey/
+
+**Synchron (Deutschland), der konkreteste DACH-Konflikt.** Seit Anfang 2026 verweigern viele Sprecher:innen eine Netflix-Klausel zum KI-Training. Die ersten Produktionen laufen laut BASIC thinking (10.6.2026) ohne gewohnte Stimmen, genannt ist Russell Crowes Sprecher Martin Umbach. Der VDS (Verband Deutscher Sprecher:innen) bereitet eine Datenschutzbeschwerde vor (Argument: Stimmaufnahmen sind biometrische Daten, Art. 9 DSGVO) und reichte laut Berichten Anfang September 2026 (Daten widersprüchlich, Ende August bis 3.9.) Beschwerde beim Bundeskartellamt ein. Der BFFS schloss dagegen eine Vereinbarung mit Netflix (separate Einwilligung, Folgevergütung) und empfiehlt weiterzuarbeiten. Zahl der verweigernden Sprecher:innen ist nirgends belegt. (L: https://www.basicthinking.de/blog/2026/06/10/ki-streit-netflix-produktionen-ohne-deutsche-synchronsprecher/ ; Kartellamt S: https://www.fernsehserien.de/news/synchronsprecher-vs-netflix-beschwerde-gegen-streamer-beim-bundeskartellamt-eingereicht ; Pay-Einigung Netflix/BFFS nur Schlagzeile: https://www.turi2.de/aktuell/netflix-und-der-bffs-beschliessen-hoehere-verguetungen-fuer-synchronsprecher-halten-aber-an-ki-regeln-fest/ , Höhe und Datum NICHT VERIFIZIERT)
+
+## 5. Kunstmarkt, Museen, DACH-Institutionen
+
+**Christie's "Augmented Intelligence" (Feb./März 2025).** Erste reine KI-Auktion eines Großhauses, 34 Werke, Gesamterlös laut Christie's 728.784 Dollar (S), Spitzenlos Refik Anadol "Machine Hallucinations, ISS Dreams, A" 277.200 Dollar (L). Offener Brief mit knapp 4.000 (später knapp 6.500) Unterschriften gegen die Auktion (S, Zahlen schwanken). (L: https://techcrunch.com/2025/03/06/christies-ai-art-auction-reportedly-exceeds-expectations ; S: https://www.nbcnews.com/tech/tech-news/christies-ai-art-auction-draws-big-money-bids-thousands-protests-signa-rcna193722) Eine Folgeauktion 2026: NICHT VERIFIZIERT, nichts gefunden. Ebenso nichts zu Sotheby's-KI-Auktionen 2026.
+
+**Dataland (Los Angeles).** Eröffnung 20.6.2026 im Gehry-Komplex The Grand LA, über 25.000 Quadratfuß, Tickets ab 49 Dollar, gewinnorientiert, Gründer Refik Anadol und Efsun Erkılıç. Anadol: "This is a laboratory of imagination. We have walls, but no limits in the ideation." (L) https://www.theartnewspaper.com/2026/06/18/refik-anadol-dataland-opens-los-angeles
+
+**Markt.** Art Basel/UBS-Report 2026: Weltmarkt 2025 59,6 Mrd. Dollar (+4 %), Onlineverkäufe 9,2 Mrd. (15 %, niedrigster Stand seit 2019). (L) https://www.artbasel.com/stories/the-art-basel-and-ubs-global-art-market-report-2026 . Die Angabe "22 % der Sammler nutzen KI-Apps (2024: 4 %)" stammt nur aus einer Suchzusammenfassung und fehlt auf der geprüften Seite: NICHT VERIFIZIERT.
+
+**DACH.** Die Kulturstiftung des Bundes fördert im Programm "Kunst & KI" mindestens zehn Exzellenzprojekte, Antragsfrist 10.4.2025. Genannt: "StarMirror" (Holly Herndon, Mat Dryhurst; KW Berlin und K21 Düsseldorf), "Uncertain Intelligences" (HKW), "Our Brood" (Haus der Kunst). Budget und Laufzeiten NICHT VERIFIZIERT. (S) https://www.kulturstiftung-des-bundes.de/en/programmes_projects/detail/kunst_und_ki.html . Deutsches Museum Bonn: "Klimt – KI – Kunst" (KI-Rekonstruktion dreier verlorener Gemälde) mindestens bis Ende 2026. (S) https://www.deutsches-museum.de/assets/Presse/Bonn/Pressemitteilung/2026/20260129_PM_DMB_Klimt_KI_Kunst.pdf . Museum für Gestaltung Zürich "Museum of the Future" lief bis 1.2.2026. (S) https://orf.at/stories/3403968/ . ZKM, HEK, LAS: NICHT VERIFIZIERT, keine belastbaren 2026er Treffer. Offene Aufgabe für die Redaktion: Direktanfrage.
+
+## 6. Gegenbewegungen
+
+Bandcamp-Verbot (s. o.). Deezer taggt KI-Musik für Hörer (Albumebene) und nimmt erkannte Tracks aus Empfehlungen und Editorial-Playlists. Der Start der Kennzeichnung wird in der Pressemitteilung widersprüchlich mit Juni 2025 bzw. Juni 2026 angegeben (L). Indie Game Awards (s. o.). Glaze: laut Suchtreffer über 8,5 Mio. Downloads seit März 2023, Nightshade über 2,5 Mio. seit Januar 2024 (S, ältere Angabe, Wirksamkeit umstritten). Cara als Anti-KI-Plattform: Zahlen für 2026 NICHT VERIFIZIERT. Ein etabliertes "No AI"-Label: nichts belegt gefunden.
+
+---
+
+## Fünf Geschichten und Thesen
+
+1. **"Das Jahr, in dem München das KI-Urheberrecht schrieb."** Zwei Urteile in neun Monaten, beide gegen die Branche: OpenAI (11.11.2025), Suno (31.7.2026). Das zweite wendet sogar US-Fair-Use an und widerspricht kalifornischen Richtern. These: Der Kulturstandort, nicht das Silicon Valley, setzt die Regeln. Offen: Berufung, Schadenshöhe.
+2. **"Die Stimme gehört mir."** Warum Netflix' deutsche Synchronbranche zerfällt: VDS gegen BFFS, Biometrie-Argument, Kartellamt. Der Konflikt, den die Leserin an den Stimmen ihrer Lieblingsstars hört.
+3. **"Der KI-Hype hat seinen ersten Totalschaden."** Sora tot, Disney-Milliarde weg, "Critterz" ohne Motor. These: Wer auf eine Plattform baut, baut auf Sand.
+4. **"Jeder zweite neue Song ist keiner."** Deezer-Zahlen: über 50 % der Uploads, aber 1 bis 3 % der Streams, bis 85 % Betrug. Die Flut ist ein Betrugsgeschäft, kein Hörerwunsch.
+5. **"Das Siegel der Menschlichkeit."** Bandcamp-Verbot, Indie-Game-Awards-Aberkennung, Hachette/"Shy Girl", Bitkom (72 % wollen Kennzeichnung), Art. 50 ab 2.8.2026. These: Herkunftsnachweis wird das Luxusgut der Kultur. Gegenargument einbauen: Detektoren sind fehleranfällig.
+
+## Zahl-des-Monats-Kandidaten
+
+| Zahl | Kontext | Quelle |
+|---|---|---|
+| **> 50 %** | Anteil KI-Tracks an Neuuploads bei Deezer, Peak Juni 2026 | https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/ |
+| **1 bis 3 %** | Anteil dieser Tracks an den Streams | dito |
+| **bis 85 %** | betrügerische Streams auf voll-KI-Tracks (2025) | dito |
+| **1,5 Mrd. $ / ca. 3.000 $** | Anthropic-Vergleich insgesamt / pro Buch | https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/ |
+| **63 %** | Illustrator:innen in Deutschland, die KI-Auswirkungen spüren (2023: 23 %, Vorbehalt Fragewortlaut) | SKOPOS-PDF (s. Abschnitt 4) |
+| **72 %** | Deutsche, die KI-Kennzeichnung in Büchern wollen (Bitkom, 6.10.2026) | https://www.bitkom.org/index%2Ephp/Presse/Presseinformation/KI-in-Buechern-Uebersetzerin-ja-Autorin-nein |
+| **1 Mio. $ pro Tag** | Rechenkosten der Sora-App laut TNW (Bloomberg-Bezug, nicht offiziell) | https://thenextweb.com/news/critterz-misses-cannes-openai-sora-shutdown |
+| **277.200 $** | Spitzenlos Anadol bei Christie's KI-Auktion (Gesamt: 728.784 $) | https://techcrunch.com/2025/03/06/christies-ai-art-auction-reportedly-exceeds-expectations |
+| **40 %** | Games-Profis, die generative KI nutzen (GDC, Nov. 2026) | https://www.gamingonlinux.com/2026/11/gdc-november-2026-survey-shows-40-percent-of-developers-using-generative-ai/ |
+| **ca. 2.000** | Downloads reichen für Platz 1 einer Billboard-Genre-Download-Chart | https://www.billboard.com/pro/ai-music-artists-charts-popular/ (S) |
+
+## Offene Lücken (vor Redaktionsschluss klären)
+
+Schadenshöhe/Berufung GEMA-Urteile. Deutsche Charts-Regeln für KI. Details SAG-AFTRA-Abschluss. Höhe der Netflix/BFFS-Einigung. ZKM/HEK/LAS. Status Universal/Sony vs. Suno. Final-Status Copyright-Office-Teil-3. Art-Basel-KI-Sammlerzahlen. Alle als (S) markierten Zahlen vor Druck am Original prüfen.

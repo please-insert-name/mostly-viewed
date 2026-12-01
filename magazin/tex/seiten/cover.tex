@@ -1,0 +1,45 @@
+% ---------------------------------------------------------------- Cover
+\thispagestyle{empty}\pagecolor{mvink}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0,anchor=south] at ($(current page.south)+(0,24mm)$)
+    {\includegraphics[width=\paperwidth]{cover.jpg}};
+  % Verlauf unten fuer Lesbarkeit
+  \fill[mvink,path fading=north,opacity=0.98] ($(current page.south west)+(0,44mm)$) rectangle ($(current page.south east)+(0,118mm)$);
+  \fill[mvink] (current page.south west) rectangle ($(current page.south east)+(0,44.2mm)$);
+  % Kopfzeile
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(13mm,-11mm)$)
+    {\fontsize{6.9pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Magazin für digitale Kultur}};
+  \node[anchor=north east,inner sep=0] at ($(current page.north east)+(-13mm,-11mm)$)
+    {\fontsize{6.9pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Ausgabe Zero · Dezember 2026}};
+  \draw[mvpaper,line width=0.5pt] ($(current page.north west)+(13mm,-16mm)$) -- ($(current page.north east)+(-13mm,-16mm)$);
+  % Titelschriftzug
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(11.2mm,-19.5mm)$)
+    {\fontsize{118pt}{100pt}\mvdisplay\selectfont\color{mvpaper}MOSTLY};
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(12mm,-52mm)$)
+    {\fontsize{122pt}{100pt}\mvserifdisplay\bfseries\itshape\selectfont\color{mvlime}Viewed};
+  % Stoerer
+  \node[circle,fill=mvred,minimum size=33mm,inner sep=0,rotate=11,align=center] at ($(current page.north east)+(-33mm,-104mm)$)
+    {\parbox{29mm}{\centering\color{mvpaper}{\fontsize{6pt}{7.5pt}\selectfont\mvlabel{Schwerpunkt}}\\[0.8mm]
+     {\fontsize{13pt}{12.6pt}\mvdisplay\selectfont Digital Art\\ und KI}}};
+  % Titelzeile
+  \node[anchor=south west,inner sep=0] at ($(current page.south west)+(13mm,51mm)$) {%
+    \begin{minipage}{184mm}\raggedright\setlength{\parindent}{0pt}%
+    {\setlength{\fboxsep}{1.6mm}\colorbox{mvlime}{\fontsize{7pt}{7pt}\selectfont\color{mvink}\mvlabel{Titel · KI und Bewusstsein}}}\par\vspace{3mm}%
+    {\fontsize{88pt}{80pt}\mvdisplay\selectfont\color{mvpaper}Träumt sie?\par}\vspace{3.5mm}%
+    {\fontsize{15.5pt}{19.5pt}\mvserifdisplay\itshape\selectfont\color{mvpaper}Ein Huhn kommt auf 0,47, ein Chatbot auf 0,08.\\ Der große Streit um das Innenleben der Maschinen\par}%
+    \end{minipage}};
+  % Teaserleiste
+  \draw[mvpaper,line width=0.5pt] ($(current page.south west)+(13mm,45mm)$) -- ($(current page.south east)+(-13mm,45mm)$);
+  \node[anchor=north west,inner sep=0] at ($(current page.south west)+(13mm,40.5mm)$) {%
+    \begin{minipage}[t]{184mm}\setlength{\parindent}{0pt}\color{mvpaper}%
+    \newcommand{\teaser}[3]{\begin{minipage}[t]{41.5mm}\raggedright
+      {\fontsize{6.3pt}{8pt}\selectfont\color{mvlime}\mvlabel{#1}}\par\vspace{1.6mm}%
+      {\fontsize{13.2pt}{14pt}\mvdisplaybold\selectfont #2\par}\vspace{1.5mm}%
+      {\fontsize{8.6pt}{11pt}\mvserifdisplay\itshape\selectfont #3\par}\end{minipage}}%
+    \teaser{Report}{Jeder zweite neue Song ist keiner}{Gerichte, Streiks, Siegel: Der Kulturbetrieb verhandelt zurück}\hfill
+    \teaser{Urteil}{Ist das Kunst?}{Zehn KI-Werke, zehn Urteile – von Belamy bis Beeple}\hfill
+    \teaser{arXiv · GitHub}{28.193 gerettete Werke}{Die wichtigsten Preprints und Repos des Monats}\hfill
+    \teaser{Kalender}{2027 im Blick}{Festivals, Messen, Konferenzen: alle Termine, sechs Pflichttermine}%
+    \end{minipage}};
+\end{tikzpicture}
+\null\clearpage

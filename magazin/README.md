@@ -2,7 +2,8 @@
 
 Monatsmagazin für digitale Kultur, gesetzt mit LuaLaTeX.
 
-- **Fertiges Heft:** `Mostly-Viewed-Ausgabe-Zero.pdf` (Ausgabe Zero, Dezember 2026, Schwerpunkt „Digital Art und KI“, 34 Seiten A4)
+- **Fertiges Heft, Fassung 2:** `Mostly-Viewed-Ausgabe-Zero-v2.pdf` (Ausgabe Zero, Dezember 2026, Schwerpunkt „Digital Art und KI“, 34 Seiten A4; erzählerisch neu geschriebene Beiträge)
+- **Fassung 1:** `Mostly-Viewed-Ausgabe-Zero.pdf` (unverändert aufbewahrt; die zugehörigen Texte liegen unter `redaktion/v1-texte/`)
 - **Satz:** `tex/ausgabe-zero.tex` (Heft), `tex/mostlyviewed.cls` (Dokumentklasse), `tex/seiten/` (Cover, Editorial, Inhalt, Zahlen, Werkstatt, Impressum, Rückseite), `tex/artikel/` (Beiträge)
 - **Bilder:** `bilder/` (generiert mit Higgsfield)
 - **Redaktion:** `redaktion/stilbuch.md`, `redaktion/recherche/` (Dossiers), `redaktion/quellen/` (Quellenlisten je Beitrag), `redaktion/pruefung/` (Protokolle von Faktencheck und Lektorat)
@@ -19,4 +20,4 @@ lualatex ausgabe-zero.tex && lualatex ausgabe-zero.tex
 
 ## Redaktioneller Ablauf
 
-Themenvorgabe → Recherche-Dossiers → Heftplan → Text → Faktencheck → Lektorat → Bild → Satz → Schlussredaktion am PDF → Freigabe durch den Herausgeber. Details stehen im Heft unter „Werkstatt“.
+Themenvorgabe → Recherche-Dossiers → Heftplan → Text → Faktencheck → Lektorat → Blattkritik (simuliertes Leserpanel) → Neufassung → erneuter Faktenabgleich → Schlusskorrektur → Bild → Satz → Schlussredaktion am PDF → Freigabe durch den Herausgeber. Details stehen im Heft unter „Werkstatt“.

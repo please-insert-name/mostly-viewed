@@ -237,6 +237,7 @@
 \newcommand{\mvurteilfarbe}[1]{%
   \ifstrequal{#1}{Kunst}{\colorlet{mvurt}{mvlime}}{%
   \ifstrequal{#1}{Kann weg}{\colorlet{mvurt}{mvred}}{\colorlet{mvurt}{mvviolethell}}}}
+\newcommand{\mvkreuz}{\tikz[baseline=0.1ex]\draw[mvline,line width=0.6pt] (0,0) rectangle (2.2mm,2.2mm);}
 \newcommand{\werk}[6]{%
   \mvurteilfarbe{#5}%
   \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}%
@@ -245,7 +246,9 @@
   \begin{minipage}[t]{\dimexpr\linewidth-15mm\relax}\vspace{0pt}\raggedright
     {\fontsize{15.5pt}{16.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}%
     \mvmetazeile{#3}\end{minipage}\par\vspace{3mm}%
-  {\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}#4\par}\vspace{3.4mm}%
+  {\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}#4\par}\vspace{2.6mm}%
+  {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvline}\mvlabel{Ihr Urteil}\hspace{2.5mm}\mvkreuz\hspace{1.2mm}\mvlabel{Kunst}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{Kann weg}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{Unentschieden}\par}\vspace{3.2mm}%
+  {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvurt}\mvlabel{Unser Urteil}\par}\vspace{1.6mm}%
   \begin{minipage}[c]{38mm}\raggedright\tikz[baseline=(s.base)]\node[draw=mvurt,line width=1.3pt,rotate=-3,inner xsep=2.4mm,inner ysep=1.7mm,
     text=mvurt,font=\fontsize{9.6pt}{9.6pt}\mvdisplay\selectfont] (s) {\MakeUppercase{#5}};\end{minipage}%
   \begin{minipage}[c]{\dimexpr\linewidth-38mm\relax}\raggedright\fontsize{10.4pt}{12.6pt}\mvserifdisplay\selectfont\itshape #6\par\end{minipage}%

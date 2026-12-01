@@ -145,6 +145,7 @@
       \begin{minipage}{118mm}\raggedright\color{#1}\fontsize{13pt}{17.5pt}\mvserifdisplay\selectfont\itshape #5\par\end{minipage}\par\vspace{5mm}%
       {\fontsize{6.8pt}{9pt}\selectfont\color{#1}\mvlabel{#6}}%
       \end{minipage}};
+    \mvaufmacherextra\gdef\mvaufmacherextra{}
   \end{tikzpicture}%
   \null\clearpage}
 
@@ -353,6 +354,7 @@
 \setlist{leftmargin=1.2em,itemsep=0.5mm,topsep=1mm,parsep=0pt}
 \urlstyle{same}
 % ---------------------------------------------------------------- Haken fuer Sonderausgaben
+\providecommand{\mvaufmacherextra}{}
 \providecommand{\mvprivatfuss}{}
 \providecommand{\mvcoverextra}{}
 \providecommand{\mvrueckkanal}{}

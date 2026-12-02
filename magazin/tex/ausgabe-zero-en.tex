@@ -1,0 +1,84 @@
+% Mostly Viewed -- Issue Zero (December 2026), English edition
+\def\mvenglish{1}
+\documentclass{mostlyviewed}
+\graphicspath{{../bilder/}{../privat/bilder/}}
+\hypersetup{pdftitle={Mostly Viewed – Issue Zero},pdfauthor={Mostly Viewed},pdfsubject={Focus: Digital Art and AI}}
+\begin{document}
+\input{en/seiten/cover}
+\input{en/seiten/editorial}
+\input{en/seiten/inhalt}
+
+% ============================================================ Titel
+\clearpage\rubrik{Cover Story · AI and Consciousness}{mvlime}\label{titel}
+\aufmacher{schaf-schlaf.jpg}{Cover Story}{Does It Dream?}{You plant a thought inside a machine. Most of the time it notices nothing. Sometimes it does. On an experiment, a quarrel between four camps, and a question nobody could shake in 2026.}{Text: Mostly Viewed AI newsroom · Illustrations: generated with Higgsfield}
+\hell\rubrik{Cover Story · AI and Consciousness}{mvviolet}
+\zwischenreset
+\bildbei{3}{huhn.jpg}{96mm}{0.47 to 0.006: in the “Digital Consciousness Model,” the chicken is far ahead of ELIZA, the chat program from the Sixties. An illustration, not an experimental setup.}
+\bildbei{6}{spiegel.jpg}{96mm}{Self-report, with a caveat: what a language model says about its inner workings need not have much to do with them.}
+\begin{fliess}
+\input{en/artikel/bewusstsein}
+\end{fliess}
+\input{en/artikel/bewusstsein-kasten}
+\input{en/seiten/eigenesache}
+
+% ============================================================ Zahlen
+\input{en/seiten/zahlen}
+
+% ============================================================ Report
+\clearpage\rubrik{Report · The Culture Industry}{mvred}\label{report}
+\aufmacher{rahmen.jpg}{Report}{The Great Renegotiation}{A judge leaves OpenAI with one sentence. A voice goes missing from a film. A billion dollars never changes hands. Five scenes from the year culture sent the AI industry the bill.}{Text: Mostly Viewed AI newsroom · Illustrations: generated with Higgsfield}
+\hell\rubrik{Report · The Culture Industry}{mvred}
+\zwischenreset
+\bildbei{2}{mikro.jpg}{84mm}{Who owns a voice? In Germany’s dubbing business, that question is now before the authorities.}
+\bildbei{3}{flut.jpg}{84mm}{On peak days in June 2026, more than half of the new uploads to Deezer were AI-generated. Hardly anyone listens.}
+\begin{fliess}
+\input{en/artikel/kulturbetrieb}
+\end{fliess}
+\input{en/artikel/kulturbetrieb-kasten}
+\restbild[0.62\textwidth]{etikett.jpg}{A label is quickly attached. Who checks whether it tells the truth is the open question of the year.}
+
+% ============================================================ Ist das Kunst?
+\clearpage\rubrik{Verdict · Is This Art?}{mvlime}\label{kunst}
+\aufmacher{tonne.jpg}{Ten works, ten verdicts}{Is This Art?}{Ten cases, three labels: Art, Trash, Undecided. You tick a box first, then you read our verdict. Want to bet we won’t agree?}{Text: Mostly Viewed AI newsroom · Illustrations: generated with Higgsfield}
+\dunkel\rubrik{Verdict · Is This Art?}{mvlime}\colorlet{mvmeta}{mvline}
+\begin{fliess}[2]
+\input{en/artikel/kunst}
+\end{fliess}
+\colorlet{mvmeta}{mvgrey}
+
+% ============================================================ Preprint
+\hell\rubrik{Preprint · New on arXiv}{mvviolet}\label{preprint}
+\noindent\begin{minipage}[b]{0.52\textwidth}
+\kopf{Preprint}{Fresh off the Server}{Eight new papers on art and AI that you don’t have to read yourself. We read the abstracts, at least.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{62mm}{papier.jpg}\vspace{7mm}\end{minipage}
+\servicevorspann
+\input{en/artikel/preprint}
+\end{multicols}
+\restbild{archiv.jpg}{Rescued: 28,193 generative art programs now rest in the Software Heritage Archive. Our picture shows what conservation would look like if code were an object.}
+
+% ============================================================ Repo-Schau
+\hell\rubrik{Repo Watch · New on GitHub}{mvcyan}\label{repos}
+\noindent\begin{minipage}[b]{0.52\textwidth}
+\kopf{Repo Watch}{Open Workshop}{Nine projects on GitHub for painting, plotting, patching and live coding.}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{62mm}{plotter.jpg}\vspace{7mm}\end{minipage}
+\servicevorspann
+\input{en/artikel/repos}
+\end{multicols}
+\restbild{toaster.jpg}{Music in, code out: according to its description, the small project “toaster” turns whatever song is playing into live-coding notation.}
+
+% ============================================================ Kalender
+\hell\rubrik{Calendar 2027}{mvred}\label{kalender}
+\input{en/seiten/kalenderkopf}
+\begin{multicols}{2}
+\input{en/artikel/kalender}
+\end{multicols}
+
+% ============================================================ Werkstatt, Impressum
+\input{en/seiten/gespraech}
+\input{en/seiten/werkstatt}
+\mvnachweise
+\input{en/seiten/impressum}
+\input{en/seiten/rueckseite}
+\end{document}

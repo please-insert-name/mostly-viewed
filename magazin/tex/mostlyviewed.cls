@@ -7,7 +7,7 @@
 \RequirePackage[a4paper,inner=17mm,outer=15mm,top=21mm,bottom=23mm,
   columnsep=5.5mm,headsep=8mm,footskip=11mm]{geometry}
 \RequirePackage{fontspec}
-\RequirePackage[ngerman]{babel}
+\ifdefined\mvenglish\RequirePackage[english]{babel}\else\RequirePackage[ngerman]{babel}\fi
 \RequirePackage[final,protrusion=true,expansion=true]{microtype}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
@@ -74,8 +74,15 @@
 
 % ---------------------------------------------------------------- Seitenstil
 \newcommand{\mvrubrikname}{}
-\newcommand{\mvissue}{Ausgabe Zero}
-\newcommand{\mvmonth}{Dezember 2026}
+\ifdefined\mvenglish
+\newcommand{\mvissue}{Issue Zero}\newcommand{\mvmonth}{December 2026}
+\newcommand{\mvLpick}{Pick of the Month}\newcommand{\mvLihr}{Your verdict}\newcommand{\mvLunser}{Our verdict}
+\newcommand{\mvLkunst}{Art}\newcommand{\mvLweg}{Trash}\newcommand{\mvLunent}{Undecided}
+\else
+\newcommand{\mvissue}{Ausgabe Zero}\newcommand{\mvmonth}{Dezember 2026}
+\newcommand{\mvLpick}{Pick des Monats}\newcommand{\mvLihr}{Ihr Urteil}\newcommand{\mvLunser}{Unser Urteil}
+\newcommand{\mvLkunst}{Kunst}\newcommand{\mvLweg}{Kann weg}\newcommand{\mvLunent}{Unentschieden}
+\fi
 \fancypagestyle{mv}{%
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
@@ -237,9 +244,9 @@
 \newcommand{\mvmetazeile}[1]{{\fontsize{6.3pt}{8.6pt}\selectfont\color{mvmeta}\mvlabel{#1}\par}}
 
 % --- Ist das Kunst?  \werk{Nr}{Titel}{Meta}{Text}{Urteil}{Begruendung}
-\newcommand{\mvurteilfarbe}[1]{%
-  \ifstrequal{#1}{Kunst}{\colorlet{mvurt}{mvlime}}{%
-  \ifstrequal{#1}{Kann weg}{\colorlet{mvurt}{mvred}}{\colorlet{mvurt}{mvviolethell}}}}
+\newcommand{\mvurteilfarbe}[1]{\colorlet{mvurt}{mvviolethell}%
+  \ifstrequal{#1}{Kunst}{\colorlet{mvurt}{mvlime}}{}\ifstrequal{#1}{Art}{\colorlet{mvurt}{mvlime}}{}%
+  \ifstrequal{#1}{Kann weg}{\colorlet{mvurt}{mvred}}{}\ifstrequal{#1}{Trash}{\colorlet{mvurt}{mvred}}{}}
 \newcommand{\mvkreuz}{\tikz[baseline=0.1ex]\draw[mvline,line width=0.6pt] (0,0) rectangle (2.2mm,2.2mm);}
 \newcommand{\werk}[6]{%
   \mvurteilfarbe{#5}%
@@ -251,8 +258,8 @@
     \mvmetazeile{#3}\end{minipage}\par\vspace{3mm}%
   \ifcsname mvwb@#1\endcsname\csname mvwb@#1\endcsname\fi
   {\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}#4\par}\vspace{2.6mm}%
-  {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvline}\mvlabel{Ihr Urteil}\hspace{2.5mm}\mvkreuz\hspace{1.2mm}\mvlabel{Kunst}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{Kann weg}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{Unentschieden}\par}\vspace{3.2mm}%
-  {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvurt}\mvlabel{Unser Urteil}\par}\vspace{1.6mm}%
+  {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvline}\mvlabel{\mvLihr}\hspace{2.5mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLkunst}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLweg}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLunent}\par}\vspace{3.2mm}%
+  {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvurt}\mvlabel{\mvLunser}\par}\vspace{1.6mm}%
   \begin{minipage}[c]{38mm}\raggedright\tikz[baseline=(s.base)]\node[draw=mvurt,line width=1.3pt,rotate=-3,inner xsep=2.4mm,inner ysep=1.7mm,
     text=mvurt,font=\fontsize{9.6pt}{9.6pt}\mvdisplay\selectfont] (s) {\MakeUppercase{#5}};\end{minipage}%
   \begin{minipage}[c]{\dimexpr\linewidth-38mm\relax}\raggedright\fontsize{10.4pt}{12.6pt}\mvserifdisplay\selectfont\itshape #6\par\end{minipage}%
@@ -270,7 +277,7 @@
   \par\endgroup\vspace{6mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
     left=7mm,right=7mm,top=7mm,bottom=7mm,before skip=0mm,after skip=7mm]
   \setlength{\parindent}{0pt}\raggedright
-  {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{Pick des Monats}}\par\vspace{3mm}%
+  {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{\mvLpick}}\par\vspace{3mm}%
   {\fontsize{30pt}{30pt}\mvdisplay\selectfont #1\par}\vspace{3mm}%
   {\fontsize{10.5pt}{13pt}\mvserifdisplay\selectfont\itshape #2\par}\vspace{2mm}%
   {\colorlet{mvmeta}{mvline}\mvmetazeile{#3 · #4}}\vspace{4mm}%
@@ -289,7 +296,7 @@
   \par\endgroup\vspace{6mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
     left=7mm,right=7mm,top=7mm,bottom=7mm,before skip=0mm,after skip=7mm]
   \setlength{\parindent}{0pt}\raggedright
-  {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{Pick des Monats}}\par\vspace{3mm}%
+  {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{\mvLpick}}\par\vspace{3mm}%
   {\fontsize{15pt}{17pt}\mvmonobold\selectfont\color{mvrubrik}#1\par}\vspace{2.5mm}%
   {\fontsize{26pt}{26.5pt}\mvdisplay\selectfont #2\par}\vspace{2.5mm}%
   {\colorlet{mvmeta}{mvline}\mvmetazeile{#3}}\vspace{4mm}%
@@ -360,6 +367,12 @@
 \providecommand{\mvrueckkanal}{}
 \providecommand{\mvgespraechvor}{}
 \providecommand{\mvnachweise}{}
+\ifdefined\mvenglish
+\providecommand{\mvillustrationshinweis}{They show no real artworks, people or places.}
+\providecommand{\mvbildzusatz}{We do not show the artworks under discussion; every image is an illustration of our own.}
+\providecommand{\mvtitelschluss}{\restbild[0.667\textwidth]{klappe.jpg}{In Philip K. Dick’s novel, anyone who cannot afford a real animal keeps an electric one. What goes on inside stays hidden, even with the hatch open.}}
+\providecommand{\mvherausgeber}{The publisher of Mostly Viewed. Name and address will be added here before any publication.}
+\fi
 \providecommand{\mvillustrationshinweis}{Sie zeigen keine realen Kunstwerke, Personen oder Orte.}
 \providecommand{\mvbildzusatz}{Die besprochenen Kunstwerke selbst zeigen wir nicht; alle Bilder sind eigene Illustrationen.}
 \providecommand{\mvtitelschluss}{\restbild[0.667\textwidth]{klappe.jpg}{Bei Philip K. Dick hält, wer sich kein echtes Tier leisten kann, ein elektrisches. Was im Inneren vorgeht, sieht man auch mit offener Klappe nicht.}}

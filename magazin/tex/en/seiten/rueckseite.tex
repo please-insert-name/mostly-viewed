@@ -1,0 +1,18 @@
+% ---------------------------------------------------------------- Rueckseite
+\clearpage\thispagestyle{empty}\pagecolor{mvink}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0,anchor=south] at (current page.south) {\includegraphics[width=\paperwidth]{rueckseite.jpg}};
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(15mm,-18mm)$) {%
+    \begin{minipage}{150mm}\raggedright\setlength{\parindent}{0pt}\color{mvpaper}%
+    {\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{Mostly Viewed · Issue Zero}}\par\vspace{5mm}%
+    {\fontsize{64pt}{58pt}\mvdisplay\selectfont Sleep well.\par}\vspace{1mm}%
+    {\fontsize{64pt}{58pt}\mvserifdisplay\bfseries\itshape\selectfont\color{mvlime}To be continued.\par}\vspace{9mm}%
+    \begin{minipage}{112mm}\raggedright{\fontsize{6.6pt}{9pt}\selectfont\color{mvlime}\mvlabel{What Is Still Open Until the Next Issue}\par}\vspace{3mm}%
+    {\fontsize{13pt}{18pt}\mvserifdisplay\itshape\selectfont Will the Munich ruling against OpenAI hold up on appeal?\par\vspace{1.6mm} How will the Federal Cartel Office answer the voice actors?\par\vspace{1.6mm} Will anything of Dataland remain beyond a lava lamp?\par\vspace{1.6mm} And what does the commentary in \emph{Nature} really say?\par}\vspace{8mm}%
+    {\fontsize{6.6pt}{9pt}\selectfont\color{mvlime}\mvlabel{Mostly Viewed · Monthly magazine for digital culture}\par}\vspace{2.5mm}%
+    {\fontsize{7.6pt}{13pt}\selectfont\mvlabel{Digital Art · Gaming · AI Coworking\\ T3: Trending Tech Topics · Future of Society}\par}\end{minipage}%
+    \end{minipage}};
+  \node[anchor=south west,inner sep=0] at ($(current page.south west)+(15mm,14mm)$)
+    {\fontsize{6.4pt}{9pt}\selectfont\color{mvline}\mvlabel{Text, images and typesetting of this issue were produced with AI systems.}};
+\end{tikzpicture}
+\null

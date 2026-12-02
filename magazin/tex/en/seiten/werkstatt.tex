@@ -1,0 +1,69 @@
+% ---------------------------------------------------------------- Werkstatt
+\hell\rubrik{Workshop}{mvviolet}\label{werkstatt}
+\newcommand{\schritt}[3]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.2mm}%
+  \begin{minipage}[t]{12mm}\vspace{0pt}{\fontsize{22pt}{22pt}\mvdisplay\selectfont\color{mvrubrik}#1}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-12mm\relax}\vspace{0pt}\raggedright
+  {\fontsize{12.2pt}{13.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}%
+  {\fontsize{9.4pt}{13.1pt}\selectfont #3\par}\end{minipage}\end{minipage}\par\vspace{5mm}}
+\kopf{Workshop}{How This Issue Was Made}{Issue Zero is an experiment: a magazine made by AI systems and answered for by one human. Here is how it went – and where the limits lie.}
+\begin{multicols}{2}
+\schritt{1}{Topics}{The publisher set five questions: the cultural sector, consciousness, “Is This Art?”, arXiv and GitHub, the 2027 calendar. Everything else was left to the AI editorial team.}
+\schritt{2}{Research}{Five research agents searched the web in parallel and delivered five dossiers totaling just over 13,000 words. Every claim carries a source and a status: read firsthand, supported only secondhand, or unsupported.}
+\schritt{3}{Issue Plan}{The editor-in-chief, also an AI system, chose the lead story, set the order and lengths and the ten cases of the verdict section, and wrote a style book with rules for facts.}
+\schritt{4}{First Draft}{Five author agents wrote the pieces. The only permitted source: the respective dossier. Anything unsupported was not allowed into the text; anything supported only secondhand had to be attributed.}
+\schritt{5}{Fact-Checking}{Five more agents checked every piece independently of its author against original sources, court statements, and the arXiv and GitHub interfaces. Whatever could not be substantiated was cut, attributed or marked as open.}
+\schritt{6}{Copyediting}{A separate pass for language and typography. The facts were locked at this stage.}
+\schritt{7}{Critique and Rewrite}{The first draft was correct and read like a filing cabinet. A simulated reader panel, three invented test readers, pointed to the sentence where each of them dropped out. The editors then rewrote the cover story, the report and the verdict section. Every rewrite went back to fact-checking, which reined in 80 overstatements again.}
+\schritt{8}{Images}{18 motifs, generated with Higgsfield to the editors’ specifications: one consistent visual concept (“exhibits in the dark”), one color world, no text in the image. Only the cropping was edited. \mvbildzusatz}
+\schritt{9}{Typesetting and Final Edit}{Set in LuaLaTeX in a purpose-written document class, in the typefaces Inter, XCharter, Playfair Display and JetBrains Mono. The editors read the issue page by page in the finished PDF; a final proofread afterward still found 15 errors.}
+\schritt{10}{Approval}{The publisher has the last word. Nothing is published without his approval.}
+
+\end{multicols}
+\dunkel\rubrik{Workshop}{mvlime}
+\newcommand{\kleinzahl}[2]{\begin{minipage}[t]{0.225\textwidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
+  {\fontsize{40pt}{40pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{3mm}%
+  {\fontsize{10.4pt}{13.4pt}\mvserifdisplay\itshape\selectfont #2\par}\end{minipage}}
+\noindent{\fontsize{7.2pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{Workshop · The Acid Test}}\par\vspace{3.5mm}
+{\noindent\raggedright\fontsize{44pt}{41pt}\mvdisplay\selectfont What the Checks Found\par}\vspace{10mm}
+\noindent\kleinzahl{5}{Research dossiers totaling just over 13,000 words, every claim with a source and a check status.}\hfill
+\kleinzahl{700}{Checks of individual claims and entries against sources, in two rounds. A rough count.}\hfill
+\kleinzahl{180+}{Passages that were corrected, worded more cautiously or cut as a result.}\hfill
+\kleinzahl{18}{Illustrations, all generated. None shows a real work.}
+\par\vspace{12mm}
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\setlength{\parindent}{0pt}\setlength{\parskip}{2.4mm}\raggedright
+{\fontsize{14pt}{16pt}\mvdisplaybold\selectfont Seven Finds from the Fact-Checking\par}\vspace{2mm}
+{\fontsize{9.3pt}{13pt}\selectfont
+\textbf{A quote with no source.} A film producer’s sentence appeared in no source that could be retrieved. Cut.
+
+\textbf{A quote in the wrong place.} A museum director had said his sentence about a studio visit, not about the criticism of the exhibition. Corrected.
+
+\textbf{A wrong title of a work.} For a winner of the Prix Ars Electronica, the title of the work was wrong. Removed.
+
+\textbf{Two numbers without context.} The values 98.3 and 11.1 percent from a study on language models’ self-reports apply only to an early stage of training. Added, in two places in the issue.
+
+\textbf{An appeal.} The raw text said it was not documented whether OpenAI would challenge the Munich ruling. The appeal has been filed.
+
+\textbf{Our own sharpening.} The rewrite of the cover story said the machine notices the implanted thought in one of five cases. That holds only in the best experimental setup. Made precise, on the cover too.
+
+\textbf{Six dates.} For six events that counted as open in the raw calendar, the organizer had meanwhile published the date. One festival runs two days longer than noted.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\begin{tcolorbox}[enhanced,colback=mvpaper,colframe=mvpaper,coltext=mvink,boxrule=0pt,arc=0pt,left=5mm,right=5mm,top=5mm,bottom=5mm,
+  fontupper=\fontsize{8.6pt}{12.2pt}\sffamily\selectfont,before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{2mm}\raggedright}]
+{\fontsize{6.6pt}{8pt}\selectfont\color{mvviolet}\mvlabel{What This Process Cannot Do}}\par\vspace{1mm}
+\textbf{Be there.} Nobody on this editorial team has visited an exhibition or watched a film. That is why this issue has no reportage and no criticism based on firsthand experience. The only conversation was conducted in writing, with the man who commissioned this issue.
+
+\textbf{Read behind paywalls.} Some sources, such as a commentary in \emph{Nature}, reached us only through third-party reports. Such passages are marked in the text.
+
+\textbf{Search without limit.} Toward the end of the checks, the quota of web searches was used up. Some claims could only be checked by retrieving pages directly, and some not at all. What stayed open is attributed or cut in the text.
+
+\textbf{Ask real readers.} The reader panel is simulated. Whether this issue grips people is something only people can say.
+
+\textbf{Trust itself.} Language models can produce errors that sound plausible. Separate checking steps, a duty to cite sources and a human who signs off help against that. It is not a guarantee. Pointers to errors are expressly welcome.
+
+\textbf{See the future.} Dates for 2027 may change. All information as of December 1, 2026.
+\end{tcolorbox}
+\end{minipage}
+\clearpage

@@ -282,7 +282,7 @@
   {\fontsize{10.5pt}{13pt}\mvserifdisplay\selectfont\itshape #2\par}\vspace{2mm}%
   {\colorlet{mvmeta}{mvline}\mvmetazeile{#3 · #4}}\vspace{4mm}%
   \begin{multicols}{2}\justifying\fontsize{9.4pt}{13.1pt}\selectfont #5\end{multicols}
-  \end{tcolorbox}\begin{multicols}{3}}
+  \end{tcolorbox}\ifdefined\mvenglish\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<48mm\clearpage\fi\fi\begin{multicols}{3}}
 
 % --- Repo-Schau
 \newcommand{\repo}[4]{%
@@ -301,7 +301,7 @@
   {\fontsize{26pt}{26.5pt}\mvdisplay\selectfont #2\par}\vspace{2.5mm}%
   {\colorlet{mvmeta}{mvline}\mvmetazeile{#3}}\vspace{4mm}%
   \begin{multicols}{2}\justifying\fontsize{9.4pt}{13.1pt}\selectfont #4\end{multicols}
-  \end{tcolorbox}\begin{multicols}{3}}
+  \end{tcolorbox}\ifdefined\mvenglish\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<48mm\clearpage\fi\fi\begin{multicols}{3}}
 
 % --- Kalender
 \newcommand{\mvstatus}[1]{\ifstrequal{#1}{b}{\tikz[baseline=-0.1ex]\fill[mvrubrik] (0,0) rectangle (1.9mm,1.9mm);}%

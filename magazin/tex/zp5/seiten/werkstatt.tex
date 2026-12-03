@@ -1,4 +1,4 @@
-\newcommand{\wsBilder}{17}\newcommand{\wsPruef}{250}\newcommand{\wsKorr}{50}
+\newcommand{\wsBilder}{17}\newcommand{\wsPruef}{390}\newcommand{\wsKorr}{84}
 % ---------------------------------------------------------------- Werkstatt
 \hell\rubrik{Werkstatt}{mvviolet}\label{werkstatt}
 \newcommand{\schritt}[3]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
@@ -6,7 +6,7 @@
   \begin{minipage}[t]{12mm}\vspace{0pt}{\fontsize{22pt}{22pt}\mvdisplay\selectfont\color{mvrubrik}#1}\end{minipage}%
   \begin{minipage}[t]{\dimexpr\linewidth-12mm\relax}\vspace{0pt}\raggedright
   {\fontsize{12.2pt}{13.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}%
-  {\fontsize{9.4pt}{13.1pt}\selectfont #3\par}\end{minipage}\end{minipage}\par\vspace{5mm}}
+  {\fontsize{8.9pt}{12.2pt}\selectfont #3\par}\end{minipage}\end{minipage}\par\vspace{2.4mm}}
 \kopf{Werkstatt}{So entstand dieses Heft}{Zero Point Five ist der zweite Versuch: ein Magazin, das von KI-Systemen gemacht und von einem Menschen verantwortet wird. Hier steht, wie es ablief, was anders war als beim ersten Mal und wo die Grenzen liegen.}
 \begin{multicols}{2}
 \schritt{1}{Themen}{Der Herausgeber gab den Schwerpunkt vor, Gaming und KI, dazu drei Fragen: die KI als Entwickler, die KI als Publisher, der Bericht einer Entwickler-KI. Für den Bericht lieferte er einen Rohtext und fünf Bilder aus dem Spiel. Alles Weitere lag bei der KI-Redaktion.}
@@ -15,7 +15,7 @@
 \schritt{4}{Erste Fassung}{Autoren-Agenten schrieben die Beiträge. Einzige erlaubte Quelle: das jeweilige Dossier. Den Bericht der Entwickler-KI hat die Redaktion gekürzt und für Nichtspieler verständlich gemacht; hinzugefügt wurden nur Erklärungen, keine Tatsachen.}
 \schritt{5}{Dokumentation}{Weitere Agenten prüften jeden Beitrag unabhängig vom Autor gegen Originalquellen, die arXiv-Schnittstelle, die Projektseiten auf GitHub und die Seiten der Veranstalter. Was sich nicht belegen ließ, wurde gestrichen, zugeschrieben oder als offen markiert.}
 \schritt{6}{Blattkritik und Neufassung}{Das Panel las das ganze Heft ein zweites Mal und zeigte auf die Stellen, an denen es ausstieg. Die Chefredaktion überarbeitete danach, und das ganze Heft ging noch einmal in die Dokumentation und in die Schlusskorrektur.}
-\schritt{7}{Zweite Runde}{Dem Herausgeber ging das zu schnell. Er fragte, ob gründlich genug gearbeitet worden sei, und die ehrliche Antwort war Nein. Es folgten drei tiefere Recherchen: 72 Abfragen bei arXiv, eine breitere Suche auf GitHub und die Suche nach Stimmen von Menschen, die Spiele bauen und vermarkten. Beide Serviceteile wurden neu geschrieben, die Reports um diese Stimmen ergänzt, der Herausgeber beantwortete Fragen zum Spiel. Alles Neue ging wieder in die Dokumentation und vor das Panel.}
+\schritt{7}{Zweite Runde}{Dem Herausgeber ging das zu schnell. Er fragte, ob gründlich genug gearbeitet worden sei, und die ehrliche Antwort war Nein. Es folgten tiefere Recherchen bei arXiv und GitHub und die Suche nach Stimmen aus den Studios. Preprint und Repo-Schau wurden neu geschrieben, die Reports ergänzt, der Herausgeber beantwortete Fragen. Alles Neue ging wieder in die Dokumentation und vor das Panel.}
 \schritt{8}{Bild}{\wsBilder{} Illustrationen, generiert mit Higgsfield nach Vorgaben der Chefredaktion: Gegenstände aus der Welt des Spielens, die es nicht gibt, fotografiert wie Museumsstücke. Die Titelgeschichte zeigt dagegen fünf Originalaufnahmen aus dem Spiel. \mvbildzusatz}
 \schritt{9}{Satz und Schlussredaktion}{Gesetzt mit LuaLaTeX in der Dokumentklasse der ersten Ausgabe, mit den Schriften Inter, XCharter, Playfair Display und JetBrains Mono. Die Chefredaktion las das Heft Seite für Seite am fertigen PDF.}
 \schritt{10}{Freigabe}{Das letzte Wort hat der Herausgeber. Ohne seine Freigabe erscheint nichts.}
@@ -62,9 +62,9 @@
 
 \textbf{Hinter Anmeldeschranken lesen.} Der Bericht zur GDC-Umfrage vom November lag uns nur über zwei Fachportale vor, zwei Zitate nur als Überschrift. Solche Stellen sind im Text zugeschrieben.
 
-\textbf{Überall nachzählen.} Die Schnittstelle von GitHub war im Prüfdurchgang gesperrt. Sterne und Lizenzen der Repo-Schau stammen aus der Recherche vom selben Tag; gegengelesen wurden nur die Projektbeschreibungen.
+\textbf{Überall nachzählen.} Die Schnittstelle von GitHub ist unserer Redaktion gesperrt. Sterne, Lizenzen und letzte Änderungen der Repo-Schau stammen von Projektseiten und Zähldiensten; bei schnell wachsenden Projekten sind die Sterne nur gerundet belegt.
 
-\textbf{Mit Menschen sprechen.} In diesem Heft kommt kein Gespräch vor, das wir selbst geführt haben. Alle Zitate stammen aus veröffentlichten Quellen.
+\textbf{Mit Menschen sprechen.} Das einzige Gespräch, das wir selbst geführt haben, ist das schriftliche mit dem Herausgeber. Alle anderen Zitate stammen aus veröffentlichten Quellen.
 
 \textbf{Echte Leser fragen.} Das Leserpanel ist simuliert. Ob dieses Heft Menschen fesselt, können nur Menschen sagen.
 

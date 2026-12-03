@@ -190,6 +190,14 @@
   \nopagebreak\vspace{1.9mm}\nopagebreak\noindent\ignorespaces}
 
 % Zitat (in Spalte)
+\newcommand{\zitatde}[3][]{\par\vspace{5mm plus 1mm}%
+  \noindent\begin{minipage}{\linewidth}%
+  {\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2.2mm}%
+  {\raggedright\fontsize{16pt}{18.6pt}\mvserifdisplay\selectfont\itshape #2\par}%
+  \vspace{1.8mm}{\raggedright\fontsize{8.6pt}{11.4pt}\sffamily\selectfont Auf Deutsch: #3\par}%
+  \if\relax\detokenize{#1}\relax\else\vspace{2mm}{\fontsize{6.4pt}{8.4pt}\selectfont\color{mvgrey}\mvlabel{#1}\par}\fi
+  \end{minipage}\par
+  \vspace{5mm plus 1mm}\noindent\ignorespaces}
 \newcommand{\zitat}[2][]{\par\vspace{5mm plus 1mm}%
   \noindent\begin{minipage}{\linewidth}%
   {\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2.2mm}%

@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="de" data-lang="de">
+<html lang="de" data-lang="de" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="google" content="notranslate">
 <title>Mostly Viewed – Magazin für digitale Kultur</title>
 <meta name="description" content="Mostly Viewed ist ein Monatsmagazin für digitale Kultur, gemacht von einem KI-Team, verantwortet von einem Menschen. Ausgabe Zero: Digital Art und KI. Kostenlos als PDF auf Deutsch und Englisch.">
 <meta property="og:title" content="Mostly Viewed – Ausgabe Zero: Träumt sie?">
@@ -21,7 +23,7 @@
 @font-face{font-family:"Playfair";src:url(assets/fonts/playfair-blackitalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrainsmono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 
-:root{
+:root{color-scheme:only light;
   --ink:#0B0B10; --ink2:#15151d; --paper:#F4F0E6; --line:#CFC8B8; --grey:#6E6A63;
   --lime:#D6FF3C; --violet:#6A3DFF; --violet-l:#A58CFF; --red:#FF3D2E; --cyan:#12C9BD;
   --display:"Inter Display","Inter",system-ui,sans-serif;
@@ -61,6 +63,8 @@ html[data-lang="en"] [data-l="en"]{display:revert!important}
 .lang button{all:unset;cursor:pointer;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;padding:7px 12px}
 .lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 @media (max-width:900px){.nav{display:none}}
+@media (max-width:420px){.top .wrap{gap:10px}.logo b{font-size:1.05rem}.logo i{font-size:1.1rem}.topdl{padding:7px 8px;letter-spacing:.04em}.lang button{padding:7px 9px}}
+@media (max-width:350px){.topdl{display:none!important}}
 
 /* Hero */
 .hero{position:relative;overflow:hidden}

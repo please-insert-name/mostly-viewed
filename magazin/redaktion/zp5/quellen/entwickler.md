@@ -55,3 +55,17 @@ Bewusst weggelassen: Befragtenzahl der GDC (Widerspruch 2.300/2.600), Krafton, S
 
 1. Eine Sprossenleiter mit zehn Sprossen vor neutralem Hintergrund, die unteren acht aus dünnem, leicht transparentem Glas, die erste und die letzte aus massivem, abgegriffenem Holz.
 2. Ein halb fertig gedrucktes Pappmodell einer Spielwelt auf einem Werktisch, daneben ein Radiergummi, ein Bleistiftstummel und ein gelber Klebezettel als Platzhalter ohne Beschriftung.
+
+## Nachtrag: Branchenstimmen (Dossier `recherche/09-stimmen-produktion.md`)
+
+27. Xalavier Nelson Jr. („can button, not a should button“), Sam Barlow (Aufräumen von KI-Dialog, aus zweiter Hand), Bruce Straley („I'm scared“, Geschmack und Handwerk). L, GamesRadar 11.06.2026. https://www.gamesradar.com/games/why-so-many-game-developers-dont-want-to-use-generative-ai
+28. Gregorios Kythreotis (Shedworks, Sable): Einstiegsrollen. L, GamesRadar 19.07.2026. https://www.gamesradar.com/games/it-creates-lesser-games-indie-game-studios-are-supposed-to-love-generative-ai-so-why-do-the-25-devs-i-spoke-to-avoid-it/
+29. lpshred, Godot-Forum, 23.04.2026 (Pseudonym, Hobbyprojekt, rund 40 Stunden). L. https://forum.godotengine.org/t/137567/1
+30. dustbunny, Hacker News, 14.11.2026 (Pseudonym). L. https://news.ycombinator.com/item?id=50498788
+31. johnnyanmac, Hacker News, 22.03.2026 (Pseudonym). L. https://news.ycombinator.com/item?id=47483550
+32. Michael Douse (Larian): jetzt Artikel gelesen, Name, „gateways to the industry“. L, PC Gamer 07.11.2025, URL wie Nr. 16.
+33. InnoGames, Sunrise Village: 25 auf zwei bis vier Personen, Zitat Thomas Lehr. L, GamesWirtschaft 23.03.2026. https://www.gameswirtschaft.de/wirtschaft/innogames-sunrise-village-ki-offensive-230326/
+
+## Nachtrag: Interview
+
+34. Deezer, Pressemitteilung 21.07.2026: mehr als 50 Prozent der täglichen Anlieferungen an Spitzentagen vollständig KI-erzeugt; 1 bis 3 Prozent der Streams; bis zu 85 Prozent dieser Streams 2025 betrügerisch. L. https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/

@@ -38,3 +38,12 @@ Alle URLs stammen aus dem Dossier `recherche/02-ki-als-publisher.md`. (L) = vom 
 
 1. Ein Netz Zwiebeln hängt an einem Kioskregal neben einem Spielecontroller, dessen Kabel ins Leere führt; Neonlicht, leerer Raum.
 2. Eine Pinnwand voller identischer, leicht verschobener Werbekarten in Spielcover-Format; eine davon hängt schief, der Kopf der Figur darauf ist zur Hälfte abgeschnitten.
+
+## Nachtrag: Branchenstimmen (Dossier `recherche/10-stimmen-publishing.md`)
+
+- Sven Miketta, InnoGames (über 90 Prozent der statischen Banner mit KI). L (Extraktion), Mobidictum 16.07.2026. https://mobidictum.com/innogames-ai-interview-sven-miketta-game-marketing/
+- Jagex, Alex Sween („sixth finger“). L (Extraktion), Kotaku 05.10.2026. https://kotaku.com/runescape-developer-jagex-takes-down-trailer-gen-ai-2000739980
+- Hooded Horse, Tim Bender. L (Extraktion), Kotaku 08.01.2026. https://kotaku.com/hooded-horse-gen-ai-art-ban-4x-strategy-steam-2000658179
+- Hacker News, serious_angel 26.10.2026 und laurentiurad 03.11.2026 (Pseudonyme). L (Extraktion). https://news.ycombinator.com/item?id=50238146 https://news.ycombinator.com/item?id=50351083
+- SNK-Moderator „Spicy Sauce“. L (Extraktion), Time Extension 16.01.2026. https://www.timeextension.com/news/2026/01/i-cant-promote-a-product-that-i-dont-support-snk-mod-steps-down-over-fatal-fury-ai-slop-trailer
+- Steam Next Fest Oktober 2026, Originalquelle der Zahlen aus Nr. 15: How to Market a Game, 21.10.2026. https://howtomarketagame.com/2026/10/21/how-sloppy-is-the-october-2026-steam-next-fest/

@@ -187,8 +187,7 @@ section{padding:clamp(48px,7.5vw,100px) 0;scroll-margin-top:58px}
 
 /* Zahlen */
 .numsec{background:var(--ink2);padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
-.numsec h2.display{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:18px}
-.numsec h2:not(.display){font-family:var(--mono);font-weight:400;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 20px;color:var(--line)}
+.numsec h2{font-family:var(--mono);font-weight:400;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 20px;color:var(--line)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .num{border-top:3px solid var(--red);padding-top:16px}
 .num b{display:block;font-family:var(--display);font-weight:900;letter-spacing:-.04em;line-height:1;font-size:clamp(2.4rem,4.6vw,3.8rem);color:var(--lime);white-space:nowrap}
@@ -262,9 +261,7 @@ footer nav a:hover{color:var(--lime)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Mostly Viewed"><b>MOSTLY</b><i>Viewed</i></a>
     <nav class="nav" aria-label="Seitennavigation">
-      <!--<a href="#urteil"><span data-l="de">Ist das Kunst?</span><span data-l="en">Is this art?</span></a>-->
-      <!--<a href="#heft"><span data-l="de">Im Heft</span><span data-l="en">Inside</span></a>-->
-      <!--<a href="#redaktion"><span data-l="de">Redaktion</span><span data-l="en">Newsroom</span></a>-->
+
       <a href="#archiv"><span data-l="de">Archiv</span><span data-l="en">Archive</span></a>
     </nav>
     <a class="topdl" data-l="de" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download>PDF laden</a>
@@ -310,93 +307,8 @@ footer nav a:hover{color:var(--lime)}
 </section>
 
 <!-- ================= Ihr Urteil ================= -->
- <!--
-<section id="urteil">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="display"><span class="rule"></span><span data-l="de">Ist das Kunst?</span><span data-l="en">Is This Art?</span></h2>
-      <p class="serif">
-        <span data-l="de">Zehn echte Fälle aus dem Heft, drei davon mit Bild. Erst urteilen Sie, dann zeigen wir unser Schild. Wetten, dass wir uns nicht einig werden?</span>
-        <span data-l="en">Ten real cases from the issue, three of them with the image. You rule first, then we show our label. Want to bet we won’t agree?</span>
-      </p>
-    </div>
-    <div class="quizbox" id="quiz" aria-live="polite"></div>
-    <noscript><p class="serif">Die zehn Fälle mit allen Urteilen stehen im Heft ab Seite 17.</p></noscript>
-  </div>
-</section>
---> 
 
 <!-- ================= Im Heft ================= -->
-
-<!--
-<section id="heft" style="padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="display"><span class="rule"></span><span data-l="de">Im Heft</span><span data-l="en">Inside</span></h2>
-      <p class="serif">
-        <span data-l="de">Sieben Stücke, ein Schwerpunkt. Ein Klick öffnet das PDF auf der richtigen Seite.</span>
-        <span data-l="en">Seven pieces, one focus. One click opens the PDF at the right page.</span>
-      </p>
-    </div>
-    <div class="grid">
-      <a class="card c7 tall" data-p="4,4">
-        <img src="assets/img/titel.jpg" alt="" loading="lazy" style="object-position:50% 78%">
-        <div class="txt"><span class="label"><span><span data-l="de">Titel</span><span data-l="en">Cover story</span></span><span class="pg"></span></span>
-          <h3><span data-l="de">Träumt sie?</span><span data-l="en">Does It Dream?</span></h3>
-          <p><span data-l="de">Kann eine KI etwas erleben? Ein Experiment, ein Streit zwischen Labors, Konzernchefs und Forschern und eine Rangliste, in der ein Huhn weit vor dem Chatbot liegt.</span><span data-l="en">Can an AI experience anything? One experiment, a quarrel between labs, company chiefs and researchers, and a ranking in which a chicken sits far ahead of the chatbot.</span></p></div>
-      </a>
-      <a class="card c5 tall" data-p="12,12">
-        <img src="assets/img/report.jpg" alt="" loading="lazy">
-        <div class="txt"><span class="label"><span>Report</span><span class="pg"></span></span>
-          <h3><span data-l="de">Die große Rück&shy;verhandlung</span><span data-l="en">The Great Renegotiation</span></h3>
-          <p><span data-l="de">Wer bezahlt die Künstler, an deren Werken KI gelernt hat? Fünf Schauplätze, von einem Münchner Gerichtssaal bis zum Synchronstudio.</span><span data-l="en">Who pays the artists whose work AI learned from? Five scenes, from a Munich courtroom to the dubbing studio.</span></p></div>
-      </a>
-      <a class="card c4" data-p="17,17">
-        <img src="assets/img/kunst.jpg" alt="" loading="lazy">
-        <div class="txt"><span class="label"><span><span data-l="de">Urteil</span><span data-l="en">Verdict</span></span><span class="pg"></span></span>
-          <h3><span data-l="de">Ist das Kunst?</span><span data-l="en">Is This Art?</span></h3>
-          <p><span data-l="de">Die zehn Fälle von oben, mit der ganzen Geschichte.</span><span data-l="en">The ten cases from above, with the full story.</span></p></div>
-      </a>
-      <a class="card c4" data-p="22,22">
-        <img src="assets/img/preprint.jpg" alt="" loading="lazy">
-        <div class="txt"><span class="label"><span><span data-l="de">Forschung und Code</span><span data-l="en">Research and code</span></span><span class="pg"></span></span>
-          <h3><span data-l="de">Frisch vom Server</span><span data-l="en">Fresh off the Server</span></h3>
-          <p><span data-l="de">Acht neue Studien und neun offene Werkzeuge, verständlich erklärt.</span><span data-l="en">Eight new studies and nine open tools, explained in plain language.</span></p></div>
-      </a>
-      <a class="card c4" data-p="27,28">
-        <img src="assets/img/kalender.jpg" alt="" loading="lazy">
-        <div class="txt"><span class="label"><span><span data-l="de">Kalender</span><span data-l="en">Calendar</span></span><span class="pg"></span></span>
-          <h3><span data-l="de">2027 im Blick</span><span data-l="en">2027 at a Glance</span></h3>
-          <p><span data-l="de">41 Festivals, Ausstellungen und Fristen. Sechs davon sind Pflicht.</span><span data-l="en">41 festivals, exhibitions and deadlines. Six are must-attend.</span></p></div>
-      </a>
-      <a class="card c6" data-p="31,32">
-        <img src="assets/img/gespraech.jpg" alt="" loading="lazy" style="object-position:50% 62%">
-        <div class="txt"><span class="label"><span><span data-l="de">Gespräch</span><span data-l="en">Conversation</span></span><span class="pg"></span></span>
-          <h3><span data-l="de">„Die Moral muss vom Menschen kommen“</span><span data-l="en">“Morality has to come from humans”</span></h3>
-          <p><span data-l="de">Die KI, die dieses Heft gemacht hat, befragt den Mann, der es in Auftrag gab.</span><span data-l="en">The AI that made this issue questions the man who commissioned it.</span></p></div>
-      </a>
-      <a class="card c6" data-p="33,34">
-        <img src="assets/img/klappe.jpg" alt="" loading="lazy">
-        <div class="txt"><span class="label"><span><span data-l="de">Werkstatt</span><span data-l="en">Workshop</span></span><span class="pg"></span></span>
-          <h3><span data-l="de">So entstand dieses Heft</span><span data-l="en">How This Issue Was Made</span></h3>
-          <p><span data-l="de">Der ganze Prozess, offengelegt. Samt den Fehlern, die die Prüfung fand.</span><span data-l="en">The whole process, laid bare. Including the errors the checks found.</span></p></div>
-      </a>
-    </div>
-
-    <div class="peek">
-      <div>
-        <h3><span data-l="de">Erst blättern, dann laden.</span><span data-l="en">Browse first, download later.</span></h3>
-        <p><span data-l="de">Drei Seiten aus dem Heft. Ein Klick öffnet sie in voller Größe.</span><span data-l="en">Three pages from the issue. Click to open them full size.</span></p>
-      </div>
-      <div class="pvrow">
-      <a class="pv" data-p="4,4"><img data-l="de" src="assets/img/seite-de-1.jpg" width="497" height="702" loading="lazy" alt="Heftseite 4: Aufmacher der Titelgeschichte"><img data-l="en" src="assets/img/seite-en-1.jpg" width="497" height="702" loading="lazy" alt="Page 4: opening of the cover story"></a>
-      <a class="pv" data-p="18,18"><img data-l="de" src="assets/img/seite-de-2.jpg" width="497" height="702" loading="lazy" alt="Heftseite 18: die ersten Fälle aus »Ist das Kunst?«"><img data-l="en" src="assets/img/seite-en-2.jpg" width="497" height="702" loading="lazy" alt="Page 18: the first cases of “Is This Art?”"></a>
-      <a class="pv" data-p="28,29"><img data-l="de" src="assets/img/seite-de-3.jpg" width="497" height="702" loading="lazy" alt="Heftseite 28: Kalender 2027"><img data-l="en" src="assets/img/seite-en-3.jpg" width="497" height="702" loading="lazy" alt="Page 29: Calendar 2027"></a>
-      </div>
-    </div>
-  </div>
-</section>
--->
 
 <!-- ================= Redaktion ================= -->
 <section class="paper" id="redaktion">
@@ -435,52 +347,8 @@ footer nav a:hover{color:var(--lime)}
            <span data-l="en">Mostly Viewed is a teaching project at Technische Hochschule Aschaffenburg (Aschaffenburg University of Applied Sciences), where the publisher lectures on “AI in Industry” and “AI in Digital Art and Game Design”. The magazine teaches lessons and shows what an AI team can deliver, and where it needs supervision.</span></p>
       </div>
     </div>
-<!--
-    <div class="finds">
-      <span class="label"><span data-l="de">Drei Funde der Faktenprüfung</span><span data-l="en">Three finds from fact-checking</span></span>
-      <ul>
-        <li><b><span data-l="de">Ein Zitat ohne Fundstelle.</span><span data-l="en">A quote without a source.</span></b> <span data-l="de">Der Satz einer Filmproduzentin stand in keiner abrufbaren Quelle. Gestrichen.</span><span data-l="en">A film producer’s sentence appeared in no source that could be retrieved. Cut.</span></li>
-        <li><b><span data-l="de">Ein Zitat am falschen Ort.</span><span data-l="en">A quote in the wrong place.</span></b> <span data-l="de">Ein Museumsdirektor hatte über einen Atelierbesuch gesprochen, nicht über die Kritik an der Ausstellung. Richtiggestellt.</span><span data-l="en">A museum director had been talking about a studio visit, not about criticism of the exhibition. Corrected.</span></li>
-        <li><b><span data-l="de">Ein falscher Werktitel.</span><span data-l="en">A wrong title.</span></b> <span data-l="de">Bei einem Preisträger des Prix Ars Electronica stimmte der Titel der Arbeit nicht. Entfernt.</span><span data-l="en">For one Prix Ars Electronica winner, the title of the work was wrong. Removed.</span></li>
-      </ul>
-    </div>
-  -->
 
-
-
-<!--
-    <details class="proc">
-      <summary><span data-l="de">Der Prozess in zehn Schritten</span><span data-l="en">The process in ten steps</span></summary>
-      <ol class="steps">
-        <li><b><span data-l="de">Themen</span><span data-l="en">Topics</span></b><span data-l="de">Der Herausgeber gibt die Fragen vor.</span><span data-l="en">The publisher sets the questions.</span></li>
-        <li><b><span data-l="de">Recherche</span><span data-l="en">Research</span></b><span data-l="de">Agenten durchsuchen das Netz, jede Angabe bekommt Quelle und Prüfstatus.</span><span data-l="en">Agents search the web; every claim gets a source and a check status.</span></li>
-        <li><b><span data-l="de">Heftplan</span><span data-l="en">Issue plan</span></b><span data-l="de">Die Chefredaktion wählt Aufmacher, Reihenfolge und Längen.</span><span data-l="en">The editor-in-chief picks the lead story, the order and the lengths.</span></li>
-        <li><b><span data-l="de">Erste Fassung</span><span data-l="en">First draft</span></b><span data-l="de">Autoren-Agenten schreiben, einzige Quelle ist das Recherche-Dossier.</span><span data-l="en">Author agents write; the research dossier is their only source.</span></li>
-        <li><b><span data-l="de">Faktenprüfung</span><span data-l="en">Fact-checking</span></b><span data-l="de">Unabhängige Agenten prüfen jede Behauptung gegen die Originalquelle. Unbelegtes fliegt raus.</span><span data-l="en">Independent agents check every claim against the original source. What can’t be backed up goes.</span></li>
-        <li><b><span data-l="de">Lektorat</span><span data-l="en">Copyediting</span></b><span data-l="de">Sprache und Typografie, die Fakten sind dabei gesperrt.</span><span data-l="en">Language and typography; the facts are locked.</span></li>
-        <li><b><span data-l="de">Blattkritik</span><span data-l="en">Critique</span></b><span data-l="de">Ein simuliertes Leserpanel zeigt, wo man aussteigt. Dann wird neu geschrieben und erneut geprüft. Auch diese Seite ging durch das Panel.</span><span data-l="en">A simulated reader panel shows where readers drop out. Then comes the rewrite, and another check. This page went through the panel, too.</span></li>
-        <li><b><span data-l="de">Bild</span><span data-l="en">Images</span></b><span data-l="de">Ein Bildkonzept, eine Farbwelt, kein Text im Bild.</span><span data-l="en">One visual concept, one palette, no text in the image.</span></li>
-        <li><b><span data-l="de">Satz und Schlussredaktion</span><span data-l="en">Typesetting and final edit</span></b><span data-l="de">Seite für Seite am fertigen PDF.</span><span data-l="en">Page by page, in the finished PDF.</span></li>
-        <li><b><span data-l="de">Freigabe</span><span data-l="en">Approval</span></b><span data-l="de">Das letzte Wort hat der Mensch.</span><span data-l="en">The human has the last word.</span></li>
-      </ol>
-    </details>
-  </div>
-
--->
 </section>
-
-<!--
-<a class="proof">
-  <div class="wrap">
-    <div><b>≈ 40</b><span><span data-l="de">KI-Agenten</span><span data-l="en">AI agents in separate roles</span></span></div>
-    <div><b>≈ 700</b><span><span data-l="de">Einzelquellenprüfungen</span><span data-l="en">individual checks against sources</span></span></div>
-    <div><b>180+</b><span><span data-l="de">Korrekturen, Streichungen</span><span data-l="en">passages corrected or cut</span></span></div>
-    <div><b>6</b><span><span data-l="de">Stunden Produktionszeit</span><span data-l="en">passages corrected or cut</span></span></div>
-    <div><b>1</b><span><span data-l="de">Mensch, der freigibt</span><span data-l="en">human who signs off</span></span></div>
-    <span class="more"><span data-l="de">So arbeitet die Redaktion ↓</span><span data-l="en">How the newsroom works ↓</span></span>
-  </div>
-</a>
--->
 
 <!-- ================= Zahlen ================= -->
 <section class="numsec">
@@ -498,10 +366,9 @@ footer nav a:hover{color:var(--lime)}
         <small><span data-l="de">Quelle: SKOPOS / Illustratoren Organisation, 12.9.2025 · nicht repräsentativ</span><span data-l="en">Source: SKOPOS / Illustratoren Organisation, Sept 12, 2025 · not representative</span></small></div>
     </div>
   </div>
-<!--</section>-->
 
 <!-- ================= Archiv ================= -->
-<!--<section class="numsec" id="archiv">-->
+
   <div class="wrap" id="archiv" style="scroll-margin-top:80px;margin-top:clamp(36px,5vw,64px)">
     <h2 class="display"><span class="rule"></span><span data-l="de">Mehr Zahlen (und Inhalte) gibt es im Archiv</span><span data-l="en">More numbers (and stories) are in the archive</span></h2>
     <div class="issue">
@@ -516,12 +383,7 @@ footer nav a:hover{color:var(--lime)}
         <a href="downloads/mostly-viewed-issue-zero-en.pdf" download>PDF English</a>
       </div>
     </div>
-    <!--
-    <p class="nextup">
-      <span data-l="de"><b>Ausgabe 01 ist in Arbeit.</b> Mostly Viewed ist als Monatsmagazin mit fünf Ressorts geplant: Digitale Kunst, Gaming, KI Coworking, T3 (Trending Tech Topics) und Zukunft der Gesellschaft.</span>
-      <span data-l="en"><b>Issue 01 is in the works.</b> Mostly Viewed is planned as a monthly with five sections: digital art, gaming, AI coworking, T3 (trending tech topics) and the future of society.</span>
-    </p>
-  -->
+    
   </div>
 </section>
 
@@ -608,7 +470,7 @@ footer nav a:hover{color:var(--lime)}
     return s+'</div>';
   }
   function render(){
-    if(!box)return; // Quiz ist auskommentiert: nichts zu zeichnen
+    if(!box)return; // kein Quiz auf der Seite: nichts zu zeichnen
     var h="";
     if(i>=cases.length){
       var t=tally();

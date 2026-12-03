@@ -1,0 +1,5 @@
+Schriften, als Teilmenge (lateinische Zeichen) im Format WOFF2 eingebunden:
+Inter und Inter Display – Rasmus Andersson – SIL Open Font License 1.1
+Playfair Display – Claus Eggers Sørensen – SIL Open Font License 1.1
+JetBrains Mono – JetBrains – SIL Open Font License 1.1
+Lizenztext: https://openfontlicense.org

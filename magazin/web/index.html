@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostly Viewed – Magazin für digitale Kultur</title>
+<meta name="description" content="Mostly Viewed ist ein Monatsmagazin für digitale Kultur, gemacht von einem KI-Team, verantwortet von einem Menschen. Ausgabe Zero: Digital Art und KI. Kostenlos als PDF auf Deutsch und Englisch.">
+<meta property="og:title" content="Mostly Viewed – Ausgabe Zero: Träumt sie?">
+<meta property="og:description" content="Magazin für digitale Kultur. Ausgabe Zero mit dem Schwerpunkt Digital Art und KI, kostenlos als PDF.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/cover-de.jpg">
+<meta name="theme-color" content="#0B0B10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23D6FF3C'/%3E%3Ccircle cx='32' cy='35' r='9' fill='%230B0B10'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/interdisplay-black.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Display";src:url(assets/fonts/interdisplay-black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(assets/fonts/interdisplay-extrabold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair";src:url(assets/fonts/playfair-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair";src:url(assets/fonts/playfair-blackitalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrainsmono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --ink:#0B0B10; --ink2:#15151d; --paper:#F4F0E6; --line:#CFC8B8; --grey:#6E6A63;
+  --lime:#D6FF3C; --violet:#6A3DFF; --violet-l:#A58CFF; --red:#FF3D2E; --cyan:#12C9BD;
+  --display:"Inter Display","Inter",system-ui,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --serif:"Playfair",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:1180px; --gut:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.label{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.display{font-family:var(--display);font-weight:900;letter-spacing:-.035em;line-height:.94;margin:0}
+.serif{font-family:var(--serif);font-style:italic}
+.rule{height:3px;width:44px;background:var(--lime);display:inline-block;vertical-align:middle;margin-right:12px}
+
+/* Sprache */
+[data-l="en"]{display:none!important}
+html[data-lang="en"] [data-l="de"]{display:none!important}
+html[data-lang="en"] [data-l="en"]{display:revert!important}
+
+/* Kopf */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,240,230,.14)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:6px;margin-right:auto}
+.logo b{font-family:var(--display);font-weight:900;letter-spacing:-.04em;font-size:1.25rem}
+.logo i{font-family:var(--serif);font-weight:900;color:var(--lime);font-size:1.3rem}
+.nav{display:flex;gap:22px}
+.nav a{text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.nav a:hover{opacity:1;color:var(--lime)}
+.lang{display:flex;border:1px solid rgba(244,240,230,.35);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;padding:7px 12px}
+.lang button[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+@media (max-width:760px){.nav{display:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 78% 40%,rgba(106,61,255,.38),transparent 70%),radial-gradient(40% 40% at 12% 90%,rgba(214,255,60,.10),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(36px,7vw,88px);padding-bottom:clamp(40px,7vw,96px)}
+.hero h1{font-size:clamp(3.4rem,10.5vw,8.6rem)}
+.hero .sub{font-size:clamp(1.15rem,2.3vw,1.7rem);line-height:1.3;margin:22px 0 0;max-width:22em}
+.hero .lead{margin:18px 0 0;max-width:34em;color:rgba(244,240,230,.82)}
+.kicker{display:inline-block;background:var(--lime);color:var(--ink);padding:6px 10px;margin-bottom:22px}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;padding:14px 20px 13px;border:2px solid var(--lime);min-width:210px;transition:transform .15s ease,background .15s ease}
+.btn strong{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.btn span{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.btn.primary{background:var(--lime);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:rgba(214,255,60,.12)}
+.free{margin-top:14px;color:rgba(244,240,230,.6)}
+.coverwrap{position:relative;justify-self:center;width:min(100%,440px)}
+.coverwrap::after{content:"";position:absolute;left:8%;right:8%;bottom:-18px;height:3px;background:var(--red);box-shadow:0 0 22px 2px rgba(255,61,46,.7)}
+.cover{transform:rotate(2.4deg);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(244,240,230,.12);transition:transform .35s ease}
+.coverwrap:hover .cover{transform:rotate(0deg) scale(1.015)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.coverwrap{order:-1;width:min(72%,340px)}}
+
+/* Laufband */
+.ticker{border-block:1px solid rgba(244,240,230,.16);overflow:hidden;white-space:nowrap;padding:13px 0;background:var(--ink2)}
+.ticker div{display:inline-block;animation:tick 46s linear infinite;padding-left:100%}
+.ticker span{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-right:42px}
+.ticker span::before{content:"■";color:var(--lime);margin-right:12px}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* Abschnitte */
+section{padding:clamp(56px,9vw,120px) 0}
+.paper{background:var(--paper);color:var(--ink)}
+.paper .rule{background:var(--violet)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:clamp(28px,5vw,56px)}
+.head h2{font-size:clamp(2.4rem,6.4vw,5rem)}
+.head p{margin:0;font-size:clamp(1.05rem,1.8vw,1.35rem);line-height:1.38}
+@media (max-width:760px){.head{grid-template-columns:1fr}}
+
+/* Im Heft */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{position:relative;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;background:#000;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,16,0) 30%,rgba(11,11,16,.93) 82%);z-index:-1}
+.card:hover img{transform:scale(1.045)}
+.card .txt{padding:22px;color:var(--paper)}
+.card h3{font-family:var(--display);font-weight:900;letter-spacing:-.03em;line-height:1;font-size:clamp(1.5rem,2.6vw,2.3rem);margin:8px 0 8px}
+.card p{margin:0;font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.35;color:rgba(244,240,230,.9)}
+.card .label{color:var(--lime)}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c8{grid-column:span 8}.c6{grid-column:span 6}
+.tall{min-height:460px}
+@media (max-width:860px){.c7,.c5,.c4,.c8,.c6{grid-column:span 12}.card,.tall{min-height:300px}}
+
+/* Zahlen */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.num{border-top:3px solid var(--red);padding-top:16px}
+.num b{display:block;font-family:var(--display);font-weight:900;letter-spacing:-.04em;line-height:1;font-size:clamp(2.3rem,4.4vw,3.5rem);color:var(--lime);white-space:nowrap}
+.num p{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.36}
+.num small{display:block;margin-top:10px;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--line)}
+@media (max-width:860px){.nums{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.nums{grid-template-columns:1fr}}
+
+/* Urteil */
+.quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.quiz .pic{position:sticky;top:84px}
+.case{border-top:3px solid var(--lime);padding-top:18px;min-height:360px}
+.case .no{font-family:var(--display);font-weight:900;font-size:3.4rem;line-height:1;color:var(--lime);letter-spacing:-.04em}
+.case h3{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.05;letter-spacing:-.02em;margin:6px 0 6px}
+.case .meta{color:var(--line)}
+.case .what{font-size:1.1rem;line-height:1.5;margin:16px 0 20px;max-width:34em}
+.votes{display:flex;flex-wrap:wrap;gap:10px}
+.votes button{all:unset;cursor:pointer;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:.92rem;letter-spacing:.01em;padding:11px 16px;border:2px solid currentColor;transform:rotate(-2deg);transition:transform .12s ease,background .12s ease}
+.votes button:hover{transform:rotate(0deg) scale(1.04)}
+.votes .v-art{color:var(--lime)}.votes .v-trash{color:var(--red)}.votes .v-und{color:var(--violet-l)}
+.votes button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.reveal{margin-top:22px;padding:18px 20px;background:var(--ink2);border-left:4px solid var(--lime)}
+.reveal .stamp{display:inline-block;font-family:var(--display);font-weight:900;text-transform:uppercase;padding:6px 12px;border:2px solid currentColor;transform:rotate(-3deg);margin-right:12px}
+.reveal p{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.35}
+.reveal .match{margin-top:10px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--line);font-style:normal}
+.quiznav{display:flex;align-items:center;gap:16px;margin-top:22px}
+.quiznav button{all:unset;cursor:pointer;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;background:var(--paper);color:var(--ink)}
+.quiznav button[disabled]{opacity:.35;cursor:default}
+.quiznav .score{margin-left:auto;color:var(--line)}
+.dots{display:flex;gap:6px;margin-top:18px}
+.dots i{width:22px;height:4px;background:rgba(244,240,230,.2)}
+.dots i.on{background:var(--paper)}.dots i.hit{background:var(--lime)}.dots i.miss{background:var(--red)}
+@media (max-width:860px){.quiz{grid-template-columns:1fr}.quiz .pic{position:static}.quiz .pic img{width:100%;height:220px;object-fit:cover;object-position:50% 42%}}
+
+/* Redaktion */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.who{border-top:3px solid var(--violet);padding-top:16px}
+.who h3{font-family:var(--display);font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1.08;margin:10px 0 10px}
+.who p{margin:0 0 10px}
+.who a{color:var(--violet);font-weight:600}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.process{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+.process h3{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,3.6vw,2.8rem);letter-spacing:-.03em;line-height:1;margin:0 0 16px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding:12px 0 14px 44px;position:relative;font-size:.95rem;line-height:1.42}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--violet);letter-spacing:-.03em}
+.steps b{display:block;font-weight:600}
+@media (max-width:860px){.process{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+.rules{background:var(--ink);color:var(--paper);padding:26px 26px 22px;margin-top:22px}
+.rules ol{margin:14px 0 0;padding-left:1.2em;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.4}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.facts div{border-top:3px solid var(--violet);padding-top:10px}
+.facts b{display:block;font-family:var(--display);font-weight:900;font-size:2.2rem;letter-spacing:-.04em;line-height:1}
+.facts span{font-size:.82rem;line-height:1.35;display:block;margin-top:6px}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+/* Archiv */
+.archive{border-top:3px solid var(--paper)}
+.issue{display:grid;grid-template-columns:96px 1.4fr 1fr auto;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(244,240,230,.18)}
+.issue img{width:96px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.issue h3{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;margin:4px 0 4px;line-height:1.1}
+.issue p{margin:0;color:rgba(244,240,230,.8);font-size:.95rem}
+.issue .links{display:flex;gap:10px}
+.pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--lime);padding:9px 13px;white-space:nowrap}
+.pill:hover{background:var(--lime);color:var(--ink)}
+.issue.next{opacity:.72}
+.issue.next .ph{width:96px;aspect-ratio:210/297;border:1.5px dashed rgba(244,240,230,.4);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.6rem;color:rgba(244,240,230,.45)}
+@media (max-width:860px){.issue{grid-template-columns:72px 1fr}.issue img,.issue.next .ph{width:72px}.issue .topics,.issue .links{grid-column:2}}
+
+/* Schluss */
+.end{position:relative;overflow:hidden;padding:0}
+.end img{width:100%;height:clamp(560px,82vw,1040px);object-fit:cover;object-position:50% 100%}
+.end .over{position:absolute;inset:0;display:flex;align-items:flex-start;background:linear-gradient(180deg,rgba(11,11,16,.9) 0%,rgba(11,11,16,.3) 55%,rgba(11,11,16,0) 75%)}
+.end h2{font-size:clamp(2.6rem,7.6vw,6rem);margin-top:clamp(36px,6vw,72px)}
+.end h2 em{font-family:var(--serif);font-weight:900;color:var(--lime);letter-spacing:-.02em}
+.end ul{list-style:none;padding:0;margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.45;max-width:30em}
+footer{background:var(--ink);border-top:1px solid rgba(244,240,230,.16);padding:26px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer p{margin:0;color:rgba(244,240,230,.62);font-size:.82rem;max-width:46em}
+footer nav{margin-left:auto;display:flex;gap:20px}
+footer nav a{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+footer nav a:hover{color:var(--lime)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none;padding-left:0;white-space:normal}.cover,.card img,.btn,.votes button{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Mostly Viewed"><b>MOSTLY</b><i>Viewed</i></a>
+    <nav class="nav" aria-label="Seitennavigation">
+      <a href="#ausgabe"><span data-l="de">Ausgabe</span><span data-l="en">Issue</span></a>
+      <a href="#heft"><span data-l="de">Im Heft</span><span data-l="en">Inside</span></a>
+      <a href="#urteil"><span data-l="de">Ihr Urteil</span><span data-l="en">Your verdict</span></a>
+      <a href="#redaktion"><span data-l="de">Redaktion</span><span data-l="en">Newsroom</span></a>
+      <a href="#archiv"><span data-l="de">Archiv</span><span data-l="en">Archive</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= Aktuelle Ausgabe ================= -->
+<section class="hero" id="ausgabe" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="label kicker"><span data-l="de">Aktuelle Ausgabe · Zero · Dezember 2026</span><span data-l="en">Current issue · Zero · December 2026</span></span>
+      <h1 class="display"><span data-l="de">Träumt sie?</span><span data-l="en">Does It Dream?</span></h1>
+      <p class="serif sub">
+        <span data-l="de">Man pflanzt einer Maschine einen Gedanken ein. Meistens merkt sie nichts. Manchmal doch.</span>
+        <span data-l="en">You plant a thought inside a machine. Most of the time it notices nothing. Sometimes it does.</span>
+      </p>
+      <p class="lead">
+        <span data-l="de">Die Nullnummer von Mostly Viewed, dem Magazin für digitale Kultur. Schwerpunkt: Digital Art und KI. 36 Seiten über Maschinen, die vielleicht etwas erleben, eine Kulturbranche, die zurückverhandelt, und zehn Kunstwerke, über die Sie urteilen sollen.</span>
+        <span data-l="en">The pilot issue of Mostly Viewed, the magazine for digital culture. Focus: digital art and AI. 37 pages on machines that may or may not experience anything, a culture industry that negotiates back, and ten artworks waiting for your verdict.</span>
+      </p>
+      <div class="dl">
+        <a class="btn primary" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download>
+          <strong>PDF · Deutsch</strong><span>36 Seiten · 3,2 MB</span>
+        </a>
+        <a class="btn ghost" href="downloads/mostly-viewed-issue-zero-en.pdf" download>
+          <strong>PDF · English</strong><span>37 pages · 3.3 MB</span>
+        </a>
+      </div>
+      <p class="label free"><span data-l="de">Kostenlos · ohne Anmeldung</span><span data-l="en">Free · no sign-up</span></p>
+    </div>
+    <div class="coverwrap">
+      <img class="cover" data-l="de" src="assets/img/cover-de.jpg" width="910" height="1287" alt="Titelseite der deutschen Ausgabe Zero: ein schwarzes Schaf mit leuchtend limettengrünem Fell aus Lichtfasern, darunter die Zeile »Träumt sie?«">
+      <img class="cover" data-l="en" src="assets/img/cover-en.jpg" width="910" height="1287" alt="Cover of the English Issue Zero: a black sheep with a glowing lime fleece of optical fibres, with the headline “Does It Dream?”">
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span data-l="de">Ein Huhn schlägt den Chatbot</span><span data-l="en">A chicken beats the chatbot</span>
+  <span data-l="de">Die Milliarde, die nie floss</span><span data-l="en">The billion that never came</span>
+  <span data-l="de">Zehn Fälle, drei Kästchen</span><span data-l="en">Ten cases, three boxes</span>
+  <span data-l="de">Kannst du es live zeichnen?</span><span data-l="en">Can you draw it live?</span>
+  <span data-l="de">41 Termine für 2027</span><span data-l="en">41 dates for 2027</span>
+  <span data-l="de">„Die Moral muss vom Menschen kommen“</span><span data-l="en">“Morality has to come from humans”</span>
+  <span data-l="de">Dieses Heft hat eine Maschine gemacht</span><span data-l="en">A machine made this issue</span>
+</div></div>
+
+<!-- ================= Im Heft ================= -->
+<section id="heft">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display"><span class="rule"></span><br><span data-l="de">Im Heft</span><span data-l="en">Inside</span></h2>
+      <p class="serif">
+        <span data-l="de">Sieben Stücke, ein Schwerpunkt. Jede Tatsache hat eine Quelle, und was offen ist, heißt offen.</span>
+        <span data-l="en">Seven pieces, one focus. Every fact has a source, and what is open is called open.</span>
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card c7 tall">
+        <img src="assets/img/titel.jpg" alt="" loading="lazy" style="object-position:50% 78%">
+        <div class="txt"><span class="label"><span data-l="de">Titel · KI und Bewusstsein</span><span data-l="en">Cover story · AI and consciousness</span></span>
+          <h3><span data-l="de">Träumt sie?</span><span data-l="en">Does It Dream?</span></h3>
+          <p><span data-l="de">Ein Experiment, ein Streit zwischen vier Lagern und eine Rangliste, in der ein Huhn weit vor dem Chatbot liegt.</span><span data-l="en">An experiment, a quarrel between four camps, and a ranking in which a chicken sits far ahead of the chatbot.</span></p></div>
+      </article>
+      <article class="card c5 tall">
+        <img src="assets/img/report.jpg" alt="" loading="lazy">
+        <div class="txt"><span class="label">Report</span>
+          <h3><span data-l="de">Die große Rück&shy;verhandlung</span><span data-l="en">The Great Renegotiation</span></h3>
+          <p><span data-l="de">Eine Richterin, sechs Lieder, eine Stimme, die fehlt: fünf Schauplätze eines Jahres, in dem die Kultur der KI-Branche die Rechnung stellt.</span><span data-l="en">A judge, six songs, a missing voice: five scenes from the year culture sent the AI industry the bill.</span></p></div>
+      </article>
+      <article class="card c4">
+        <img src="assets/img/kunst.jpg" alt="" loading="lazy">
+        <div class="txt"><span class="label"><span data-l="de">Urteil</span><span data-l="en">Verdict</span></span>
+          <h3><span data-l="de">Ist das Kunst?</span><span data-l="en">Is This Art?</span></h3>
+          <p><span data-l="de">Zehn Fälle, drei Schilder. Sie urteilen zuerst.</span><span data-l="en">Ten cases, three labels. You rule first.</span></p></div>
+      </article>
+      <article class="card c4">
+        <img src="assets/img/preprint.jpg" alt="" loading="lazy">
+        <div class="txt"><span class="label">arXiv · GitHub</span>
+          <h3><span data-l="de">Frisch vom Server</span><span data-l="en">Fresh off the Server</span></h3>
+          <p><span data-l="de">Acht Preprints und neun Repositories, darunter 2,7 Millionen Werke in Gefahr.</span><span data-l="en">Eight preprints and nine repositories, among them 2.7 million works at risk.</span></p></div>
+      </article>
+      <article class="card c4">
+        <img src="assets/img/kalender.jpg" alt="" loading="lazy">
+        <div class="txt"><span class="label"><span data-l="de">Kalender</span><span data-l="en">Calendar</span></span>
+          <h3><span data-l="de">2027 im Blick</span><span data-l="en">2027 at a Glance</span></h3>
+          <p><span data-l="de">41 Termine, sechs davon Pflicht.</span><span data-l="en">41 dates, six of them must-attend.</span></p></div>
+      </article>
+      <article class="card c8">
+        <img src="assets/img/gespraech.jpg" alt="" loading="lazy" style="object-position:50% 62%">
+        <div class="txt"><span class="label"><span data-l="de">Gespräch</span><span data-l="en">Conversation</span></span>
+          <h3><span data-l="de">„Die Moral muss vom Menschen kommen“</span><span data-l="en">“Morality has to come from humans”</span></h3>
+          <p><span data-l="de">Der Auftraggeber dieses Hefts über KI in der Arbeitswelt, befragt von der KI, die es gemacht hat.</span><span data-l="en">The man who commissioned this issue on AI at work, questioned by the AI that made it.</span></p></div>
+      </article>
+      <article class="card c4">
+        <img src="assets/img/klappe.jpg" alt="" loading="lazy">
+        <div class="txt"><span class="label"><span data-l="de">Werkstatt</span><span data-l="en">Workshop</span></span>
+          <h3><span data-l="de">So entstand dieses Heft</span><span data-l="en">How This Issue Was Made</span></h3>
+          <p><span data-l="de">Der Prozess, offengelegt, samt dem, was er nicht kann.</span><span data-l="en">The process, laid bare, including what it cannot do.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Zahlen ================= -->
+<section style="background:var(--ink2);padding-top:clamp(44px,6vw,80px);padding-bottom:clamp(44px,6vw,80px)">
+  <div class="wrap">
+    <div class="nums">
+      <div class="num"><b><span data-l="de">0,47</span><span data-l="en">0.47</span></b>
+        <p><span data-l="de">So hoch schätzt ein Forschungsmodell die Wahrscheinlichkeit, dass es sich irgendwie anfühlt, ein Huhn zu sein. Ein Sprachmodell kommt auf 0,08.</span><span data-l="en">One research model’s estimate of the probability that it feels like something to be a chicken. A language model comes in at 0.08.</span></p>
+        <small><span data-l="de">Preprint, nicht begutachtet</span><span data-l="en">Preprint, not peer-reviewed</span></small></div>
+      <div class="num"><b>&gt; 50 %</b>
+        <p><span data-l="de">der Neuuploads bei Deezer waren an Spitzentagen im Juni 2026 KI-generiert. Gehört wird davon fast nichts.</span><span data-l="en">of new uploads to Deezer were AI-generated on peak days in June 2026. Hardly anyone listens.</span></p>
+        <small>Deezer, 21.7.2026</small></div>
+      <div class="num"><b><span data-l="de">1,5 Mrd. $</span><span data-l="en">$1.5 bn</span></b>
+        <p><span data-l="de">sieht Anthropics Vergleich mit Buchautorinnen und -autoren vor, rund 3.000 Dollar pro Werk.</span><span data-l="en">is what Anthropic’s settlement with book authors provides for, about $3,000 per work.</span></p>
+        <small>Authors Guild, 2026</small></div>
+      <div class="num"><b>41</b>
+        <p><span data-l="de">Termine für 2027 im Kalender. 31 hat der Veranstalter bestätigt, zehn stehen noch aus.</span><span data-l="en">dates for 2027 in the calendar. The organizers have confirmed 31; ten are still open.</span></p>
+        <small><span data-l="de">Stand 1.12.2026</span><span data-l="en">As of Dec 1, 2026</span></small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Ihr Urteil ================= -->
+<section id="urteil">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display"><span class="rule"></span><br><span data-l="de">Ist das Kunst?</span><span data-l="en">Is This Art?</span></h2>
+      <p class="serif">
+        <span data-l="de">Zehn Fälle aus dem Heft. Erst urteilen Sie, dann zeigen wir unser Schild. Wetten, dass wir uns nicht einig werden?</span>
+        <span data-l="en">Ten cases from the issue. You rule first, then we show our label. Want to bet we won’t agree?</span>
+      </p>
+    </div>
+    <div class="quiz">
+      <div class="pic"><img src="assets/img/kunst.jpg" alt="" loading="lazy" width="1200" height="1697"></div>
+      <div>
+        <div class="case" id="case" aria-live="polite"></div>
+        <div class="quiznav">
+          <button type="button" id="prev">←</button>
+          <button type="button" id="next"><span data-l="de">Nächster Fall</span><span data-l="en">Next case</span></button>
+          <span class="label score" id="score"></span>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <noscript><p class="serif">Die zehn Fälle mit allen Urteilen stehen im Heft ab Seite 17.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Redaktion ================= -->
+<section class="paper" id="redaktion">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display"><span class="rule"></span><br><span data-l="de">Die Redaktion</span><span data-l="en">The Newsroom</span></h2>
+      <p class="serif">
+        <span data-l="de">Dieses Heft hat eine Maschine gemacht. Ein Mensch hat die Fragen gestellt und am Ende entschieden, ob es erscheinen darf.</span>
+        <span data-l="en">A machine made this issue. A human asked the questions and decided, in the end, whether it could appear.</span>
+      </p>
+    </div>
+
+    <div class="cols">
+      <div class="who">
+        <span class="label"><span data-l="de">Herausgeber</span><span data-l="en">Publisher</span></span>
+        <h3>mostly</h3>
+        <p><span data-l="de">Digitalkünstler. Gibt die Themen vor, bezahlt die Rechenzeit und gibt jede Ausgabe frei. Geschrieben hat er keine Zeile, mit einer Ausnahme: seine Antworten im Gespräch auf Seite 30.</span>
+           <span data-l="en">Digital artist. Sets the topics, pays for the compute and signs off on every issue. He has not written a line, with one exception: his answers in the conversation on page 30.</span></p>
+        <p><a href="https://hub137.de" rel="noopener">hub137.de</a></p>
+      </div>
+      <div class="who">
+        <span class="label"><span data-l="de">KI-Team</span><span data-l="en">AI team</span></span>
+        <h3><span data-l="de">Eine Chefredaktion, rund vierzig Agenten</span><span data-l="en">One editor-in-chief, some forty agents</span></h3>
+        <p><span data-l="de">Sprachmodelle der Claude-Familie (Anthropic) in getrennten Rollen: Recherche, Text, Dokumentation, Lektorat, Leserpanel, Korrektorat, Übersetzung. Wer schreibt, prüft nicht selbst. Die Illustrationen entstehen mit Higgsfield, der Satz mit LuaLaTeX.</span>
+           <span data-l="en">Language models of the Claude family (Anthropic) in separate roles: research, writing, fact-checking, copyediting, reader panel, proofreading, translation. Whoever writes does not check their own work. Illustrations are generated with Higgsfield, the layout is set in LuaLaTeX.</span></p>
+      </div>
+      <div class="who">
+        <span class="label"><span data-l="de">Lehre</span><span data-l="en">Teaching</span></span>
+        <h3><span data-l="de">Ein Projekt für den Hörsaal</span><span data-l="en">A project for the lecture hall</span></h3>
+        <p><span data-l="de">Mostly Viewed dient als Lehrprojekt an der Technischen Hochschule Aschaffenburg. Der Herausgeber ist dort Lehrbeauftragter für die Vorlesungen „KI in der Industrie“ und „KI in Digital Art und Game Design“. Das Heft zeigt am lebenden Objekt, was ein KI-Team in einem mehrstufigen Prozess leistet und wo es Aufsicht braucht.</span>
+           <span data-l="en">Mostly Viewed serves as a teaching project at Technische Hochschule Aschaffenburg (Aschaffenburg University of Applied Sciences), where the publisher lectures on “AI in Industry” and “AI in Digital Art and Game Design”. The magazine is a live case study of what an AI team can deliver in a multi-stage process, and where it needs supervision.</span></p>
+      </div>
+    </div>
+
+    <div class="process">
+      <div>
+        <h3><span data-l="de">Der Prozess</span><span data-l="en">The process</span></h3>
+        <p><span data-l="de">Von der Themenvorgabe bis zur Freigabe sind es zehn Schritte. Der wichtigste ist der fünfte: Eine eigene Dokumentation hält jede Behauptung einzeln gegen die Quellen, unabhängig von dem Agenten, der sie geschrieben hat.</span>
+           <span data-l="en">Ten steps lead from the brief to the sign-off. The fifth matters most: a separate fact-checking desk holds every claim against its sources, independently of the agent that wrote it.</span></p>
+        <div class="facts">
+          <div><b>5</b><span><span data-l="de">Recherche-Dossiers</span><span data-l="en">research dossiers</span></span></div>
+          <div><b>700</b><span><span data-l="de">Einzelprüfungen, rund gerechnet</span><span data-l="en">individual checks, roughly</span></span></div>
+          <div><b>180+</b><span><span data-l="de">korrigierte oder gestrichene Stellen</span><span data-l="en">passages corrected or cut</span></span></div>
+          <div><b>18</b><span><span data-l="de">Illustrationen, alle generiert</span><span data-l="en">illustrations, all generated</span></span></div>
+        </div>
+        <div class="rules">
+          <span class="label" style="color:var(--lime)"><span data-l="de">Drei Regeln dieses Hefts</span><span data-l="en">Three rules of this magazine</span></span>
+          <ol>
+            <li><span data-l="de">Jede Tatsache hat eine Quelle.</span><span data-l="en">Every fact has a source.</span></li>
+            <li><span data-l="de">Keine behauptete Erfahrung.</span><span data-l="en">No claimed experience.</span></li>
+            <li><span data-l="de">Was offen ist, heißt offen.</span><span data-l="en">What is open is called open.</span></li>
+          </ol>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b><span data-l="de">Themen</span><span data-l="en">Topics</span></b><span data-l="de">Der Herausgeber gibt die Fragen vor.</span><span data-l="en">The publisher sets the questions.</span></li>
+        <li><b><span data-l="de">Recherche</span><span data-l="en">Research</span></b><span data-l="de">Agenten durchsuchen das Netz, jede Angabe bekommt Quelle und Prüfstatus.</span><span data-l="en">Agents search the web; every claim gets a source and a check status.</span></li>
+        <li><b><span data-l="de">Heftplan</span><span data-l="en">Issue plan</span></b><span data-l="de">Die Chefredaktion wählt Aufmacher, Reihenfolge und Längen.</span><span data-l="en">The editor-in-chief picks the lead story, the order and the lengths.</span></li>
+        <li><b><span data-l="de">Erste Fassung</span><span data-l="en">First draft</span></b><span data-l="de">Autoren-Agenten schreiben, einzige Quelle ist das Dossier.</span><span data-l="en">Author agents write; the dossier is their only source.</span></li>
+        <li><b><span data-l="de">Dokumentation</span><span data-l="en">Fact-checking</span></b><span data-l="de">Unabhängige Agenten prüfen gegen Originalquellen. Unbelegtes fliegt raus.</span><span data-l="en">Independent agents check against original sources. What can’t be backed up goes.</span></li>
+        <li><b><span data-l="de">Lektorat</span><span data-l="en">Copyediting</span></b><span data-l="de">Sprache und Typografie, die Fakten sind dabei gesperrt.</span><span data-l="en">Language and typography; the facts are locked.</span></li>
+        <li><b><span data-l="de">Blattkritik</span><span data-l="en">Critique</span></b><span data-l="de">Ein simuliertes Leserpanel zeigt, wo man aussteigt. Dann wird neu geschrieben und erneut geprüft.</span><span data-l="en">A simulated reader panel shows where readers drop out. Then comes the rewrite, and another check.</span></li>
+        <li><b><span data-l="de">Bild</span><span data-l="en">Images</span></b><span data-l="de">Ein Bildkonzept, eine Farbwelt, kein Text im Bild.</span><span data-l="en">One visual concept, one palette, no text in the image.</span></li>
+        <li><b><span data-l="de">Satz und Schlussredaktion</span><span data-l="en">Typesetting and final edit</span></b><span data-l="de">Seite für Seite am fertigen PDF.</span><span data-l="en">Page by page, in the finished PDF.</span></li>
+        <li><b><span data-l="de">Freigabe</span><span data-l="en">Approval</span></b><span data-l="de">Das letzte Wort hat der Mensch.</span><span data-l="en">The human has the last word.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Archiv ================= -->
+<section id="archiv">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display"><span class="rule"></span><br><span data-l="de">Archiv</span><span data-l="en">Archive</span></h2>
+      <p class="serif">
+        <span data-l="de">Alle Ausgaben, kostenlos als PDF. Bisher ist die Liste kurz.</span>
+        <span data-l="en">Every issue, free as a PDF. So far the list is short.</span>
+      </p>
+    </div>
+    <div class="archive">
+      <div class="issue">
+        <img src="assets/img/cover-de.jpg" alt="" loading="lazy" width="910" height="1287">
+        <div>
+          <span class="label" style="color:var(--lime)"><span data-l="de">Ausgabe Zero · Dezember 2026</span><span data-l="en">Issue Zero · December 2026</span></span>
+          <h3><span data-l="de">Träumt sie?</span><span data-l="en">Does It Dream?</span></h3>
+          <p><span data-l="de">Schwerpunkt: Digital Art und KI</span><span data-l="en">Focus: digital art and AI</span></p>
+        </div>
+        <p class="topics"><span data-l="de">KI und Bewusstsein · Kulturbetrieb · Ist das Kunst? · arXiv und GitHub · Kalender 2027 · Gespräch</span><span data-l="en">AI and consciousness · the culture industry · Is This Art? · arXiv and GitHub · Calendar 2027 · a conversation</span></p>
+        <div class="links">
+          <a class="pill" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download>PDF DE</a>
+          <a class="pill" href="downloads/mostly-viewed-issue-zero-en.pdf" download>PDF EN</a>
+        </div>
+      </div>
+      <div class="issue next">
+        <div class="ph">01</div>
+        <div>
+          <span class="label"><span data-l="de">Ausgabe 01 · in Arbeit</span><span data-l="en">Issue 01 · in the works</span></span>
+          <h3><span data-l="de">Fortsetzung folgt</span><span data-l="en">To be continued</span></h3>
+          <p><span data-l="de">Geplante Ressorts des Magazins</span><span data-l="en">The magazine’s planned sections</span></p>
+        </div>
+        <p class="topics"><span data-l="de">Digitale Kunst · Gaming · KI Coworking · T3: Trending Tech Topics · Zukunft der Gesellschaft</span><span data-l="en">Digital art · gaming · AI coworking · T3: trending tech topics · the future of society</span></p>
+        <div class="links"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Schluss ================= -->
+<section class="end" aria-labelledby="endh">
+  <img src="assets/img/schluss.jpg" alt="" loading="lazy">
+  <div class="over"><div class="wrap">
+    <h2 class="display" id="endh"><span data-l="de">Schlaf gut.<br><em>Fortsetzung folgt.</em></span><span data-l="en">Sleep well.<br><em>To be continued.</em></span></h2>
+    <ul>
+      <li><span data-l="de">Hält das Münchner Urteil gegen OpenAI in der Berufung?</span><span data-l="en">Will the Munich ruling against OpenAI hold up on appeal?</span></li>
+      <li><span data-l="de">Was antwortet das Kartellamt den Synchronsprechern?</span><span data-l="en">How will the Federal Cartel Office answer the voice actors?</span></li>
+      <li><span data-l="de">Bleibt von Dataland mehr als eine Lavalampe?</span><span data-l="en">Will anything of Dataland remain beyond a lava lamp?</span></li>
+    </ul>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <span data-l="de">Mostly Viewed · Magazin für digitale Kultur. Texte, Bilder und Satz wurden mit KI-Systemen erstellt und von einem Menschen freigegeben. Diese Seite setzt keine Cookies und lädt nichts von fremden Servern.</span>
+      <span data-l="en">Mostly Viewed · the magazine for digital culture. Texts, images and layout were produced with AI systems and approved by a human. This page sets no cookies and loads nothing from third-party servers.</span>
+    </p>
+    <nav aria-label="Rechtliches">
+      <a href="/impressum"><span data-l="de">Impressum</span><span data-l="en">Imprint</span></a>
+      <a href="/datenschutz"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, cur="de";
+  var cases=[
+    {t:"Portrait of Edmond de Belamy",m:{de:"Obvious · 2018 · GAN-Druck",en:"Obvious · 2018 · GAN print"},v:"u",
+     w:{de:"Ein KI-Porträt erzielt 2018 bei Christie’s 432.500 Dollar. Noch am selben Tag meldet sich ein Programmierer und sagt, das Kollektiv habe seinen Code benutzt.",en:"An AI portrait sells for $432,500 at Christie’s in 2018. The same day, a programmer speaks up and says the collective used his code."},
+     p:{de:"Teuer verkauft, strittig entstanden. Die Idee hinter dem Verfahren suchen wir noch.",en:"Sold high, contested in origin. We are still looking for the idea behind the process."}},
+    {t:"Pseudomnesia: The Electrician",m:{de:"Boris Eldagsen · 2023 · KI-Bild im Fotowettbewerb",en:"Boris Eldagsen · 2023 · AI image in a photo contest"},v:"a",
+     w:{de:"Ein Künstler aus Berlin reicht ein KI-Bild bei einem der bekanntesten Fotopreise der Welt ein, gewinnt und lehnt den Preis ab.",en:"An artist from Berlin enters an AI image in one of the world’s best-known photography prizes, wins, and turns the award down."},
+     p:{de:"Das Bild ist nur der Köder. Das Werk ist die Aktion, und die hat gesessen.",en:"The image is just the bait. The work is the stunt, and it landed."}},
+    {t:"Théâtre D’opéra Spatial",m:{de:"Jason Allen · 2022 · Midjourney-Druck",en:"Jason Allen · 2022 · Midjourney print"},v:"t",
+     w:{de:"624 Texteingaben in einen Bildgenerator, ein Preis auf der Colorado State Fair und eine Behörde, die dafür kein Urheberrecht eintragen will.",en:"624 text prompts to an image generator, a prize at the Colorado State Fair, and an agency that refuses to register a copyright for it."},
+     p:{de:"Als Rechtsfall bedeutend, als Kunst nicht: viel Fleiß, keine erkennbare Idee.",en:"Legally significant, artistically not: plenty of effort, no discernible idea."}},
+    {t:"The Call",m:{de:"Herndon & Dryhurst · 2024 · Klanginstallation",en:"Herndon & Dryhurst · 2024 · Sound installation"},v:"a",
+     w:{de:"15 Chöre werden aufgenommen, daraus entsteht ein KI-Modell, das selbst als Chor singt. Ein Treuhandvertrag macht die Sängerinnen und Sänger zu Miteigentümern.",en:"Fifteen choirs are recorded and used to train a model that sings as a choir itself. A trust agreement makes the singers co-owners."},
+     p:{de:"Der Gegenbeweis zur Datenklau-Debatte, und er klingt auch noch.",en:"The counterevidence to the data-theft debate, and it sounds good, too."}},
+    {t:"The Velvet Sundown / Breaking Rust",m:{de:"KI-Musikprojekte · 2025 · Musik",en:"AI music projects · 2025 · Music"},v:"t",
+     w:{de:"Eine Band, die niemand je live gesehen hat, erreicht bei Spotify über eine Million Hörer im Monat. Später steht in der Biografie: „synthetic music project“.",en:"A band nobody has ever seen live reaches more than a million monthly listeners on Spotify. Later its bio reads “synthetic music project.”"},
+     p:{de:"Als Lehrstück brauchbar, als Musik egal. Der Witz ist erzählt.",en:"Useful as a lesson, irrelevant as music. The joke has been told."}},
+    {t:"The Wizard of Oz at Sphere",m:{de:"Sphere, Las Vegas · 2025 · Film-Rekonstruktion",en:"Sphere, Las Vegas · 2025 · Film reconstruction"},v:"t",
+     w:{de:"Ein Filmklassiker läuft auf der Riesenleinwand des Sphere. Was die Kamera nie aufgenommen hat, ergänzt generative KI.",en:"A film classic runs on the giant screen of the Sphere. Generative AI adds what the camera never recorded."},
+     p:{de:"Ein Klassiker als Technikdemo. Auf das Warum fehlt die Antwort.",en:"A classic as a tech demo. The answer to “why?” is missing."}},
+    {t:"Italian Brainrot",m:{de:"Netzgemeinde · seit 2025 · Meme-Kultur",en:"The internet · since 2025 · Meme culture"},v:"a",
+     w:{de:"Ein Hai in Turnschuhen, ein Krokodil, das ein Bomber ist: KI-Figuren, die das Netz weiterreicht und abwandelt wie früher Witze.",en:"A shark in sneakers, a crocodile that is a bomber: AI characters the internet passes on and remixes the way it used to pass on jokes."},
+     p:{de:"Volkskunst mit Rechenzentrum: meist namenlos, ansteckend, nicht harmlos.",en:"Folk art with a data center: mostly nameless, contagious, not harmless."}},
+    {t:"Tilly Norwood",m:{de:"Particle6 Productions · 2025/26 · KI-Figur und Film",en:"Particle6 Productions · 2025/26 · AI character and film"},v:"t",
+     w:{de:"Eine KI-erzeugte Schauspielfigur ohne Körper, ein scharfer Protest der Schauspielgewerkschaft und ein angekündigter Film ohne Starttermin.",en:"An AI-generated acting character without a body, a sharp protest from the actors’ union, and an announced film with no release date."},
+     p:{de:"Vorerst. Bisher gibt es nur ein Konzept und viel Lärm. Zeigt uns den Film.",en:"For now. So far, only a concept and a lot of noise. Show us the film."}},
+    {t:"Dataland / Machine Dreams: Rainforest",m:{de:"Refik Anadol · 2026 · Museum und Installation",en:"Refik Anadol · 2026 · Museum and installation"},v:"u",
+     w:{de:"Ein Haus in Los Angeles kündigt sich als erstes Museum für KI-Kunst an. Eintritt ab 49 Dollar, ein Armband misst den Herzschlag, ein Ring um den Hals verströmt Düfte.",en:"A venue in Los Angeles bills itself as the first museum for AI art. Admission starts at $49, a wristband measures your heartbeat, a ring around your neck releases scents."},
+     p:{de:"Preis, Parfüm und Anspruch stehen fest. Ob etwas bleibt, wissen wir nach der Schau.",en:"Price, perfume and ambition are settled. Whether anything lasts, we’ll know after the show."}},
+    {t:"Diffuse Control",m:{de:"Beeple · 2026 · Interaktive Installation",en:"Beeple · 2026 · Interactive installation"},v:"u",
+     w:{de:"Zwölf Bildschirme im Museum, die Besucher greifen per Smartphone ein. Über 900 Menschen unterschreiben einen offenen Brief dagegen.",en:"Twelve screens in a museum, with visitors intervening by smartphone. More than 900 people sign an open letter against it."},
+     p:{de:"Die Idee trägt. Ob gefragt wurde, wer hätte gefragt werden müssen, sagt nur das Museum.",en:"The idea holds. Whether those who should have been asked were asked, only the museum says."}}
+  ];
+  var L={a:{de:"Kunst",en:"Art",c:"var(--lime)"},t:{de:"Kann weg",en:"Trash",c:"var(--red)"},u:{de:"Unentschieden",en:"Undecided",c:"var(--violet-l)"}};
+  var T={your:{de:"Ihr Urteil",en:"Your verdict"},ours:{de:"Unser Urteil",en:"Our verdict"},same:{de:"Einig.",en:"We agree."},diff:{de:"Nicht einig. Sie sagten: ",en:"We disagree. You said: "},
+         score:{de:" von 10 einig",en:" of 10 in agreement"},end:{de:"Alle zehn Fälle mit der ganzen Geschichte stehen im Heft ab Seite 17.",en:"All ten cases with the full story are in the issue, from page 17."}};
+  var i=0, votes=new Array(cases.length).fill(null);
+  var box=document.getElementById("case"), dots=document.getElementById("dots"), score=document.getElementById("score");
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function render(){
+    var c=cases[i], v=votes[i], h="";
+    h+='<div class="no">'+String(i+1).padStart(2,"0")+'</div><h3>'+esc(c.t)+'</h3><div class="label meta">'+esc(c.m[cur])+'</div>';
+    h+='<p class="what">'+esc(c.w[cur])+'</p>';
+    if(v===null){
+      h+='<div class="label" style="margin-bottom:10px;color:var(--line)">'+T.your[cur]+'</div><div class="votes">';
+      [["a","v-art"],["t","v-trash"],["u","v-und"]].forEach(function(o){h+='<button type="button" class="'+o[1]+'" data-v="'+o[0]+'">'+L[o[0]][cur]+'</button>';});
+      h+='</div>';
+    }else{
+      var ok=v===c.v;
+      h+='<div class="reveal" style="border-color:'+L[c.v].c+'"><span class="label" style="color:var(--line)">'+T.ours[cur]+'</span><br><br>';
+      h+='<span class="stamp" style="color:'+L[c.v].c+'">'+L[c.v][cur]+'</span>';
+      h+='<p>'+esc(c.p[cur])+'</p><div class="match">'+(ok?T.same[cur]:T.diff[cur]+L[v][cur]+".")+'</div>';
+      if(votes.every(function(x){return x!==null;})) h+='<div class="match" style="color:var(--lime)">'+T.end[cur]+'</div>';
+      h+='</div>';
+    }
+    box.innerHTML=h;
+    var d="",hit=0,done=0;
+    cases.forEach(function(cc,k){var cl=votes[k]===null?"":(votes[k]===cc.v?"hit":"miss");if(votes[k]!==null){done++;if(votes[k]===cc.v)hit++;}d+='<i class="'+cl+(k===i?" on":"")+'"></i>';});
+    dots.innerHTML=d;
+    score.textContent=done?hit+T.score[cur].replace("10",String(done)):"";
+    document.getElementById("prev").disabled=i===0;
+    document.getElementById("next").disabled=i===cases.length-1;
+  }
+  box.addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(!b)return;votes[i]=b.getAttribute("data-v");render();});
+  document.getElementById("prev").addEventListener("click",function(){if(i>0){i--;render();}});
+  document.getElementById("next").addEventListener("click",function(){if(i<cases.length-1){i++;render();}});
+
+  function setLang(l){
+    cur=l;root.setAttribute("data-lang",l);root.setAttribute("lang",l);
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set")===l));});
+    document.title=l==="en"?"Mostly Viewed – the magazine for digital culture":"Mostly Viewed – Magazin für digitale Kultur";
+    try{localStorage.setItem("mv-lang",l);}catch(e){}
+    render();
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set"));});});
+  var start="de";
+  try{start=localStorage.getItem("mv-lang")||((navigator.language||"de").toLowerCase().indexOf("de")===0?"de":"en");}catch(e){}
+  setLang(start);
+})();
+</script>
+</body>
+</html>

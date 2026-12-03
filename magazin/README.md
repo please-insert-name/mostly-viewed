@@ -27,3 +27,7 @@ Themenvorgabe → Recherche-Dossiers → Heftplan → Text → Faktencheck → L
 ## Private Demo-Ausgabe
 
 Der Ordner `privat/` ist von Git ausgenommen. Dort liegt eine Sonderausgabe mit Abbildungen der besprochenen Werke (fremde Rechte) und Kontaktangaben. Sie wird über neutrale Haken in der Klasse eingebunden (`\mvprivatmodus`) und gehört nicht in dieses öffentliche Repository.
+
+## Website
+
+Der Onepager des Magazins liegt unter `web/` (statisch, zweisprachig, ohne externe Abrufe). Hinweise zum Veröffentlichen stehen in `web/README.md`.

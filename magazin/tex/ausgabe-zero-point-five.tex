@@ -60,6 +60,9 @@
 \end{minipage}\hfill
 \begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{50mm}{werkzeug.jpg}\vspace{5mm}\end{minipage}
 \servicevorspann
+\let\mvrepoalt\repo\let\mvrepopickalt\repopick
+\renewcommand{\repo}[4]{\mvrepoalt{\href{https://github.com/#1}{github.com/#1}}{#2}{#3}{#4}}
+\renewcommand{\repopick}[4]{\mvrepopickalt{\href{https://github.com/#1}{github.com/#1}}{#2}{#3}{#4}}
 \input{zp5/artikel/repos}
 \end{multicols}
 \restbild[150mm]{modul.jpg}{Offen heißt: Man darf hineinsehen. Illustration, kein Modul, das es je gab.}

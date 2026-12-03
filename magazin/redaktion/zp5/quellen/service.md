@@ -2,6 +2,8 @@
 
 Faktenquelle: `redaktion/zp5/recherche/03-arxiv-github.md` (Abrufdatum 3. Dezember 2026). Von den arXiv-Arbeiten wurden nur Abstracts gelesen, von den Repos nur READMEs bzw. Metadaten. Nichts ausprobiert.
 
+Faktencheck 3. Dezember 2026: arXiv-Angaben gegen die arXiv-API geprüft, READMEs über raw.githubusercontent.com gelesen (vcmi: `docs/Readme.md`). GitHub-API-Metadaten (Sterne, Lizenz, Push, archiviert) waren gesperrt und bleiben offen, siehe `redaktion/zp5/pruefung/service-faktencheck.md`. Sternzahlen im Text sind gerundet.
+
 ## Preprint (arXiv)
 
 1. https://arxiv.org/abs/2611.28745 (A1, RuleCraft; Pick): Autor:innen, Datum 21.11.2026, cs.CL, 1.240 Bildfragen, 155 Regeln, sechs Modelle, 8,2 bis 19,8 und 33,8 bis 52,7 Punkte, zwei weitere Spiele, neutraler Satz.
@@ -16,12 +18,12 @@ Faktenquelle: `redaktion/zp5/recherche/03-arxiv-github.md` (Abrufdatum 3. Dezemb
 
 ## Repo-Schau (GitHub)
 
-10. https://github.com/vcmi/vcmi (B2, Pick): C++, GPL-2.0, 6.061 Sterne, seit 2014, Push 3.12.2026; Quellcode GPL 2 oder später, Assets CC-BY-SA 4.0 laut README-Zusammenfassung (WebFetch).
+10. https://github.com/vcmi/vcmi (B2, Pick): C++, GPL-2.0, 6.061 Sterne, seit 2014, Push 3.12.2026; Quellcode GPL 2 oder später, Assets CC-BY-SA 4.0 laut README-Zusammenfassung (WebFetch; Gegenprüfung: raw https://raw.githubusercontent.com/vcmi/vcmi/HEAD/docs/Readme.md).
 11. https://github.com/smanolloff/vcmi-gym (B3, im Pick): Python, Apache-2.0, 41 Sterne, angelegt Dezember 2023, Push 30.11.2026; MMAI seit VCMI v1.7.0; Dokumentation veraltet.
 12. https://github.com/hi-godot/godot-ai (B4): GDScript, MIT, 3.860 Sterne, angelegt 12.4.2026; 46 Werkzeuge, über 120 Operationen; Telemetriezahlen als Eigenangabe.
 13. https://github.com/CoplayDev/unity-mcp (B5): C#, MIT, 16.399 Sterne, Push 17.11.2026; Aura als Sponsor und Betreuer.
 14. https://github.com/mindcraft-bots/mindcraft (B1): JavaScript, MIT, 6.073 Sterne, angelegt August 2023, Push 27.10.2026.
-15. https://github.com/sethkarten/continual-harness (B8): Python, MIT, 351 Sterne, Push 23.11.2026; „first AI system“ als Eigenangabe des READMEs.
+15. https://github.com/sethkarten/continual-harness (B8): Python, MIT, 351 Sterne, Push 23.11.2026; „first AI system“ als Eigenangabe des READMEs; mGBA nur für Smaragd nötig.
 16. https://github.com/Riemann-Dynamics/Matrix-Game-3.5 (B7): Python, Apache-2.0, 185 Sterne, angelegt Juli 2026, Push 7.9.2026; 40 GB VRAM, 64 GB RAM.
 17. https://github.com/AventurasTeam/Aventuras (B9): TypeScript, AGPL-3.0, 222 Sterne, angelegt 1.1.2026, Push 3.12.2026.
 18. https://github.com/bevyengine/bevy (B11): Rust, Apache-2.0 (README: MIT/Apache-2.0), 50.181 Sterne, angelegt Januar 2020, Push 3.12.2026.

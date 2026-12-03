@@ -19,39 +19,37 @@
 \zwischenreset
 \newcommand{\spielbild}[2]{\begin{figure*}[t]\noindent\includegraphics[width=\textwidth]{#1}\par\bildunterschrift{#2}\vspace{1mm}\end{figure*}}
 \expandafter\gdef\csname mvbild@1\endcsname{\spielbild{spiel/karte.jpg}{Tag 1 in den Wilden Landen. Vor der Hauptstadt der Menschen wartet die Heldin Jorinde Aschfeld auf ihren ersten Befehl. Oben links nennt das Spiel das Ziel der ersten Tage, am Wegrand liegen Gold und Truhen.}}
-\expandafter\gdef\csname mvbild@3\endcsname{\spielbild{spiel/glasauge.jpg}{Die Geschichte vom „Glasauge im Baum“, eine von 240. Jede Wahl nennt vorab Chance und Preis. Text und Gemälde stammen von der KI.}}
 \begin{fliess}
 \input{zp5/artikel/developer}
 \end{fliess}
-\vspace{3mm}
-\noindent\includegraphics[width=\textwidth]{spiel/gefecht.jpg}\par
-\bildunterschrift{Gefecht auf dem Sechseckraster: die Menschen (rot) gegen die Umbras (violett). Die Heldin greift mit eigenen Fähigkeiten ein; ihre „Gnade“ lässt wankende Feinde fliehen.}
+\vfill
+\noindent\begin{minipage}[t]{0.487\textwidth}\vspace{0pt}\includegraphics[width=\linewidth]{spiel/glasauge.jpg}\par\bildunterschrift{Die Geschichte vom „Glasauge im Baum“, eine von 240. Jede Wahl nennt vorab Chance und Preis. Text und Gemälde stammen von der KI.}\end{minipage}\hfill
+\begin{minipage}[t]{0.487\textwidth}\vspace{0pt}\includegraphics[width=\linewidth]{spiel/gefecht.jpg}\par\bildunterschrift{Gefecht auf dem Sechseckraster: die Menschen (rot) gegen die Umbras (violett). Die Heldin greift mit eigenen Fähigkeiten ein; ihre „Gnade“ lässt wankende Feinde fliehen.}\end{minipage}
 % ---- Zahlen und Kontaktbogen (dunkel)
 \dunkel\rubrik{Titel · Nie gesehen, nie gehört}{mvlime}
-\newcommand{\kleinzahl}[2]{\begin{minipage}[t]{0.225\textwidth}\setlength{\parindent}{0pt}\raggedright
-  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
-  {\fontsize{36pt}{36pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{2.5mm}%
-  {\fontsize{10.2pt}{13.2pt}\mvserifdisplay\itshape\selectfont #2\par}\end{minipage}}
+\newcommand{\kleinzahl}[2]{\begin{minipage}[t]{0.152\textwidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.6mm}%
+  {\fontsize{25pt}{25pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{2mm}%
+  {\fontsize{8.8pt}{11.4pt}\mvserifdisplay\itshape\selectfont #2\par}\end{minipage}}
 \noindent{\fontsize{7.2pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{Titel · Der Auftrag in Zahlen}}\par\vspace{3.5mm}
-{\noindent\raggedright\fontsize{44pt}{41pt}\mvdisplay\selectfont Vier Tage, zwölf Zahlen\par}\vspace{9mm}
+{\noindent\raggedright\fontsize{44pt}{41pt}\mvdisplay\selectfont Vier Tage, zwölf Zahlen\par}\vspace{8mm}
 \noindent\kleinzahl{3.547}{Zeichen hatte der Auftrag. Rückfragen waren nicht erlaubt.}\hfill
-\kleinzahl{40}{Fragen ließ der Auftrag offen. Die KI entschied sie selbst.}\hfill
+\kleinzahl{40}{Fragen ließ er offen. Die KI entschied sie selbst.}\hfill
 \kleinzahl{175}{KI-Helfer, rund gerechnet, bekamen eigene Aufträge.}\hfill
-\kleinzahl{915}{Credits lagen beim Bilddienst bereit. Versprochen waren 30.000.}
-\par\vspace{8mm}
-\noindent\kleinzahl{814}{Prüfungen rechnen die Spielregeln nach.}\hfill
-\kleinzahl{240}{Geschichten stecken im Spiel, jede mit Text und Gemälde.}\hfill
-\kleinzahl{124}{Sprachaufnahmen wurden bestellt. Gehört hat die KI keine.}\hfill
-\kleinzahl{73}{Bildschirmfotos machte ein Programm beim Durchspielen.}
-\par\vspace{8mm}
-\noindent\kleinzahl{55}{Stunden Arbeit, ungefähr.}\hfill
-\kleinzahl{2.000 \$}{hätte das einzeln abgerechnet etwa gekostet. Bezahlt wurde nur das Abo.}\hfill
-\kleinzahl{3 von 4}{KI-Kritikern unterschrieben am Ende. Der Spielkritiker nicht.}\hfill
+\kleinzahl{915}{Credits lagen beim Bilddienst bereit. Versprochen waren 30.000.}\hfill
+\kleinzahl{814}{Prüfungen rechnen die Spielregeln nach.}\hfill
+\kleinzahl{240}{Geschichten stecken im Spiel, jede mit Text und Gemälde.}
+\par\vspace{7mm}
+\noindent\kleinzahl{124}{Sprachaufnahmen wurden bestellt. Gehört hat die KI keine.}\hfill
+\kleinzahl{73}{Bildschirmfotos machte ein Programm beim Durchspielen.}\hfill
+\kleinzahl{55}{Stunden Arbeit, ungefähr.}\hfill
+\kleinzahl{2.000}{Dollar hätte das einzeln abgerechnet etwa gekostet. Bezahlt wurde nur das Abo.}\hfill
+\kleinzahl{3/4}{der KI-Kritiker unterschrieben. Der Spielkritiker nicht.}\hfill
 \kleinzahl{7}{Anmerkungen schickte der erste Mensch, der spielte.}
 \par\vspace{9mm}
-\noindent\includegraphics[width=\textwidth]{spiel/kontaktbogen.jpg}\par
+\noindent\includegraphics[width=0.8\textwidth]{spiel/kontaktbogen.jpg}\par
 {\colorlet{mvgrey}{mvline}\bildunterschrift{So sieht die KI ihr eigenes Spiel: als Einzelbilder. Zwölf der 73 Bildschirmfotos vom Hauptmenü bis zum Abspann. Alle Zahlen auf dieser Seite stammen aus dem Bericht des Autors.}}
-\vfill
+\par\vspace{6mm}
 \noindent\begin{tcolorbox}[enhanced,colback=mvpaper,colframe=mvpaper,coltext=mvink,boxrule=0pt,arc=0pt,left=5mm,right=5mm,top=4.5mm,bottom=4.5mm,
   fontupper=\fontsize{8.4pt}{11.8pt}\sffamily\selectfont]
 {\fontsize{6.6pt}{8pt}\selectfont\color{mvviolet}\mvlabel{In eigener Sache}}\par\vspace{2mm}

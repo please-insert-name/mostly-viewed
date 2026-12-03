@@ -39,9 +39,9 @@
 \input{zp5/artikel/publisher}
 \end{fliess}
 \input{zp5/artikel/publisher-kasten}
+\restbild[150mm]{rueckwand.jpg}{Von hinten sieht man, was fehlt: Bauen kann die Maschine, ein Publikum finden bisher nicht. Illustration.}
 
 % ============================================================ Preprint
-\IfFileExists{zp5/artikel/preprint.tex}{%
 \hell\rubrik{Preprint · Neues von arXiv}{mvviolet}\label{preprint}
 \noindent\begin{minipage}[b]{0.52\textwidth}
 \kopf{Preprint}{Frisch vom Server}{Acht neue Arbeiten über Spiele und KI, die Sie nicht selbst lesen müssen. Wir haben zumindest die Zusammenfassungen gelesen.}
@@ -50,11 +50,9 @@
 \servicevorspann
 \input{zp5/artikel/preprint}
 \end{multicols}
-\restbild{sanduhr.jpg}{Eine Welt, die verrinnt: Auch neue Weltmodelle halten ihre Umgebungen nach Angaben der Hersteller nur über kurze Sitzungen stimmig.}
-}{}
+\par\vspace{5mm}\noindent\cropbild{\textwidth}{96mm}{sanduhr.jpg}\par\bildunterschrift{Eine Welt, die verrinnt: Auch neue Weltmodelle halten ihre Umgebungen nach Angaben der Hersteller nur über kurze Sitzungen stimmig.}
 
 % ============================================================ Repo-Schau
-\IfFileExists{zp5/artikel/repos.tex}{%
 \hell\rubrik{Repo-Schau · Neues von GitHub}{mvcyan}\label{repos}
 \noindent\begin{minipage}[b]{0.52\textwidth}
 \kopf{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf GitHub, mit denen sich Spiele bauen, alte Klassiker retten und KI-Mitspieler losschicken lassen.}
@@ -63,16 +61,15 @@
 \servicevorspann
 \input{zp5/artikel/repos}
 \end{multicols}
-}{}
+\restbild[150mm]{modul.jpg}{Offen heißt: Man darf hineinsehen. Illustration, kein Modul, das es je gab.}
 
 % ============================================================ Kalender
-\IfFileExists{zp5/artikel/kalender.tex}{%
 \hell\rubrik{Kalender 2027}{mvred}\label{kalender}
 \input{zp5/seiten/kalenderkopf}
 \begin{multicols}{2}
 \input{zp5/artikel/kalender}
 \end{multicols}
-}{}
+\restbild[120mm]{tisch.jpg}{Ein Platz ist noch frei: Wer 2027 mitreden will, findet hier die Termine. Illustration.}
 
 % ============================================================ Werkstatt, Impressum
 \input{zp5/seiten/werkstatt}

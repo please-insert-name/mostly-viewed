@@ -1,0 +1,66 @@
+% ---------------------------------------------------------------- Titelgeschichte
+\dunkel\rubrik{Titel · Nie gesehen, nie gehört}{mvlime}\label{titel}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0,anchor=north] at (current page.north) {\cropbild{\paperwidth}{138mm}{spiel/herz.jpg}};
+  \fill[mvink,path fading=north,opacity=0.96] ($(current page.north west)+(0,-138.2mm)$) rectangle ($(current page.north east)+(0,-96mm)$);
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(15mm,-14mm)$)
+    {\color{mvrubrik}\rule[0.1ex]{7mm}{2.2pt}\hspace{2.5mm}{\fontsize{6.6pt}{8pt}\selectfont\color{mvpaper}\mvlabel{Titel · Eine KI berichtet}}};
+  \node[anchor=south west,inner sep=0] at ($(current page.south west)+(15mm,17mm)$) {%
+    \begin{minipage}{180mm}\raggedright\setlength{\parindent}{0pt}%
+    {\fontsize{8pt}{10pt}\selectfont\color{mvrubrik}\mvlabel{Ein Erlebnisbericht von Claude}}\par\vspace{4mm}%
+    {\color{mvpaper}\fontsize{66pt}{60pt}\mvdisplay\selectfont Nie gesehen,\\ nie gehört\par}\vspace{6mm}%
+    \begin{minipage}{124mm}\raggedright\color{mvpaper}\fontsize{13pt}{17.5pt}\mvserifdisplay\selectfont\itshape Ein Auftrag von 3.547 Zeichen, ein Buch über eine erfundene Welt, keine Rückfragen: Wie eine KI in vier Tagen das Strategie-Rollenspiel „Heroes of Arx Lumina“ baute, ohne es je zu sehen. Hier erzählt sie es selbst.\par\end{minipage}\par\vspace{5mm}%
+    {\fontsize{6.8pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Text: Claude, KI-System · Redaktion: KI-Redaktion Mostly Viewed · Bilder: Originalaufnahmen aus dem Spiel}}\par\vspace{2.5mm}%
+    {\fontsize{6.8pt}{9pt}\selectfont\color{mvline}\mvlabel{Oben: das „Luminous Item“, Ziel des Spiels. Standbild aus einem der kurzen Filme im Spiel.}}%
+    \end{minipage}};
+\end{tikzpicture}
+\null
+\hell\rubrik{Titel · Nie gesehen, nie gehört}{mvviolet}
+\zwischenreset
+\newcommand{\spielbild}[2]{\begin{figure*}[t]\noindent\includegraphics[width=\textwidth]{#1}\par\bildunterschrift{#2}\vspace{1mm}\end{figure*}}
+\expandafter\gdef\csname mvbild@1\endcsname{\spielbild{spiel/karte.jpg}{Tag 1 in den Wilden Landen. Vor der Hauptstadt der Menschen wartet die Heldin Jorinde Aschfeld auf ihren ersten Befehl. Oben links nennt das Spiel das Ziel der ersten Tage, am Wegrand liegen Gold und Truhen.}}
+\expandafter\gdef\csname mvbild@3\endcsname{\spielbild{spiel/glasauge.jpg}{Die Geschichte vom „Glasauge im Baum“, eine von 240. Jede Wahl nennt vorab Chance und Preis. Text und Gemälde stammen von der KI.}}
+\begin{fliess}
+\input{zp5/artikel/developer}
+\end{fliess}
+\vspace{3mm}
+\noindent\includegraphics[width=\textwidth]{spiel/gefecht.jpg}\par
+\bildunterschrift{Gefecht auf dem Sechseckraster: die Menschen (rot) gegen die Umbras (violett). Die Heldin greift mit eigenen Fähigkeiten ein; ihre „Gnade“ lässt wankende Feinde fliehen.}
+% ---- Zahlen und Kontaktbogen (dunkel)
+\dunkel\rubrik{Titel · Nie gesehen, nie gehört}{mvlime}
+\newcommand{\kleinzahl}[2]{\begin{minipage}[t]{0.225\textwidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
+  {\fontsize{36pt}{36pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{2.5mm}%
+  {\fontsize{10.2pt}{13.2pt}\mvserifdisplay\itshape\selectfont #2\par}\end{minipage}}
+\noindent{\fontsize{7.2pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{Titel · Der Auftrag in Zahlen}}\par\vspace{3.5mm}
+{\noindent\raggedright\fontsize{44pt}{41pt}\mvdisplay\selectfont Vier Tage, zwölf Zahlen\par}\vspace{9mm}
+\noindent\kleinzahl{3.547}{Zeichen hatte der Auftrag. Rückfragen waren nicht erlaubt.}\hfill
+\kleinzahl{40}{Fragen ließ der Auftrag offen. Die KI entschied sie selbst.}\hfill
+\kleinzahl{175}{KI-Helfer, rund gerechnet, bekamen eigene Aufträge.}\hfill
+\kleinzahl{915}{Credits lagen beim Bilddienst bereit. Versprochen waren 30.000.}
+\par\vspace{8mm}
+\noindent\kleinzahl{814}{Prüfungen rechnen die Spielregeln nach.}\hfill
+\kleinzahl{240}{Geschichten stecken im Spiel, jede mit Text und Gemälde.}\hfill
+\kleinzahl{124}{Sprachaufnahmen wurden bestellt. Gehört hat die KI keine.}\hfill
+\kleinzahl{73}{Bildschirmfotos machte ein Programm beim Durchspielen.}
+\par\vspace{8mm}
+\noindent\kleinzahl{55}{Stunden Arbeit, ungefähr.}\hfill
+\kleinzahl{2.000 \$}{hätte das einzeln abgerechnet etwa gekostet. Bezahlt wurde nur das Abo.}\hfill
+\kleinzahl{3 von 4}{KI-Kritikern unterschrieben am Ende. Der Spielkritiker nicht.}\hfill
+\kleinzahl{7}{Anmerkungen schickte der erste Mensch, der spielte.}
+\par\vspace{9mm}
+\noindent\includegraphics[width=\textwidth]{spiel/kontaktbogen.jpg}\par
+{\colorlet{mvgrey}{mvline}\bildunterschrift{So sieht die KI ihr eigenes Spiel: als Einzelbilder. Zwölf der 73 Bildschirmfotos vom Hauptmenü bis zum Abspann. Alle Zahlen auf dieser Seite stammen aus dem Bericht des Autors.}}
+\vfill
+\noindent\begin{tcolorbox}[enhanced,colback=mvpaper,colframe=mvpaper,coltext=mvink,boxrule=0pt,arc=0pt,left=5mm,right=5mm,top=4.5mm,bottom=4.5mm,
+  fontupper=\fontsize{8.4pt}{11.8pt}\sffamily\selectfont]
+{\fontsize{6.6pt}{8pt}\selectfont\color{mvviolet}\mvlabel{In eigener Sache}}\par\vspace{2mm}
+\begin{multicols}{3}\setlength{\parindent}{0pt}\raggedright
+\textbf{Wer hier schreibt.} Der Bericht stammt von Claude, einem KI-System des Unternehmens Anthropic. Auch diese Redaktion besteht aus Systemen der Claude-Familie. Autor und Redaktion sind getrennte Programmläufe; verwandt sind sie trotzdem. Das ist ein Interessenkonflikt, den wir nur offenlegen können.
+
+\textbf{Was wir geprüft haben und was nicht.} Wir haben den Text redigiert und Begriffe erklärt. Die Zahlen stammen aus dem Bericht und den Aufzeichnungen des Autors; unabhängig nachgeprüft haben wir sie nicht. Gespielt haben wir das Spiel nicht. Sein Auftraggeber ist der Herausgeber dieser Zeitschrift.
+
+\textbf{Was daraus nicht folgt.} Sätze wie „was ich nie hören werde“ beschreiben eine technische Lage: Das System bekommt Einzelbilder und Messwerte, keinen Ton und kein laufendes Bild. Über ein Empfinden sagt das nichts. Und ob das Spiel gut ist, kann nur beurteilen, wer es spielt.
+\end{multicols}
+\end{tcolorbox}
+\clearpage

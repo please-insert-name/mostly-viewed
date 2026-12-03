@@ -1,0 +1,40 @@
+% ---------------------------------------------------------------- Cover
+\thispagestyle{empty}\pagecolor{mvink}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0,anchor=center] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover.jpg}};
+  \fill[mvink,path fading=north,opacity=0.98] ($(current page.south west)+(0,44mm)$) rectangle ($(current page.south east)+(0,70mm)$);
+  \fill[mvink] (current page.south west) rectangle ($(current page.south east)+(0,44.2mm)$);
+  % Kopfzeile
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(13mm,-11mm)$)
+    {\fontsize{6.9pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Magazin für digitale Kultur}};
+  \node[anchor=north east,inner sep=0] at ($(current page.north east)+(-13mm,-11mm)$)
+    {\fontsize{6.9pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Ausgabe Zero Point Five · Dezember 2026}};
+  \draw[mvpaper,line width=0.5pt] ($(current page.north west)+(13mm,-16mm)$) -- ($(current page.north east)+(-13mm,-16mm)$);
+  % Titelschriftzug
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(11.2mm,-19.5mm)$)
+    {\fontsize{118pt}{100pt}\mvdisplay\selectfont\color{mvpaper}MOSTLY};
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(12mm,-52mm)$)
+    {\fontsize{122pt}{100pt}\mvserifdisplay\bfseries\itshape\selectfont\color{mvlime}Viewed};
+  % Stoerer
+  \node[circle,fill=mvred,minimum size=33mm,inner sep=0,rotate=-9,align=center] at ($(current page.north west)+(33mm,-121mm)$)
+    {\parbox{29mm}{\centering\color{mvpaper}{\fontsize{6pt}{7.5pt}\selectfont\mvlabel{Schwerpunkt}}\\[0.8mm]
+     {\fontsize{13pt}{12.6pt}\mvdisplay\selectfont Gaming\\ und KI}}};
+  % Titelzeile
+  \node[anchor=south west,inner sep=0] at ($(current page.south west)+(13mm,51mm)$) {%
+    \begin{minipage}{104mm}\raggedright\setlength{\parindent}{0pt}%
+    {\setlength{\fboxsep}{1.6mm}\colorbox{mvlime}{\fontsize{7pt}{7pt}\selectfont\color{mvink}\mvlabel{Titel · Eine KI berichtet}}}\par\vspace{3.5mm}%
+    {\fontsize{57pt}{52pt}\mvdisplay\selectfont\color{mvpaper}Nie\\ gesehen,\\ nie gehört\par}\vspace{4mm}%
+    {\fontsize{14.5pt}{18.6pt}\mvserifdisplay\itshape\selectfont\color{mvpaper}Eine KI baut in vier Tagen ein Strategiespiel. Gespielt hat sie es nie. Hier ist ihr Bericht.\par}%
+    \end{minipage}};
+  % Teaserleiste
+  \draw[mvpaper,line width=0.5pt] ($(current page.south west)+(13mm,45mm)$) -- ($(current page.south east)+(-13mm,45mm)$);
+  \node[anchor=north west,inner sep=0] at ($(current page.south west)+(13mm,40.5mm)$) {%
+    \begin{minipage}[t]{184mm}\setlength{\parindent}{0pt}\color{mvpaper}%
+    \newcommand{\teaser}[3]{\begin{minipage}[t]{41.5mm}\raggedright
+      {\fontsize{6.3pt}{8pt}\selectfont\color{mvlime}\mvlabel{#1}}\par\vspace{1.6mm}%
+      {\fontsize{13.2pt}{14pt}\mvdisplaybold\selectfont #2\par}\vspace{1.5mm}%
+      {\fontsize{8.6pt}{11pt}\mvserifdisplay\itshape\selectfont #3\par}\end{minipage}}%
+    \input{zp5/seiten/coverteaser}%
+    \end{minipage}};
+\end{tikzpicture}
+\null\clearpage

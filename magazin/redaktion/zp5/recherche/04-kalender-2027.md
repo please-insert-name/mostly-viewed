@@ -210,3 +210,56 @@ Hinweis: Ob diese Termine einen KI-Programmpunkt haben, wurde nicht geprüft. F�
 1. Offizielle Seiten von gamescom, SIGGRAPH, IEEE CoG, EWC, London Games Festival, BitSummit neu abrufen, damit S-Einträge zu L werden.
 2. LoL Worlds, MSI und The Game Awards beobachten (Termine kommen erst später).
 3. Rückfrage bei Veranstaltern zu KI-Programmpunkten der sechs Pflichttermine.
+
+## Nachrecherche 3.12.2026
+
+Stand: 3. Dezember 2026. Statuskürzel wie in der Lesehilfe (L = Seite gelesen, S = Suchergebnis der offiziellen Domain). „Drittquelle“ = nicht bestätigt. Rund 50 Abrufe (WebFetch und WebSearch). Seiten, die nicht abrufbar waren, sind vermerkt; dort bleibt der Status offen.
+
+### Änderungen gegenüber dem Dossier
+
+- **SIGGRAPH 2027**: jetzt **L** (8.–12.8., Ausstellung 10.–12.8., Anaheim Convention Center). Vorher S. https://s2027.siggraph.org/ (www.siggraph.org liefert weiterhin 307).
+- **gamescom dev**: **L** bestätigt 23.–24.8., Köln. Der Widerspruch (23.–25.8.) bleibt als Fremdangabe ohne Veranstalterbeleg; gedruckt wird 23.–24.8. https://dev.gamescom.global/
+- **gamescom**: Startseite weiterhin ohne lesbare Daten, /en/gamescom liefert 404. Suchtreffer der Domain gamescom.global (Startseite, Opening-Times-Seite, Ticketseiten) stimmen überein: 23.–29.8.; gamescom dev 23.–24.8.; Opening Night Live 24.8. in der LANXESS arena (erstmals; Kapazität laut Suchtreffer von 5.000 auf mehr als 10.000); Business- und Medientag 25.8.; Publikum ab 26.8. bis 29.8. Status **S**. https://www.gamescom.global/en , https://www.gamescom.global/en/info/opening-times
+- **IEM Cologne**: ESL-Seite „Additional Information“ (**L**): Turnier 4.–15.8.2027 (Anreise 2.8., Abreise 16.8.), LANXESS arena, 360-Grad-Bühne, Playoffs mit acht Teams (Single Elimination, vier Tage, Start an einem Donnerstag). Der Veranstaltungskalender nennt als Hauptevent 13.–15.8. Suchtreffer der Eventseite: Playoffs 12.–15.8. (**S**). Widerspruch geklärt als: Turnier 4.–15.8., Playoffs ab 12.8.; die 13.–15.8. sind ältere Listen. Ticketwelle 2 am 3.12., 15:00 MEZ; Mindestalter 16. https://pro.eslgaming.com/tour/2026/10/iem-cologne-2027-additional-information/ , https://pro.eslgaming.com/tour/cs/cologne/
+- **Foundations of Digital Games (FDG 2027)**: eigene Domain gefunden, **S**: 21.–24.6., University of Melbourne (Parkville), 22. Ausgabe; Einreichfrist 11.1.2027. Vorher nur Jobportal. http://fdg2027.org/
+- **CAGGTUS Leipzig**: Suchtreffer von caggtus.de, **S** bestätigt: CAGGTUS 9.–11.4. (Halle 3), LAN 8.–11.4. (Halle 1), Leipziger Messe; Publikumstickets ab Mitte Januar, LAN-Tickets seit 28.9.2026. Startseite beim Abruf wieder ohne Datum. https://www.caggtus.de/de/ausstellen/stand-planen/termine-und-preise/
+- **Paris Games Week**: Seite gelesen (**L**): Kopfzeile 28.–31.10.2027, Besucherinfos und Text aber 2026 (22.–25.10.2026, „15th edition“). Datum nicht belastbar; im Kalender als **Termin offen** geführt (Dossier: bestätigt mit Vorbehalt). https://www.parisgamesweek.com/
+- **Games Ground**: erneut **L**: 11.–14.11., Kraftwerk Berlin (Business 11.–12., Publikum 13.–14.11.), Early-Bird bis 31.12. https://www.gamesground.de/
+- **Nordic Game**: erneut **L**: 25.–28.5., Slagthuset Malmö. https://www.nordicgame.com/
+- **GDC Festival of Gaming**: erneut **L**: 1.–4.3., Moscone Center. https://www.gdconf.com/
+- **A MAZE. Berlin**: erneut **L**: 5.–8.5., 16. Ausgabe. https://2027.amaze-berlin.de/
+- **Develop:Brighton**: erneut **L**: 13.–15.7., DoubleTree by Hilton Brighton Metropole. https://www.developconference.com/
+- **PAX East / PAX West**: erneut **L**: 22.–25.4. Boston; 3.–6.9. Seattle (Registrierung West laut Seite geschlossen). https://www.paxsite.com/
+- **Tokyo Game Show**: erneut **L**: 16.–20.9. https://tgs.cesa.or.jp/en/
+
+### Weiterhin offen oder nicht bestätigt
+
+- **D.I.C.E. Summit**: Seite (**L**) nennt nur den neuen Ort, Cosmopolitan of Las Vegas (30. D.I.C.E. Awards; Zimmerkontingent bis 22.1.2027), kein Datum. Das Datum 16.–18.2. bleibt Drittquelle und wird nicht gedruckt. https://www.dicesummit.org/dice_locations/2027_venue.asp
+- **Summer Game Fest**: Seite (**L**): „Returns 2027“, kein Datum; 2026 war am 5.6. (Dolby Theatre). https://www.summergamefest.com/
+- **Deutscher Computerspielpreis**: Seite (**L**) nur 2026 (29.4., München); 2027 offen. https://deutscher-computerspielpreis.de/
+- **The Game Awards**: alle Treffer der Domain zeigen 2026 (10.12.2026, Peacock Theater); 2027 offen. https://thegameawards.com/faq
+- **IEEE CoG 2027**: ieee-cog.org weiterhin 503. Kein offizielles 2027-Datum gefunden. Ein Aggregator (PaperPilot) nennt 2.–5.8. in Aizuwakamatsu, beschreibt aber eine Grafikkonferenz: unzuverlässig, nicht verwendet. CoG 2026: 1.–4.9., Madrid. https://www.ieee-cog.org/2027/
+- **AIIDE 2027**: nichts Neues; AIIDE 2026 9.–13.11., Belo Horizonte (aaai.org-Treffer). Offen.
+- **CHI PLAY 2027**: chiplay.acm.org beim Abruf 403; offen.
+- **DiGRA 2027**: EasyChair (Drittquelle): 30.8.–3.9., Massey University, Wellington, Einreichfrist 29.1.2027; die Konferenzseite digraconference2027.com wurde nicht abgerufen. Nicht bestätigt. Hinweis: Nordic DiGRA 9.–11.6.2027 (Bergen) und DiGRA Australia 2.–4.2.2027 (Melbourne) nur aus EasyChair und digraa.org-Treffern; nicht verwendet. https://easychair.org/cfp/DiGRA2027
+- **BitSummit 2027**: Newsseite (**L**) zeigt nur 2026 (22.–24.5., Miyako Messe Kyoto, „BitSummit PUNCH“) und eine leere Überschrift „BitSummit 2027“; Datum 2027 nicht lesbar. Offen, „üblich: Mai“. https://www.bitsummit.org/news/
+- **Esports World Cup 2027**: **S** (Suchtreffer der Domain): Juli bis August, Riad; CS2 20.7.–1.8., Open Qualifier 16.–18.7.; ältere Meldung nannte 16.7.–1.8. Gesamtdaten fehlen. Bewerbungen für Qualifier-Programm bis 20.12.2026. https://esportsworldcup.com/en/news/counter-strike-2-returns-to-ewc-2027
+- **GodotCon 2027**: Seite (**L**) nur 2026 (Amsterdam 23.–24.4., Boston 21.–22.7., GodotFest München 3.–4.11.); offen. https://godotengine.org/news/events
+- **Unreal Fest 2027**: unrealengine.com beim Abruf 403; Suchtreffer nur 2026 (Chicago 16.–18.6., Tokio 3.–4.11.). Offen.
+- **Nicht erneut geprüft**: London Games Festival, Pocket Gamer Connects Helsinki, TwitchCon Europe, AI and Games Conference, Splitscreen, Quo Vadis, gamescom asia, Kingdom Hearts-Ausstellung, Game Art Museum: nicht erneut geprüft, Status wie im Dossier (Drittquelle).
+- **Game City Wien 2027**: erneut nur gamesmarket.global: 2026 ausgefallen, 2027 neues Konzept; game-city.at nicht abgerufen. Offen.
+- **DreamHack Deutschland 2027**: nichts gefunden. Laut Inven Global und Dot Esports (Drittquelle) umfasst die DreamHack-Tour 2027 vier Stationen: Birmingham, Anaheim, Stockholm, Orlando. DreamHack Leipzig laut Berichten nicht fortgeführt (Drittquellen). Lose Spur: „ESL One Munich 2027“ (Dota 2, BMW Park, laut Inven Global), nicht geprüft.
+- **Fantasy Basel 2027**: basel.com (Tourismus, Drittquelle) 15.–17.5.; MySwitzerland-Fassungen nennen 6.–8.5.; widersprüchlich, fantasybasel.ch nicht abgerufen. Nicht im Kalender.
+- **HeroFest (Bern)**: 2025 3.–5.10., 2026 2.–4.10. laut Berner Veranstaltungskalender/messen.de (Drittquelle); 2027 nichts, ein Zürcher Ableger nicht gefunden. https://bern.com/en/news/event-calendar/events/herofest
+- **PLAY Hamburg (PLAY Creative Gaming Festival)**: playfestival.de (**S**): 2026 18.–21.11., URBANEO HafenCity (19. Ausgabe); 2025 12.–15.11. Zu 2027 nichts. https://playfestival.de/
+- **Clash of Realities (Köln)**: keine Treffer. Offen/nicht gefunden.
+
+### Museen
+
+- **Computerspielemuseum Berlin**: Sonderausstellungsseite zeigt keine neue Schau für 2027; „Mission! Emergency!“ und „A Fantastic Failure“ laufen laut früherer Lesung ohne Enddatum. https://www.computerspielemuseum.de/en/Museum/46-Special-Exhibition.htm
+- **ZKM Karlsruhe**: keine neue Spiele-Ausstellung 2027 angekündigt. zkm_gameplay bleibt Dauerausstellung. Nicht spielebezogen, aber 2027: „School of Listening“ 5.2.–8.8.2027 (laut Kulturstiftung des Bundes), „Silver Egg“ bis 21.2.2027. https://zkm.de/en/media/37812
+- **HEK Basel**: keine Spiele-Ausstellung gefunden. „Regionale 27“ (Titel laut Basel-Kalender „Trompe-l’œil digital“, Kuratorin Marlene Wenger), Laufzeit nicht gefunden; Führung am 16.12.2026. https://hek.ch/en/program/exhibitions/regionale-27
+
+### Zählung nach Nachrecherche
+
+Im Kalender gedruckt: 42 Termine, davon 20 mit gefülltem Quadrat (Datum 2027 L oder S auf offizieller Domain), 22 mit leerem Quadrat.

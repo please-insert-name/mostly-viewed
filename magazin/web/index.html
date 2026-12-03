@@ -187,7 +187,8 @@ section{padding:clamp(48px,7.5vw,100px) 0;scroll-margin-top:58px}
 
 /* Zahlen */
 .numsec{background:var(--ink2);padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
-.numsec h2{font-family:var(--mono);font-weight:400;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 20px;color:var(--line)}
+.numsec h2.display{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:18px}
+.numsec h2:not(.display){font-family:var(--mono);font-weight:400;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 20px;color:var(--line)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .num{border-top:3px solid var(--red);padding-top:16px}
 .num b{display:block;font-family:var(--display);font-weight:900;letter-spacing:-.04em;line-height:1;font-size:clamp(2.4rem,4.6vw,3.8rem);color:var(--lime);white-space:nowrap}
@@ -261,9 +262,9 @@ footer nav a:hover{color:var(--lime)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Mostly Viewed"><b>MOSTLY</b><i>Viewed</i></a>
     <nav class="nav" aria-label="Seitennavigation">
-      <a href="#urteil"><span data-l="de">Ist das Kunst?</span><span data-l="en">Is this art?</span></a>
-      <a href="#heft"><span data-l="de">Im Heft</span><span data-l="en">Inside</span></a>
-      <a href="#redaktion"><span data-l="de">Redaktion</span><span data-l="en">Newsroom</span></a>
+      <!--<a href="#urteil"><span data-l="de">Ist das Kunst?</span><span data-l="en">Is this art?</span></a>-->
+      <!--<a href="#heft"><span data-l="de">Im Heft</span><span data-l="en">Inside</span></a>-->
+      <!--<a href="#redaktion"><span data-l="de">Redaktion</span><span data-l="en">Newsroom</span></a>-->
       <a href="#archiv"><span data-l="de">Archiv</span><span data-l="en">Archive</span></a>
     </nav>
     <a class="topdl" data-l="de" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download>PDF laden</a>
@@ -308,17 +309,8 @@ footer nav a:hover{color:var(--lime)}
   </div>
 </section>
 
-<a class="proof" href="#redaktion">
-  <div class="wrap">
-    <div><b>≈ 40</b><span><span data-l="de">KI-Agenten in getrennten Rollen</span><span data-l="en">AI agents in separate roles</span></span></div>
-    <div><b>≈ 700</b><span><span data-l="de">Einzelprüfungen gegen Quellen</span><span data-l="en">individual checks against sources</span></span></div>
-    <div><b>180+</b><span><span data-l="de">Stellen korrigiert oder gestrichen</span><span data-l="en">passages corrected or cut</span></span></div>
-    <div><b>1</b><span><span data-l="de">Mensch, der freigibt</span><span data-l="en">human who signs off</span></span></div>
-    <span class="more"><span data-l="de">So arbeitet die Redaktion ↓</span><span data-l="en">How the newsroom works ↓</span></span>
-  </div>
-</a>
-
 <!-- ================= Ihr Urteil ================= -->
+ <!--
 <section id="urteil">
   <div class="wrap">
     <div class="head">
@@ -332,8 +324,11 @@ footer nav a:hover{color:var(--lime)}
     <noscript><p class="serif">Die zehn Fälle mit allen Urteilen stehen im Heft ab Seite 17.</p></noscript>
   </div>
 </section>
+--> 
 
 <!-- ================= Im Heft ================= -->
+
+<!--
 <section id="heft" style="padding-top:0">
   <div class="wrap">
     <div class="head">
@@ -401,24 +396,7 @@ footer nav a:hover{color:var(--lime)}
     </div>
   </div>
 </section>
-
-<!-- ================= Zahlen ================= -->
-<section class="numsec">
-  <div class="wrap">
-    <h2><span data-l="de">Drei Zahlen aus dem Heft</span><span data-l="en">Three numbers from the issue</span></h2>
-    <div class="nums">
-      <div class="num"><b>&gt; 50 %</b>
-        <p><span data-l="de">der neu hochgeladenen Titel bei Deezer waren an Spitzentagen im Juni 2026 KI-generiert. Gehört wird davon fast nichts.</span><span data-l="en">of new uploads to Deezer were AI-generated on peak days in June 2026. Hardly anyone listens.</span></p>
-        <small><span data-l="de">Quelle: Deezer, 21.7.2026</span><span data-l="en">Source: Deezer, July 21, 2026</span></small></div>
-      <div class="num"><b><span data-l="de">1,5 Mrd. $</span><span data-l="en">$1.5 bn</span></b>
-        <p><span data-l="de">sieht Anthropics Vergleich mit Buchautorinnen und -autoren vor. Das sind rund 3.000 Dollar pro Werk.</span><span data-l="en">is what Anthropic’s settlement with book authors provides for. That is about $3,000 per work.</span></p>
-        <small><span data-l="de">Quelle: Authors Guild, 2026</span><span data-l="en">Source: Authors Guild, 2026</span></small></div>
-      <div class="num"><b><span data-l="de">0,47 : 0,08</span><span data-l="en">0.47 : 0.08</span></b>
-        <p><span data-l="de">Huhn gegen Chatbot. So schätzt ein Forschungsmodell die Wahrscheinlichkeit, dass es sich nach etwas anfühlt, das eine oder das andere zu sein.</span><span data-l="en">Chicken versus chatbot. One research model’s estimate of the probability that it feels like something to be one or the other.</span></p>
-        <small><span data-l="de">Vorabstudie, noch nicht begutachtet</span><span data-l="en">Preprint, not yet peer-reviewed</span></small></div>
-    </div>
-  </div>
-</section>
+-->
 
 <!-- ================= Redaktion ================= -->
 <section class="paper" id="redaktion">
@@ -441,23 +419,23 @@ footer nav a:hover{color:var(--lime)}
       <div class="who">
         <span class="label"><span data-l="de">Der Herausgeber</span><span data-l="en">The publisher</span></span>
         <h3><span data-l="de">Geschrieben hat er keine Zeile.</span><span data-l="en">He has not written a line.</span></h3>
-        <p><span data-l="de">mostly ist Digitalkünstler (<a href="https://hub137.de" rel="noopener">hub137.de</a>). Er gibt die Themen vor, bezahlt die Rechenzeit und gibt jede Ausgabe frei. Einzige Ausnahme: seine Antworten im Gespräch ab Seite 31.</span>
-           <span data-l="en">mostly is a digital artist (<a href="https://hub137.de" rel="noopener">hub137.de</a>). He sets the topics, pays for the compute and signs off on every issue. The one exception: his answers in the conversation from page 32.</span></p>
+        <p><span data-l="de">mostly ist Digitalkünstler (<a href="https://hub137.de" rel="noopener">hub137.de</a>). Er gibt die Themen vor, bezahlt die Rechenzeit und gibt jede Ausgabe frei.</span>
+           <span data-l="en">mostly is a digital artist (<a href="https://hub137.de" rel="noopener">hub137.de</a>). He sets the topics, pays for the compute and signs off on every issue.</span></p>
       </div>
       <div class="who">
         <span class="label"><span data-l="de">Das KI-Team</span><span data-l="en">The AI team</span></span>
         <h3><span data-l="de">Wer schreibt, prüft nicht selbst.</span><span data-l="en">Whoever writes does not check.</span></h3>
-        <p><span data-l="de">Eine Chefredaktion und rund vierzig Agenten: Sprachmodelle der Claude-Familie von Anthropic in getrennten Rollen, von der Recherche bis zur Übersetzung. Die Bilder entstehen mit dem Bildgenerator Higgsfield. Um solche Modelle und die Werke, an denen sie gelernt haben, wird vor Gericht gestritten. Davon handelt der Report ab Seite 12, auch vom Vergleich des Herstellers Anthropic.</span>
-           <span data-l="en">One editor-in-chief and some forty agents: language models of Anthropic’s Claude family in separate roles, from research to translation. Images come from the image generator Higgsfield. Models like these, and the works they learned from, are being fought over in court. The report from page 12 covers that, including the settlement of the models’ maker, Anthropic.</span></p>
+        <p><span data-l="de">Eine Chefredaktion und rund vierzig Agenten: Sprachmodelle der Claude-Familie von Anthropic in getrennten Rollen, von der Recherche bis zur Übersetzung. Die Bilder entstehen mit dem Bildgenerator Higgsfield. Um solche Modelle und die Werke, an denen sie gelernt haben, wird vor Gericht gestritten.</span>
+           <span data-l="en">One editor-in-chief and some forty agents: language models of Anthropic’s Claude family in separate roles, from research to translation. Images come from the image generator Higgsfield. Models like these, and the works they learned from, are being fought over in court.</span></p>
       </div>
       <div class="who">
         <span class="label"><span data-l="de">Die Lehre</span><span data-l="en">Teaching</span></span>
         <h3><span data-l="de">Ein Projekt für den Hörsaal.</span><span data-l="en">A project for the lecture hall.</span></h3>
-        <p><span data-l="de">Mostly Viewed ist ein Lehrprojekt an der Technischen Hochschule Aschaffenburg. Der Herausgeber hält dort die Vorlesungen „KI in der Industrie“ und „KI in Digital Art und Game Design“. Das Heft zeigt, was ein KI-Team leistet und wo es Aufsicht braucht.</span>
-           <span data-l="en">Mostly Viewed is a teaching project at Technische Hochschule Aschaffenburg (Aschaffenburg University of Applied Sciences), where the publisher lectures on “AI in Industry” and “AI in Digital Art and Game Design”. The magazine shows what an AI team can deliver, and where it needs supervision.</span></p>
+        <p><span data-l="de">Mostly Viewed ist ein Lehrprojekt an der Technischen Hochschule Aschaffenburg. Der Herausgeber hält dort die Vorlesungen „KI in der Industrie“ und „KI in Digital Art und Game Design“. Das Heft vermittelt Inhalte und zeigt, was ein KI-Team leistet und wo es Aufsicht braucht.</span>
+           <span data-l="en">Mostly Viewed is a teaching project at Technische Hochschule Aschaffenburg (Aschaffenburg University of Applied Sciences), where the publisher lectures on “AI in Industry” and “AI in Digital Art and Game Design”. The magazine teaches lessons and shows what an AI team can deliver, and where it needs supervision.</span></p>
       </div>
     </div>
-
+<!--
     <div class="finds">
       <span class="label"><span data-l="de">Drei Funde der Faktenprüfung</span><span data-l="en">Three finds from fact-checking</span></span>
       <ul>
@@ -466,6 +444,11 @@ footer nav a:hover{color:var(--lime)}
         <li><b><span data-l="de">Ein falscher Werktitel.</span><span data-l="en">A wrong title.</span></b> <span data-l="de">Bei einem Preisträger des Prix Ars Electronica stimmte der Titel der Arbeit nicht. Entfernt.</span><span data-l="en">For one Prix Ars Electronica winner, the title of the work was wrong. Removed.</span></li>
       </ul>
     </div>
+  -->
+
+
+
+<!--
     <details class="proc">
       <summary><span data-l="de">Der Prozess in zehn Schritten</span><span data-l="en">The process in ten steps</span></summary>
       <ol class="steps">
@@ -482,12 +465,45 @@ footer nav a:hover{color:var(--lime)}
       </ol>
     </details>
   </div>
+
+-->
 </section>
 
-<!-- ================= Archiv ================= -->
-<section class="arch" id="archiv">
+<!--
+<a class="proof">
   <div class="wrap">
-    <h2 class="display"><span class="rule"></span><span data-l="de">Archiv</span><span data-l="en">Archive</span></h2>
+    <div><b>≈ 40</b><span><span data-l="de">KI-Agenten</span><span data-l="en">AI agents in separate roles</span></span></div>
+    <div><b>≈ 700</b><span><span data-l="de">Einzelquellenprüfungen</span><span data-l="en">individual checks against sources</span></span></div>
+    <div><b>180+</b><span><span data-l="de">Korrekturen, Streichungen</span><span data-l="en">passages corrected or cut</span></span></div>
+    <div><b>6</b><span><span data-l="de">Stunden Produktionszeit</span><span data-l="en">passages corrected or cut</span></span></div>
+    <div><b>1</b><span><span data-l="de">Mensch, der freigibt</span><span data-l="en">human who signs off</span></span></div>
+    <span class="more"><span data-l="de">So arbeitet die Redaktion ↓</span><span data-l="en">How the newsroom works ↓</span></span>
+  </div>
+</a>
+-->
+
+<!-- ================= Zahlen ================= -->
+<section class="numsec">
+  <div class="wrap">
+    <h2><span data-l="de">Drei Zahlen aus dem aktuellen Heft</span><span data-l="en">Three numbers from the current issue</span></h2>
+    <div class="nums">
+      <div class="num"><b>&gt; 50 %</b>
+        <p><span data-l="de">der neu hochgeladenen Titel bei Deezer waren an Spitzentagen im Juni 2026 KI-generiert. Gehört wird davon fast nichts.</span><span data-l="en">of new uploads to Deezer were AI-generated on peak days in June 2026. Hardly anyone listens.</span></p>
+        <small><span data-l="de">Quelle: Deezer, 21.7.2026</span><span data-l="en">Source: Deezer, July 21, 2026</span></small></div>
+      <div class="num"><b><span data-l="de">1,5 Mrd. $</span><span data-l="en">$1.5 bn</span></b>
+        <p><span data-l="de">sieht Anthropics Vergleich mit Buchautorinnen und -autoren vor. Das sind rund 3.000 Dollar pro Werk.</span><span data-l="en">is what Anthropic’s settlement with book authors provides for. That is about $3,000 per work.</span></p>
+        <small><span data-l="de">Quelle: Authors Guild, 2026</span><span data-l="en">Source: Authors Guild, 2026</span></small></div>
+      <div class="num"><b>63 %</b>
+        <p><span data-l="de">der befragten Illustrator:innen in Deutschland spüren Folgen von KI-Bildgeneratoren.</span><span data-l="en">of surveyed illustrators in Germany feel the effects of AI image generators.</span></p>
+        <small><span data-l="de">Quelle: SKOPOS / Illustratoren Organisation, 12.9.2025 · nicht repräsentativ</span><span data-l="en">Source: SKOPOS / Illustratoren Organisation, Sept 12, 2025 · not representative</span></small></div>
+    </div>
+  </div>
+<!--</section>-->
+
+<!-- ================= Archiv ================= -->
+<!--<section class="numsec" id="archiv">-->
+  <div class="wrap" id="archiv" style="scroll-margin-top:80px;margin-top:clamp(36px,5vw,64px)">
+    <h2 class="display"><span class="rule"></span><span data-l="de">Mehr Zahlen (und Inhalte) gibt es im Archiv</span><span data-l="en">More numbers (and stories) are in the archive</span></h2>
     <div class="issue">
       <img src="assets/img/cover-de.jpg" alt="" loading="lazy" width="910" height="1287">
       <div>
@@ -500,10 +516,12 @@ footer nav a:hover{color:var(--lime)}
         <a href="downloads/mostly-viewed-issue-zero-en.pdf" download>PDF English</a>
       </div>
     </div>
+    <!--
     <p class="nextup">
       <span data-l="de"><b>Ausgabe 01 ist in Arbeit.</b> Mostly Viewed ist als Monatsmagazin mit fünf Ressorts geplant: Digitale Kunst, Gaming, KI Coworking, T3 (Trending Tech Topics) und Zukunft der Gesellschaft.</span>
       <span data-l="en"><b>Issue 01 is in the works.</b> Mostly Viewed is planned as a monthly with five sections: digital art, gaming, AI coworking, T3 (trending tech topics) and the future of society.</span>
     </p>
+  -->
   </div>
 </section>
 
@@ -590,6 +608,7 @@ footer nav a:hover{color:var(--lime)}
     return s+'</div>';
   }
   function render(){
+    if(!box)return; // Quiz ist auskommentiert: nichts zu zeichnen
     var h="";
     if(i>=cases.length){
       var t=tally();
@@ -610,7 +629,7 @@ footer nav a:hover{color:var(--lime)}
     }
     box.innerHTML=h+'</div>'+foot();
   }
-  box.addEventListener("click",function(e){
+  if(box)box.addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
     if(b.hasAttribute("data-v")){votes[i]=b.getAttribute("data-v");render();var g=box.querySelector(".go");if(g)g.focus({preventScroll:true});}
     else if(b.hasAttribute("data-go")){i=+b.getAttribute("data-go");render();}

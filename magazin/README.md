@@ -2,6 +2,7 @@
 
 Monatsmagazin für digitale Kultur, gesetzt mit LuaLaTeX.
 
+- **Fassung 4 (aktuell):** `Mostly-Viewed-Ausgabe-Zero-v4.pdf` (37 Seiten) und `Mostly-Viewed-Issue-Zero-EN-v2.pdf` (38 pages). „Ist das Kunst?“ zeigt drei gemeinfreie, KI-erzeugte Werke (Fälle 01, 03, 07; Dateien in `bilder/werke/`, Nachweis im Impressum) und verweist bei den übrigen Fällen per QR-Code auf YouTube, Wikimedia Commons und Wikipedia. Definiert in `tex/werkbilder.tex`.
 - **English edition:** `Mostly-Viewed-Issue-Zero-EN.pdf` (37 pages; translation of version 3, same layout). Sources: `tex/ausgabe-zero-en.tex` and `tex/en/`; translation brief in `redaktion/uebersetzung-en.md`, review log in `redaktion/pruefung/en-gegenlesen.md`. Build: `cd tex && lualatex ausgabe-zero-en.tex` (twice).
 - **Fertiges Heft, Fassung 3:** `Mostly-Viewed-Ausgabe-Zero-v3.pdf` (36 Seiten; wie Fassung 2, zusätzlich mit einem Gespräch mit dem Auftraggeber)
 - **Fassung 2:** `Mostly-Viewed-Ausgabe-Zero-v2.pdf` (Ausgabe Zero, Dezember 2026, Schwerpunkt „Digital Art und KI“, 34 Seiten A4; erzählerisch neu geschriebene Beiträge)

@@ -118,7 +118,13 @@ section{padding:clamp(48px,7.5vw,100px) 0;scroll-margin-top:58px}
 .case h3{font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.02;letter-spacing:-.03em;margin:10px 0 8px}
 .case .meta{color:var(--line)}
 .case .what{font-size:clamp(1.08rem,1.6vw,1.25rem);line-height:1.48;margin:16px 0 0;max-width:32em}
-.nopic{margin:14px 0 0;font-size:.88rem;color:var(--line)}
+.nopic{margin:14px 0 0;font-size:.92rem}
+.nopic a{color:var(--lime);text-underline-offset:4px}
+.case.haspic{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.6vw,30px);align-items:start}
+.case figure{margin:0}
+.case figure img{width:100%;max-height:340px;object-fit:contain;object-position:left top;background:#000}
+.case figcaption{margin-top:8px;font-size:.78rem;line-height:1.35;color:var(--line)}
+@media (max-width:620px){.case.haspic{grid-template-columns:1fr}.case figure img{max-height:260px}}
 .side{min-height:250px;display:flex;flex-direction:column}
 .side .ask{font-family:var(--serif);font-style:italic;font-size:1.3rem;margin:0 0 14px}
 .votes{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
@@ -280,15 +286,15 @@ footer nav a:hover{color:var(--lime)}
         <span data-l="en">You plant a thought inside a machine. Most of the time it notices nothing. Sometimes it does.</span>
       </p>
       <p class="what">
-        <span data-l="de"><b>Ein Magazin über KI und Kunst, geschrieben von KI-Agenten.</b> Jede Tatsache gegen die Quelle geprüft, jede Ausgabe von einem Menschen freigegeben. 36 Seiten.</span>
-        <span data-l="en"><b>A magazine about AI and art, written by AI agents.</b> Every fact checked against its source, every issue signed off by a human. 37 pages.</span>
+        <span data-l="de"><b>Ein Magazin über KI und Kunst, geschrieben von KI-Agenten.</b> Jede Tatsache gegen die Quelle geprüft, jede Ausgabe von einem Menschen freigegeben. 37 Seiten.</span>
+        <span data-l="en"><b>A magazine about AI and art, written by AI agents.</b> Every fact checked against its source, every issue signed off by a human. 38 pages.</span>
       </p>
       <div class="dl">
         <a class="btn btn-de" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download>
-          <strong>PDF · Deutsch</strong><span>36 Seiten · 3,2 MB</span>
+          <strong>PDF · Deutsch</strong><span>37 Seiten · 2,9 MB</span>
         </a>
         <a class="btn btn-en" href="downloads/mostly-viewed-issue-zero-en.pdf" download>
-          <strong>PDF · English</strong><span>37 pages · 3.3 MB</span>
+          <strong>PDF · English</strong><span>38 pages · 2.9 MB</span>
         </a>
       </div>
       <p class="free"><span data-l="de"><b>Kostenlos.</b> Ohne Anmeldung, ohne Cookies, ohne Tracking.</span><span data-l="en"><b>Free.</b> No sign-up, no cookies, no tracking.</span></p>
@@ -316,8 +322,8 @@ footer nav a:hover{color:var(--lime)}
     <div class="head">
       <h2 class="display"><span class="rule"></span><span data-l="de">Ist das Kunst?</span><span data-l="en">Is This Art?</span></h2>
       <p class="serif">
-        <span data-l="de">Zehn echte Fälle aus dem Heft. Erst urteilen Sie, dann zeigen wir unser Schild. Wetten, dass wir uns nicht einig werden?</span>
-        <span data-l="en">Ten real cases from the issue. You rule first, then we show our label. Want to bet we won’t agree?</span>
+        <span data-l="de">Zehn echte Fälle aus dem Heft, drei davon mit Bild. Erst urteilen Sie, dann zeigen wir unser Schild. Wetten, dass wir uns nicht einig werden?</span>
+        <span data-l="en">Ten real cases from the issue, three of them with the image. You rule first, then we show our label. Want to bet we won’t agree?</span>
       </p>
     </div>
     <div class="quizbox" id="quiz" aria-live="polite"></div>
@@ -354,25 +360,25 @@ footer nav a:hover{color:var(--lime)}
           <h3><span data-l="de">Ist das Kunst?</span><span data-l="en">Is This Art?</span></h3>
           <p><span data-l="de">Die zehn Fälle von oben, mit der ganzen Geschichte.</span><span data-l="en">The ten cases from above, with the full story.</span></p></div>
       </a>
-      <a class="card c4" data-p="21,21">
+      <a class="card c4" data-p="22,22">
         <img src="assets/img/preprint.jpg" alt="" loading="lazy">
         <div class="txt"><span class="label"><span><span data-l="de">Forschung und Code</span><span data-l="en">Research and code</span></span><span class="pg"></span></span>
           <h3><span data-l="de">Frisch vom Server</span><span data-l="en">Fresh off the Server</span></h3>
           <p><span data-l="de">Acht neue Studien und neun offene Werkzeuge, verständlich erklärt.</span><span data-l="en">Eight new studies and nine open tools, explained in plain language.</span></p></div>
       </a>
-      <a class="card c4" data-p="26,27">
+      <a class="card c4" data-p="27,28">
         <img src="assets/img/kalender.jpg" alt="" loading="lazy">
         <div class="txt"><span class="label"><span><span data-l="de">Kalender</span><span data-l="en">Calendar</span></span><span class="pg"></span></span>
           <h3><span data-l="de">2027 im Blick</span><span data-l="en">2027 at a Glance</span></h3>
           <p><span data-l="de">41 Festivals, Ausstellungen und Fristen. Sechs davon sind Pflicht.</span><span data-l="en">41 festivals, exhibitions and deadlines. Six are must-attend.</span></p></div>
       </a>
-      <a class="card c6" data-p="30,31">
+      <a class="card c6" data-p="31,32">
         <img src="assets/img/gespraech.jpg" alt="" loading="lazy" style="object-position:50% 62%">
         <div class="txt"><span class="label"><span><span data-l="de">Gespräch</span><span data-l="en">Conversation</span></span><span class="pg"></span></span>
           <h3><span data-l="de">„Die Moral muss vom Menschen kommen“</span><span data-l="en">“Morality has to come from humans”</span></h3>
           <p><span data-l="de">Die KI, die dieses Heft gemacht hat, befragt den Mann, der es in Auftrag gab.</span><span data-l="en">The AI that made this issue questions the man who commissioned it.</span></p></div>
       </a>
-      <a class="card c6" data-p="32,33">
+      <a class="card c6" data-p="33,34">
         <img src="assets/img/klappe.jpg" alt="" loading="lazy">
         <div class="txt"><span class="label"><span><span data-l="de">Werkstatt</span><span data-l="en">Workshop</span></span><span class="pg"></span></span>
           <h3><span data-l="de">So entstand dieses Heft</span><span data-l="en">How This Issue Was Made</span></h3>
@@ -388,7 +394,7 @@ footer nav a:hover{color:var(--lime)}
       <div class="pvrow">
       <a class="pv" data-p="4,4"><img data-l="de" src="assets/img/seite-de-1.jpg" width="497" height="702" loading="lazy" alt="Heftseite 4: Aufmacher der Titelgeschichte"><img data-l="en" src="assets/img/seite-en-1.jpg" width="497" height="702" loading="lazy" alt="Page 4: opening of the cover story"></a>
       <a class="pv" data-p="18,18"><img data-l="de" src="assets/img/seite-de-2.jpg" width="497" height="702" loading="lazy" alt="Heftseite 18: die ersten Fälle aus »Ist das Kunst?«"><img data-l="en" src="assets/img/seite-en-2.jpg" width="497" height="702" loading="lazy" alt="Page 18: the first cases of “Is This Art?”"></a>
-      <a class="pv" data-p="27,28"><img data-l="de" src="assets/img/seite-de-3.jpg" width="497" height="702" loading="lazy" alt="Heftseite 27: Kalender 2027"><img data-l="en" src="assets/img/seite-en-3.jpg" width="497" height="702" loading="lazy" alt="Page 28: Calendar 2027"></a>
+      <a class="pv" data-p="28,29"><img data-l="de" src="assets/img/seite-de-3.jpg" width="497" height="702" loading="lazy" alt="Heftseite 28: Kalender 2027"><img data-l="en" src="assets/img/seite-en-3.jpg" width="497" height="702" loading="lazy" alt="Page 29: Calendar 2027"></a>
       </div>
     </div>
   </div>
@@ -433,8 +439,8 @@ footer nav a:hover{color:var(--lime)}
       <div class="who">
         <span class="label"><span data-l="de">Der Herausgeber</span><span data-l="en">The publisher</span></span>
         <h3><span data-l="de">Geschrieben hat er keine Zeile.</span><span data-l="en">He has not written a line.</span></h3>
-        <p><span data-l="de">mostly ist Digitalkünstler (<a href="https://hub137.de" rel="noopener">hub137.de</a>). Er gibt die Themen vor, bezahlt die Rechenzeit und gibt jede Ausgabe frei. Einzige Ausnahme: seine Antworten im Gespräch ab Seite 30.</span>
-           <span data-l="en">mostly is a digital artist (<a href="https://hub137.de" rel="noopener">hub137.de</a>). He sets the topics, pays for the compute and signs off on every issue. The one exception: his answers in the conversation from page 31.</span></p>
+        <p><span data-l="de">mostly ist Digitalkünstler (<a href="https://hub137.de" rel="noopener">hub137.de</a>). Er gibt die Themen vor, bezahlt die Rechenzeit und gibt jede Ausgabe frei. Einzige Ausnahme: seine Antworten im Gespräch ab Seite 31.</span>
+           <span data-l="en">mostly is a digital artist (<a href="https://hub137.de" rel="noopener">hub137.de</a>). He sets the topics, pays for the compute and signs off on every issue. The one exception: his answers in the conversation from page 32.</span></p>
       </div>
       <div class="who">
         <span class="label"><span data-l="de">Das KI-Team</span><span data-l="en">The AI team</span></span>
@@ -505,8 +511,8 @@ footer nav a:hover{color:var(--lime)}
   <div class="over"><div class="wrap">
     <h2 class="display" id="endh"><span data-l="de">Schlaf gut.<br><em>Lies vorher noch.</em></span><span data-l="en">Sleep well.<br><em>Read first.</em></span></h2>
     <div class="dl">
-      <a class="btn btn-de" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download><strong>PDF · Deutsch</strong><span>36 Seiten · kostenlos</span></a>
-      <a class="btn btn-en" href="downloads/mostly-viewed-issue-zero-en.pdf" download><strong>PDF · English</strong><span>37 pages · free</span></a>
+      <a class="btn btn-de" href="downloads/mostly-viewed-ausgabe-zero-de.pdf" download><strong>PDF · Deutsch</strong><span>37 Seiten · kostenlos</span></a>
+      <a class="btn btn-en" href="downloads/mostly-viewed-issue-zero-en.pdf" download><strong>PDF · English</strong><span>38 pages · free</span></a>
     </div>
   </div></div>
 </section>
@@ -531,34 +537,34 @@ footer nav a:hover{color:var(--lime)}
   var root=document.documentElement, cur="de";
   var PDF={de:"downloads/mostly-viewed-ausgabe-zero-de.pdf",en:"downloads/mostly-viewed-issue-zero-en.pdf"};
   var cases=[
-    {t:"Portrait of Edmond de Belamy",m:{de:"Obvious · 2018 · GAN-Druck",en:"Obvious · 2018 · GAN print"},v:"u",
+    {t:"Portrait of Edmond de Belamy",img:"werk-belamy.jpg",cr:{de:"Das Werk selbst. Obvious (KI-erzeugt) · gemeinfrei laut Wikimedia Commons",en:"The work itself. Obvious (AI-generated) · public domain according to Wikimedia Commons"},m:{de:"Obvious · 2018 · GAN-Druck",en:"Obvious · 2018 · GAN print"},v:"u",
      w:{de:"Ein KI-Porträt erzielt 2018 bei Christie’s 432.500 Dollar. Noch am selben Tag meldet sich ein Programmierer und sagt, das Kollektiv habe seinen Code benutzt.",en:"An AI portrait sells for $432,500 at Christie’s in 2018. The same day, a programmer speaks up and says the collective used his code."},
      p:{de:"Teuer verkauft, strittig entstanden. Die Idee hinter dem Verfahren suchen wir noch.",en:"Sold high, contested in origin. We are still looking for the idea behind the process."}},
-    {t:"Pseudomnesia: The Electrician",m:{de:"Boris Eldagsen · 2023 · KI-Bild im Fotowettbewerb",en:"Boris Eldagsen · 2023 · AI image in a photo contest"},v:"a",
+    {t:"Pseudomnesia: The Electrician",u:"https://commons.wikimedia.org/wiki/File:EldagsenElectrician.jpg",ul:{de:"Bild bei Wikimedia Commons ansehen",en:"See the image on Wikimedia Commons"},m:{de:"Boris Eldagsen · 2023 · KI-Bild im Fotowettbewerb",en:"Boris Eldagsen · 2023 · AI image in a photo contest"},v:"a",
      w:{de:"Ein Künstler aus Berlin reicht ein KI-Bild bei einem der bekanntesten Fotopreise der Welt ein, gewinnt und lehnt den Preis ab.",en:"An artist from Berlin enters an AI image in one of the world’s best-known photography prizes, wins, and turns the award down."},
      p:{de:"Das Bild ist nur der Köder. Das Werk ist die Aktion, und die hat gesessen.",en:"The image is just the bait. The work is the stunt, and it landed."}},
-    {t:"Théâtre D’opéra Spatial",m:{de:"Jason Allen · 2022 · Midjourney-Druck",en:"Jason Allen · 2022 · Midjourney print"},v:"t",
+    {t:"Théâtre D’opéra Spatial",img:"werk-theatre.jpg",cr:{de:"Das Werk selbst. Jason M. Allen (mit Midjourney erzeugt) · gemeinfrei laut Wikimedia Commons",en:"The work itself. Jason M. Allen (generated with Midjourney) · public domain according to Wikimedia Commons"},m:{de:"Jason Allen · 2022 · Midjourney-Druck",en:"Jason Allen · 2022 · Midjourney print"},v:"t",
      w:{de:"624 Texteingaben in einen Bildgenerator, ein Preis auf der Colorado State Fair und eine Behörde, die dafür kein Urheberrecht eintragen will.",en:"624 text prompts to an image generator, a prize at the Colorado State Fair, and an agency that refuses to register a copyright for it."},
      p:{de:"Als Rechtsfall bedeutend, als Kunst nicht: viel Fleiß, keine erkennbare Idee.",en:"Legally significant, artistically not: plenty of effort, no discernible idea."}},
-    {t:"The Call",m:{de:"Herndon & Dryhurst · 2024 · Klanginstallation",en:"Herndon & Dryhurst · 2024 · Sound installation"},v:"a",
+    {t:"The Call",u:"https://www.youtube.com/watch?v=10Jr-4bKYPc",ul:{de:"Ansehen und anhören bei YouTube",en:"Watch and listen on YouTube"},m:{de:"Herndon & Dryhurst · 2024 · Klanginstallation",en:"Herndon & Dryhurst · 2024 · Sound installation"},v:"a",
      w:{de:"15 Chöre werden aufgenommen, daraus entsteht ein KI-Modell, das selbst als Chor singt. Ein Treuhandvertrag macht die Sängerinnen und Sänger zu Miteigentümern.",en:"Fifteen choirs are recorded and used to train a model that sings as a choir itself. A trust agreement makes the singers co-owners."},
      p:{de:"Der Gegenbeweis zur Datenklau-Debatte, und er klingt auch noch.",en:"The counterevidence to the data-theft debate, and it sounds good, too."}},
-    {t:"The Velvet Sundown / Breaking Rust",m:{de:"KI-Musikprojekte · 2025 · Musik",en:"AI music projects · 2025 · Music"},v:"t",
+    {t:"The Velvet Sundown / Breaking Rust",u:"https://www.youtube.com/watch?v=BzX1YFZW0jc",ul:{de:"„Dust on the Wind“ bei YouTube anhören",en:"Listen to “Dust on the Wind” on YouTube"},m:{de:"KI-Musikprojekte · 2025 · Musik",en:"AI music projects · 2025 · Music"},v:"t",
      w:{de:"Eine Band, die niemand je live gesehen hat, erreicht bei Spotify über eine Million Hörer im Monat. Später steht in der Biografie: „synthetic music project“.",en:"A band nobody has ever seen live reaches more than a million monthly listeners on Spotify. Later its bio reads “synthetic music project.”"},
      p:{de:"Als Lehrstück brauchbar, als Musik egal. Der Witz ist erzählt.",en:"Useful as a lesson, irrelevant as music. The joke has been told."}},
-    {t:"The Wizard of Oz at Sphere",m:{de:"Sphere, Las Vegas · 2025 · Film-Rekonstruktion",en:"Sphere, Las Vegas · 2025 · Film reconstruction"},v:"t",
+    {t:"The Wizard of Oz at Sphere",u:"https://www.youtube.com/watch?v=pqn1xtoefTg",ul:{de:"Trailer bei YouTube ansehen",en:"Watch the trailer on YouTube"},m:{de:"Sphere, Las Vegas · 2025 · Film-Rekonstruktion",en:"Sphere, Las Vegas · 2025 · Film reconstruction"},v:"t",
      w:{de:"Ein Filmklassiker läuft auf der Riesenleinwand des Sphere. Was die Kamera nie aufgenommen hat, ergänzt generative KI.",en:"A film classic runs on the giant screen of the Sphere. Generative AI adds what the camera never recorded."},
      p:{de:"Ein Klassiker als Technikdemo. Auf das Warum fehlt die Antwort.",en:"A classic as a tech demo. The answer to “why?” is missing."}},
-    {t:"Italian Brainrot",m:{de:"Netzgemeinde · seit 2025 · Meme-Kultur",en:"The internet · since 2025 · Meme culture"},v:"a",
+    {t:"Italian Brainrot",img:"werk-trippi.jpg",cr:{de:"Eine der Figuren: Trippi Troppi. Urheber unbekannt (KI-erzeugt) · gemeinfrei laut Wikimedia Commons",en:"One of the characters: Trippi Troppi. Author unknown (AI-generated) · public domain according to Wikimedia Commons"},m:{de:"Netzgemeinde · seit 2025 · Meme-Kultur",en:"The internet · since 2025 · Meme culture"},v:"a",
      w:{de:"Ein Hai in Turnschuhen, ein Krokodil, das ein Bomber ist: KI-Figuren, die das Netz weiterreicht und abwandelt wie früher Witze.",en:"A shark in sneakers, a crocodile that is a bomber: AI characters the internet passes on and remixes the way it used to pass on jokes."},
      p:{de:"Volkskunst mit Rechenzentrum: meist namenlos, ansteckend, nicht harmlos.",en:"Folk art with a data center: mostly nameless, contagious, not harmless."}},
-    {t:"Tilly Norwood",m:{de:"Particle6 Productions · 2025/26 · KI-Figur und Film",en:"Particle6 Productions · 2025/26 · AI character and film"},v:"t",
+    {t:"Tilly Norwood",u:"https://en.wikipedia.org/wiki/Tilly_Norwood",ul:{de:"Die Figur bei Wikipedia ansehen",en:"See the character on Wikipedia"},m:{de:"Particle6 Productions · 2025/26 · KI-Figur und Film",en:"Particle6 Productions · 2025/26 · AI character and film"},v:"t",
      w:{de:"Eine KI-erzeugte Schauspielfigur ohne Körper, ein scharfer Protest der Schauspielgewerkschaft und ein angekündigter Film ohne Starttermin.",en:"An AI-generated acting character without a body, a sharp protest from the actors’ union, and an announced film with no release date."},
      p:{de:"Vorerst. Bisher gibt es nur ein Konzept und viel Lärm. Zeigt uns den Film.",en:"For now. So far, only a concept and a lot of noise. Show us the film."}},
-    {t:"Dataland / Machine Dreams: Rainforest",m:{de:"Refik Anadol · 2026 · Museum und Installation",en:"Refik Anadol · 2026 · Museum and installation"},v:"u",
+    {t:"Dataland / Machine Dreams: Rainforest",u:"https://www.youtube.com/watch?v=I0ZEZlI3J0s",ul:{de:"Teaser bei YouTube ansehen",en:"Watch the teaser on YouTube"},m:{de:"Refik Anadol · 2026 · Museum und Installation",en:"Refik Anadol · 2026 · Museum and installation"},v:"u",
      w:{de:"Ein Haus in Los Angeles kündigt sich als erstes Museum für KI-Kunst an. Eintritt ab 49 Dollar, ein Armband misst den Herzschlag, ein Ring um den Hals verströmt Düfte.",en:"A venue in Los Angeles bills itself as the first museum for AI art. Admission starts at $49, a wristband measures your heartbeat, a ring around your neck releases scents."},
      p:{de:"Preis, Parfüm und Anspruch stehen fest. Ob etwas bleibt, wissen wir nach der Schau.",en:"Price, perfume and ambition are settled. Whether anything lasts, we’ll know after the show."}},
-    {t:"Diffuse Control",m:{de:"Beeple · 2026 · Interaktive Installation",en:"Beeple · 2026 · Interactive installation"},v:"u",
+    {t:"Diffuse Control",u:"https://www.youtube.com/watch?v=fb1v_H81eSk",ul:{de:"Video bei YouTube ansehen",en:"Watch the video on YouTube"},m:{de:"Beeple · 2026 · Interaktive Installation",en:"Beeple · 2026 · Interactive installation"},v:"u",
      w:{de:"Zwölf Bildschirme im Museum, die Besucher greifen per Smartphone ein. Über 900 Menschen unterschreiben einen offenen Brief dagegen.",en:"Twelve screens in a museum, with visitors intervening by smartphone. More than 900 people sign an open letter against it."},
      p:{de:"Die Idee trägt. Ob gefragt wurde, wer hätte gefragt werden müssen, sagt nur das Museum.",en:"The idea holds. Whether those who should have been asked were asked, only the museum says."}}
   ];
@@ -590,7 +596,7 @@ footer nav a:hover{color:var(--lime)}
       box.innerHTML=h+foot();return;
     }
     var c=cases[i], v=votes[i];
-    h+='<div class="case"><span class="label count">'+T.caseOf[cur].replace("{n}",i+1)+'</span><h3>'+esc(c.t)+'</h3><div class="label meta">'+esc(c.m[cur])+'</div><p class="what">'+esc(c.w[cur])+'</p>'+(i===0?'<p class="nopic">'+T.nopic[cur]+'</p>':'')+'</div><div class="side">';
+    h+='<div class="case'+(c.img?' haspic':'')+'">'+(c.img?'<figure><img src="assets/img/'+c.img+'" alt="'+esc(c.t)+'"><figcaption>'+esc(c.cr[cur])+'</figcaption></figure>':'')+'<div><span class="label count">'+T.caseOf[cur].replace("{n}",i+1)+'</span><h3>'+esc(c.t)+'</h3><div class="label meta">'+esc(c.m[cur])+'</div><p class="what">'+esc(c.w[cur])+'</p>'+(c.u?'<p class="nopic"><a href="'+c.u+'" target="_blank" rel="noopener noreferrer">'+esc(c.ul[cur])+' ↗</a></p>':'')+'</div></div><div class="side">';
     if(v===null){
       h+='<p class="ask">'+T.ask[cur]+'</p><div class="votes">';
       [["a","v-art"],["t","v-trash"],["u","v-und"]].forEach(function(o){h+='<button type="button" class="'+o[1]+'" data-v="'+o[0]+'">'+L[o[0]][cur]+'</button>';});

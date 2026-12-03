@@ -257,7 +257,10 @@
     {\fontsize{15.5pt}{16.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}%
     \mvmetazeile{#3}\end{minipage}\par\vspace{3mm}%
   \ifcsname mvwb@#1\endcsname\csname mvwb@#1\endcsname\fi
-  {\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}#4\par}\vspace{2.6mm}%
+  \end{minipage}\par\nopagebreak
+  {\setlength{\parindent}{0pt}\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}\widowpenalty=10000\clubpenalty=10000 #4\par}\nopagebreak\vspace{2.6mm}%
+  \noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}%
+  \ifcsname mvwq@#1\endcsname\csname mvwq@#1\endcsname\fi
   {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvline}\mvlabel{\mvLihr}\hspace{2.5mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLkunst}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLweg}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLunent}\par}\vspace{3.2mm}%
   {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvurt}\mvlabel{\mvLunser}\par}\vspace{1.6mm}%
   \begin{minipage}[c]{38mm}\raggedright\tikz[baseline=(s.base)]\node[draw=mvurt,line width=1.3pt,rotate=-3,inner xsep=2.4mm,inner ysep=1.7mm,
@@ -380,5 +383,13 @@
 \newcommand{\werkbildfuer}[4][52mm]{\expandafter\gdef\csname mvwb@#2\endcsname{%
   \noindent\cropbild{\linewidth}{#1}{#3}\par\vspace{1.2mm}%
   {\noindent\raggedright\fontsize{5.6pt}{7.4pt}\mvmed\selectfont\color{mvline}#4\par}\vspace{3mm}}}
+% --- QR-Verweis unter einem Fall: \werklinkfuer{Nr}{URL}{Zeile 1}{Zeile 2}
+\RequirePackage{qrcode}
+\newcommand{\werklinkfuer}[4]{\expandafter\gdef\csname mvwq@#1\endcsname{%
+  \noindent\begin{minipage}[c]{17mm}\setlength{\fboxsep}{1.1mm}\colorbox{mvpaper}{\color{black}\qrcode[height=14.8mm]{#2}}\end{minipage}\hspace{3mm}%
+  \begin{minipage}[c]{\dimexpr\linewidth-20mm\relax}\raggedright
+    {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvlime}\mvlabel{#3}\par}\vspace{1mm}%
+    {\fontsize{7.6pt}{10pt}\mvmed\selectfont\color{mvline}\href{#2}{#4}\par}\end{minipage}\par\vspace{3.4mm}}}
+\input{werkbilder.tex}
 \ifdefined\mvprivatmodus\input{../privat/overlay.tex}\fi
 \endinput

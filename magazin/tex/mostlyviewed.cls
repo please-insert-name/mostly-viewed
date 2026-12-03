@@ -374,12 +374,12 @@
 \providecommand{\mvillustrationshinweis}{They show no real artworks, people or places.}
 \providecommand{\mvbildzusatz}{We do not show the artworks under discussion; every image is an illustration of our own.}
 \providecommand{\mvtitelschluss}{\restbild[0.667\textwidth]{klappe.jpg}{In Philip K. Dick’s novel, anyone who cannot afford a real animal keeps an electric one. What goes on inside stays hidden, even with the hatch open.}}
-\providecommand{\mvherausgeber}{The publisher of Mostly Viewed. Name and address will be added here before any publication.}
+\providecommand{\mvherausgeber}{Dr. Michael Kröhn\\ Jahnstraße 37, 63743 Aschaffenburg, Germany\\ Email: dozent26007@th-ab.de\\ Information pursuant to § 5 DDG; responsible for content under § 18 (2) MStV: Dr. Michael Kröhn, address as above.}
 \fi
 \providecommand{\mvillustrationshinweis}{Sie zeigen keine realen Kunstwerke, Personen oder Orte.}
 \providecommand{\mvbildzusatz}{Die besprochenen Kunstwerke selbst zeigen wir nicht; alle Bilder sind eigene Illustrationen.}
 \providecommand{\mvtitelschluss}{\restbild[0.667\textwidth]{klappe.jpg}{Bei Philip K. Dick hält, wer sich kein echtes Tier leisten kann, ein elektrisches. Was im Inneren vorgeht, sieht man auch mit offener Klappe nicht.}}
-\providecommand{\mvherausgeber}{Der Herausgeber von Mostly Viewed. Name und Anschrift werden vor einer Veröffentlichung an dieser Stelle ergänzt.}
+\providecommand{\mvherausgeber}{Dr. Michael Kröhn\\ Jahnstraße 37, 63743 Aschaffenburg, Deutschland\\ E-Mail: dozent26007@th-ab.de\\ Angaben gemäß § 5 DDG; verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Dr. Michael Kröhn, Anschrift wie oben.}
 \newcommand{\werkbildfuer}[4][52mm]{\expandafter\gdef\csname mvwb@#2\endcsname{%
   \noindent\cropbild{\linewidth}{#1}{#3}\par\vspace{1.2mm}%
   {\noindent\raggedright\fontsize{5.6pt}{7.4pt}\mvmed\selectfont\color{mvline}#4\par}\vspace{3mm}}}

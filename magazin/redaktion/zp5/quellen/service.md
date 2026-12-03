@@ -53,3 +53,16 @@ Faktencheck 3. Dezember 2026: arXiv-Angaben gegen die arXiv-API geprüft, README
 - https://github.com/ramenvr/autopilot
 - https://github.com/rehan-remade/universal-modder
 - https://github.com/aldegad/sprite-gen
+
+## Nachtrag Preprint (Dossier 05)
+
+- https://arxiv.org/abs/2610.33845
+- https://arxiv.org/abs/2611.28745
+- https://arxiv.org/abs/2608.11539
+- https://arxiv.org/abs/2602.14254
+- https://arxiv.org/abs/2611.32765
+- https://arxiv.org/abs/2610.22319
+- https://arxiv.org/abs/2611.28713
+- https://arxiv.org/abs/2611.41733
+- https://arxiv.org/abs/2609.29837
+- https://arxiv.org/abs/2604.10107

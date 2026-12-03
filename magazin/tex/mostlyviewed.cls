@@ -259,6 +259,7 @@
   \ifcsname mvwb@#1\endcsname\csname mvwb@#1\endcsname\fi
   \end{minipage}\par\nopagebreak
   {\setlength{\parindent}{0pt}\fontsize{9.1pt}{12.7pt}\selectfont\setlength{\parskip}{1.2mm}\widowpenalty=10000\clubpenalty=10000 #4\par}\nopagebreak\vspace{2.6mm}%
+  \ifcsname mvwn@#1\endcsname\csname mvwn@#1\endcsname\fi
   \noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}%
   \ifcsname mvwq@#1\endcsname\csname mvwq@#1\endcsname\fi
   {\fontsize{6.3pt}{8.6pt}\selectfont\color{mvline}\mvlabel{\mvLihr}\hspace{2.5mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLkunst}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLweg}\hspace{3mm}\mvkreuz\hspace{1.2mm}\mvlabel{\mvLunent}\par}\vspace{3.2mm}%
@@ -383,6 +384,11 @@
 \newcommand{\werkbildfuer}[4][52mm]{\expandafter\gdef\csname mvwb@#2\endcsname{%
   \noindent\cropbild{\linewidth}{#1}{#3}\par\vspace{1.2mm}%
   {\noindent\raggedright\fontsize{5.6pt}{7.4pt}\mvmed\selectfont\color{mvline}#4\par}\vspace{3mm}}}
+% --- Unbeschnittene Abbildung vor (\werkbildvor) oder nach dem Text (\werkbildnach): {Nr}{Bildinhalt}{Nachweis}
+\newcommand{\mvwerkbildblock}[2]{\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}#1\par\vspace{1.2mm}%
+  {\raggedright\fontsize{5.6pt}{7.4pt}\mvmed\selectfont\color{mvline}#2\par}\end{minipage}\par\vspace{3mm}}
+\newcommand{\werkbildvor}[3]{\expandafter\gdef\csname mvwb@#1\endcsname{\mvwerkbildblock{#2}{#3}}}
+\newcommand{\werkbildnach}[3]{\expandafter\gdef\csname mvwn@#1\endcsname{\mvwerkbildblock{#2}{#3}\nopagebreak}}
 % --- QR-Verweis unter einem Fall: \werklinkfuer{Nr}{URL}{Zeile 1}{Zeile 2}
 \RequirePackage{qrcode}
 \newcommand{\werklinkfuer}[4]{\expandafter\gdef\csname mvwq@#1\endcsname{%

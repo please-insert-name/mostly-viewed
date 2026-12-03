@@ -123,6 +123,8 @@ section{padding:clamp(48px,7.5vw,100px) 0;scroll-margin-top:58px}
 .case.haspic{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.6vw,30px);align-items:start}
 .case figure{margin:0}
 .case figure img{width:100%;max-height:340px;object-fit:contain;object-position:left top;background:#000}
+.case figure.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.case figure.duo figcaption{grid-column:1/-1;margin-top:0}
 .case figcaption{margin-top:8px;font-size:.78rem;line-height:1.35;color:var(--line)}
 @media (max-width:620px){.case.haspic{grid-template-columns:1fr}.case figure img{max-height:260px}}
 .side{min-height:250px;display:flex;flex-direction:column}
@@ -555,7 +557,7 @@ footer nav a:hover{color:var(--lime)}
     {t:"The Wizard of Oz at Sphere",u:"https://www.youtube.com/watch?v=pqn1xtoefTg",ul:{de:"Trailer bei YouTube ansehen",en:"Watch the trailer on YouTube"},m:{de:"Sphere, Las Vegas · 2025 · Film-Rekonstruktion",en:"Sphere, Las Vegas · 2025 · Film reconstruction"},v:"t",
      w:{de:"Ein Filmklassiker läuft auf der Riesenleinwand des Sphere. Was die Kamera nie aufgenommen hat, ergänzt generative KI.",en:"A film classic runs on the giant screen of the Sphere. Generative AI adds what the camera never recorded."},
      p:{de:"Ein Klassiker als Technikdemo. Auf das Warum fehlt die Antwort.",en:"A classic as a tech demo. The answer to “why?” is missing."}},
-    {t:"Italian Brainrot",img:"werk-trippi.jpg",cr:{de:"Eine der Figuren: Trippi Troppi. Urheber unbekannt (KI-erzeugt) · gemeinfrei laut Wikimedia Commons",en:"One of the characters: Trippi Troppi. Author unknown (AI-generated) · public domain according to Wikimedia Commons"},m:{de:"Netzgemeinde · seit 2025 · Meme-Kultur",en:"The internet · since 2025 · Meme culture"},v:"a",
+    {t:"Italian Brainrot",img:"werk-trippi.jpg",img2:"werk-cappuccino.jpg",cr:{de:"Zwei der Figuren: Trippi Troppi und Cappuccino Assassino. Urheber unbekannt (KI-erzeugt) · gemeinfrei laut Wikimedia Commons",en:"Two of the characters: Trippi Troppi and Cappuccino Assassino. Authors unknown (AI-generated) · public domain according to Wikimedia Commons"},m:{de:"Netzgemeinde · seit 2025 · Meme-Kultur",en:"The internet · since 2025 · Meme culture"},v:"a",
      w:{de:"Ein Hai in Turnschuhen, ein Krokodil, das ein Bomber ist: KI-Figuren, die das Netz weiterreicht und abwandelt wie früher Witze.",en:"A shark in sneakers, a crocodile that is a bomber: AI characters the internet passes on and remixes the way it used to pass on jokes."},
      p:{de:"Volkskunst mit Rechenzentrum: meist namenlos, ansteckend, nicht harmlos.",en:"Folk art with a data center: mostly nameless, contagious, not harmless."}},
     {t:"Tilly Norwood",u:"https://en.wikipedia.org/wiki/Tilly_Norwood",ul:{de:"Die Figur bei Wikipedia ansehen",en:"See the character on Wikipedia"},m:{de:"Particle6 Productions · 2025/26 · KI-Figur und Film",en:"Particle6 Productions · 2025/26 · AI character and film"},v:"t",
@@ -596,7 +598,7 @@ footer nav a:hover{color:var(--lime)}
       box.innerHTML=h+foot();return;
     }
     var c=cases[i], v=votes[i];
-    h+='<div class="case'+(c.img?' haspic':'')+'">'+(c.img?'<figure><img src="assets/img/'+c.img+'" alt="'+esc(c.t)+'"><figcaption>'+esc(c.cr[cur])+'</figcaption></figure>':'')+'<div><span class="label count">'+T.caseOf[cur].replace("{n}",i+1)+'</span><h3>'+esc(c.t)+'</h3><div class="label meta">'+esc(c.m[cur])+'</div><p class="what">'+esc(c.w[cur])+'</p>'+(c.u?'<p class="nopic"><a href="'+c.u+'" target="_blank" rel="noopener noreferrer">'+esc(c.ul[cur])+' ↗</a></p>':'')+'</div></div><div class="side">';
+    h+='<div class="case'+(c.img?' haspic':'')+'">'+(c.img?'<figure'+(c.img2?' class="duo"':'')+'><img src="assets/img/'+c.img+'" alt="'+esc(c.t)+'">'+(c.img2?'<img src="assets/img/'+c.img2+'" alt="">':'')+'<figcaption>'+esc(c.cr[cur])+'</figcaption></figure>':'')+'<div><span class="label count">'+T.caseOf[cur].replace("{n}",i+1)+'</span><h3>'+esc(c.t)+'</h3><div class="label meta">'+esc(c.m[cur])+'</div><p class="what">'+esc(c.w[cur])+'</p>'+(c.u?'<p class="nopic"><a href="'+c.u+'" target="_blank" rel="noopener noreferrer">'+esc(c.ul[cur])+' ↗</a></p>':'')+'</div></div><div class="side">';
     if(v===null){
       h+='<p class="ask">'+T.ask[cur]+'</p><div class="votes">';
       [["a","v-art"],["t","v-trash"],["u","v-und"]].forEach(function(o){h+='<button type="button" class="'+o[1]+'" data-v="'+o[0]+'">'+L[o[0]][cur]+'</button>';});

@@ -41,3 +41,15 @@ Faktencheck 3. Dezember 2026: arXiv-Angaben gegen die arXiv-API geprüft, README
 
 **Teaser fürs Cover**
 - Eine KI kennt die Minecraft-Regeln und rechnet trotzdem mit der echten Welt, und ein Strategieklassiker lebt als offene Engine weiter: Preprint und Repo-Schau.
+
+## Nachtrag Repo-Schau (Dossier 06)
+
+- https://github.com/simonw/battledrones
+- https://github.com/vcmi/vcmi
+- https://github.com/hi-godot/godot-ai
+- https://github.com/CoplayDev/unity-mcp
+- https://github.com/mindcraft-bots/mindcraft
+- https://github.com/Donchitos/Claude-Code-Game-Studios
+- https://github.com/ramenvr/autopilot
+- https://github.com/rehan-remade/universal-modder
+- https://github.com/aldegad/sprite-gen

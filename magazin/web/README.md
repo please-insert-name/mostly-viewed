@@ -11,7 +11,7 @@ Rein statische Seite ohne Build-Schritt, ohne Cookies und ohne Abrufe von fremde
 
 Den Ordner unverändert auf einen beliebigen Webspace kopieren; alle Pfade sind relativ, die Seite läuft auch in einem Unterverzeichnis.
 
-Vor dem Hochladen anpassen: die beiden Links im Fuß der Seite (`/impressum`, `/datenschutz`) auf die Adressen der übergeordneten Seite setzen.
+Impressum und Datenschutz stehen gemeinsam in `rechtliches.html` (Inhalte von mostly.blog übernommen und auf das Magazin angepasst). Die Seiten speichern nichts im Browser; die Sprachwahl wird nur per `?lang=en` weitergereicht.
 
 ## Neue Ausgabe eintragen
 

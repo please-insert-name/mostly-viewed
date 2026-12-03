@@ -494,8 +494,8 @@ footer nav a:hover{color:var(--lime)}
       <span data-l="en">Mostly Viewed · the magazine for digital culture. Texts, images and layout were produced with AI systems and approved by a human. This page sets no cookies and loads nothing from third-party servers.</span>
     </p>
     <nav aria-label="Rechtliches">
-      <a href="/impressum"><span data-l="de">Impressum</span><span data-l="en">Imprint</span></a>
-      <a href="/datenschutz"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a>
+      <a href="rechtliches.html#impressum" data-legal="impressum"><span data-l="de">Impressum</span><span data-l="en">Imprint</span></a>
+      <a href="rechtliches.html#datenschutz" data-legal="datenschutz"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a>
     </nav>
   </div>
 </footer>
@@ -573,12 +573,12 @@ footer nav a:hover{color:var(--lime)}
     cur=l;root.setAttribute("data-lang",l);root.setAttribute("lang",l);
     document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set")===l));});
     document.title=l==="en"?"Mostly Viewed – the magazine for digital culture":"Mostly Viewed – Magazin für digitale Kultur";
-    try{localStorage.setItem("mv-lang",l);}catch(e){}
+    document.querySelectorAll("a[data-legal]").forEach(function(a){a.setAttribute("href","rechtliches.html"+(l==="en"?"?lang=en":"")+"#"+a.getAttribute("data-legal"));});
     render();
   }
   document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set"));});});
   var start="de";
-  try{start=localStorage.getItem("mv-lang")||((navigator.language||"de").toLowerCase().indexOf("de")===0?"de":"en");}catch(e){}
+  try{var q=new URLSearchParams(location.search).get("lang");start=(q==="de"||q==="en")?q:((navigator.language||"de").toLowerCase().indexOf("de")===0?"de":"en");}catch(e){}
   setLang(start);
 })();
 </script>

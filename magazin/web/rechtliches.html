@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum und Datenschutz – Mostly Viewed</title>
+<meta name="description" content="Impressum und Datenschutzerklärung des Magazins Mostly Viewed.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23D6FF3C'/%3E%3Ccircle cx='32' cy='35' r='9' fill='%230B0B10'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter Display";src:url(assets/fonts/interdisplay-black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(assets/fonts/interdisplay-extrabold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair";src:url(assets/fonts/playfair-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair";src:url(assets/fonts/playfair-blackitalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrainsmono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#0B0B10;--ink2:#15151d;--paper:#F4F0E6;--line:#CFC8B8;--grey:#6E6A63;--lime:#D6FF3C;--violet:#6A3DFF;--red:#FF3D2E;
+  --display:"Inter Display","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--serif:"Playfair",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:1180px;--gut:clamp(16px,4vw,40px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.label{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.display{font-family:var(--display);font-weight:900;letter-spacing:-.035em;line-height:.94;margin:0}
+.serif{font-family:var(--serif);font-style:italic}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,240,230,.14)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:6px;margin-right:auto}
+.logo b{font-family:var(--display);font-weight:900;letter-spacing:-.04em;font-size:1.25rem}
+.logo i{font-family:var(--serif);font-weight:900;color:var(--lime);font-size:1.3rem}
+.nav a{text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-left:22px}
+.nav a:hover{opacity:1;color:var(--lime)}
+.intro{position:relative;overflow:hidden;padding:clamp(40px,7vw,88px) 0 clamp(36px,6vw,72px)}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 82% 30%,rgba(106,61,255,.34),transparent 70%)}
+.intro .wrap{position:relative}
+.kicker{display:inline-block;background:var(--lime);color:var(--ink);padding:6px 10px;margin-bottom:22px}
+.intro h1{font-size:clamp(2.6rem,7.6vw,6rem)}
+.intro h1 em{font-family:var(--serif);font-weight:900;color:var(--lime);letter-spacing:-.02em}
+.intro p{margin:22px 0 0;max-width:34em;font-size:clamp(1.05rem,1.9vw,1.35rem);line-height:1.38}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--lime);padding:9px 13px}
+.pill:hover{background:var(--lime);color:var(--ink)}
+section{padding:clamp(48px,8vw,104px) 0;scroll-margin-top:58px}
+.paper{background:var(--paper);color:var(--ink)}
+.cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.cols h2{font-size:clamp(2.2rem,5.4vw,4.2rem);position:sticky;top:90px}
+.rule{height:3px;width:44px;background:var(--lime);display:block;margin-bottom:16px}
+.paper .rule{background:var(--violet)}
+.block{border-top:1px solid rgba(244,240,230,.2);padding:20px 0 22px}
+.paper .block{border-top-color:var(--line)}
+.block:first-child{border-top:3px solid var(--lime)}
+.paper .block:first-child{border-top:3px solid var(--violet)}
+.block h3{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;line-height:1.15;margin:0 0 10px}
+.block p{margin:0 0 10px;max-width:40em}
+.block p:last-child{margin-bottom:0}
+.block address{font-style:normal;font-size:1.1rem;line-height:1.5}
+.block a{color:var(--lime);font-weight:600}
+.paper .block a{color:var(--violet)}
+.stand{color:var(--grey);margin-top:14px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.cols h2{position:static}}
+@media (max-width:620px){.nav a[href^="#"]{display:none}.nav a{margin-left:0}}
+footer{background:var(--ink);border-top:1px solid rgba(244,240,230,.16);padding:26px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer p{margin:0;color:rgba(244,240,230,.62);font-size:.82rem;max-width:46em}
+footer nav{margin-left:auto;display:flex;gap:20px}
+footer nav a{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+footer nav a:hover{color:var(--lime)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Mostly Viewed, zur Startseite"><b>MOSTLY</b><i>Viewed</i></a>
+    <nav class="nav" aria-label="Seitennavigation">
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+      <a href="index.html">Zum Magazin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="intro">
+  <div class="wrap">
+    <span class="label kicker">Rechtliches</span>
+    <h1 class="display">Wer hier haftet.<br><em>Und was hier nicht gespeichert wird.</em></h1>
+    <p class="serif">Impressum und Datenschutzerklärung für die Seiten des Magazins Mostly Viewed. This legal notice is provided in German.</p>
+    <div class="jump">
+      <a class="pill" href="#impressum">Impressum</a>
+      <a class="pill" href="#datenschutz">Datenschutz</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Impressum ================= -->
+<section class="paper" id="impressum">
+  <div class="wrap cols">
+    <h2 class="display"><span class="rule"></span>Impressum</h2>
+    <div>
+      <div class="block">
+        <h3>Angaben gemäß § 5 DDG</h3>
+        <address>Dr. Michael Kröhn<br>Jahnstraße 37<br>63743 Aschaffenburg<br>Deutschland</address>
+      </div>
+      <div class="block">
+        <h3>Kontakt</h3>
+        <p>E-Mail: <a href="mailto:dozent26007@th-ab.de">dozent26007@th-ab.de</a></p>
+      </div>
+      <div class="block">
+        <h3>Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)</h3>
+        <p>Dr. Michael Kröhn, Anschrift wie oben</p>
+      </div>
+      <div class="block">
+        <h3>Hinweis zur Entstehung der Inhalte</h3>
+        <p>Die Texte, Illustrationen und der Satz des Magazins Mostly Viewed wurden mit KI-Systemen erstellt und vor der Veröffentlichung vom Herausgeber freigegeben. Die Illustrationen zeigen keine realen Kunstwerke, Personen oder Orte. Die Rechte an genannten Marken, Werktiteln und verlinkten Projekten liegen bei den jeweiligen Inhaberinnen und Inhabern.</p>
+      </div>
+      <div class="block">
+        <h3>Haftung für Inhalte</h3>
+        <p>Die Inhalte dieser Seiten wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden. Die Beiträge des Magazins sind mit KI-Systemen erstellt und können trotz Prüfung Fehler enthalten.</p>
+      </div>
+      <div class="block">
+        <h3>Haftung für Links</h3>
+        <p>Diese Seiten und die angebotenen PDF-Ausgaben enthalten Links zu externen Websites Dritter, auf deren Inhalte kein Einfluss besteht. Für diese fremden Inhalte kann keine Gewähr übernommen werden; verantwortlich ist stets der jeweilige Anbieter. Bei Bekanntwerden von Rechtsverletzungen werden entsprechende Links umgehend entfernt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Datenschutz ================= -->
+<section id="datenschutz">
+  <div class="wrap cols">
+    <div>
+      <h2 class="display"><span class="rule"></span>Daten&shy;schutz</h2>
+    </div>
+    <div>
+      <div class="block">
+        <h3>1. Verantwortlicher</h3>
+        <p>Dr. Michael Kröhn, Jahnstraße 37, 63743 Aschaffenburg</p>
+        <p>E-Mail: <a href="mailto:dozent26007@th-ab.de">dozent26007@th-ab.de</a></p>
+      </div>
+      <div class="block">
+        <h3>2. Überblick</h3>
+        <p>Die Seiten von Mostly Viewed sind rein lesende Webseiten. Es gibt keine Nutzerkonten, keine Kommentar- oder Kontaktformulare, keine Cookies, keine Reichweitenmessung und kein Tracking. Die Seiten speichern nichts im Browser (kein Local Storage).</p>
+        <p>Das Mitmachformat „Ist das Kunst?“ läuft vollständig in Ihrem Browser. Ihre Auswahl wird weder gespeichert noch übertragen und ist nach dem Neuladen der Seite verschwunden.</p>
+      </div>
+      <div class="block">
+        <h3>3. Hosting und Server-Protokolle</h3>
+        <p>Die Seiten werden in der IONOS Cloud der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur, Deutschland, betrieben. Beim Aufruf verarbeitet der Webserver technisch notwendige Daten, die Ihr Browser übermittelt (insbesondere Ihre IP-Adresse und die angeforderte Seite), um die Seite auszuliefern. Das gilt ebenso für den Abruf der PDF-Ausgaben. Zugriffsprotokolle (Access-Logs) werden dabei nicht geführt.</p>
+        <p>Lediglich ein Fehlerprotokoll des Webservers ist aktiv. Tritt ein technischer Fehler auf (z.&nbsp;B. beim Aufruf einer nicht vorhandenen Seite), können dort Datum und Uhrzeit, die Fehlermeldung, die angeforderte Adresse und die IP-Adresse des Aufrufers vermerkt werden. Die Verarbeitung dient dem sicheren und stabilen Betrieb der Seiten und der Fehlerbehebung und erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Das Fehlerprotokoll wird täglich rotiert und höchstens 15 Tage aufbewahrt; anschließend wird es automatisch gelöscht.</p>
+        <p>IONOS verarbeitet Daten ausschließlich in meinem Auftrag. Mit IONOS besteht ein Vertrag zur Auftragsverarbeitung gemäß Art. 28 DSGVO.</p>
+      </div>
+      <div class="block">
+        <h3>4. Schriften und Skripte</h3>
+        <p>Die verwendeten Schriften (Inter, Playfair Display, JetBrains Mono) und das Skript der Seite werden lokal vom selben Server ausgeliefert; JavaScript-Bibliotheken kommen nicht zum Einsatz. Beim Aufruf werden keine Schriften, Skripte oder sonstigen Ressourcen von Servern Dritter nachgeladen; es wird dazu keine Verbindung zu Anbietern wie Google oder Content-Delivery-Netzwerken hergestellt.</p>
+      </div>
+      <div class="block">
+        <h3>5. Externe Links</h3>
+        <p>Die Seiten und die PDF-Ausgaben verlinken auf weitere Websites, etwa auf Projekte bei GitHub und auf Quellen der Beiträge. Beim Anklicken eines Links verlassen Sie diese Seiten; für die Datenverarbeitung auf der Zielseite ist deren Betreiber verantwortlich.</p>
+      </div>
+      <div class="block">
+        <h3>6. Ihre Rechte</h3>
+        <p>Sie haben gegenüber dem Verantwortlichen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie das Recht, der Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zu widersprechen (Art. 21). Zudem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), z.&nbsp;B. bei der für Ihren Wohnort oder für den Sitz des Verantwortlichen zuständigen Landesbehörde.</p>
+      </div>
+      <div class="block">
+        <h3>7. Änderungen</h3>
+        <p>Diese Erklärung wird angepasst, wenn sich die Seiten oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+        <p class="label stand">Stand: 3. Dezember 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mostly Viewed · Magazin für digitale Kultur. Diese Seite setzt keine Cookies, speichert nichts im Browser und lädt nichts von fremden Servern.</p>
+    <nav aria-label="Seitenende">
+      <a href="index.html">Zum Magazin</a>
+      <a href="https://mostly.blog/" rel="noopener">mostly.blog</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Sprachwahl der Startseite ohne Speicherung weiterreichen
+(function(){var l=new URLSearchParams(location.search).get("lang");if(l==="en"){document.querySelectorAll('a[href="index.html"]').forEach(function(a){a.setAttribute("href","index.html?lang=en");});}})();
+</script>
+</body>
+</html>

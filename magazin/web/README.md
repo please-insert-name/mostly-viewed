@@ -5,7 +5,7 @@ Rein statische Seite ohne Build-Schritt, ohne Cookies und ohne Abrufe von fremde
 - `index.html` – die ganze Seite (Deutsch und Englisch, Umschalter oben rechts; Startsprache nach Browsersprache)
 - `assets/img/` – Illustrationen und Titelseiten in Webgröße
 - `assets/fonts/` – Inter, Playfair Display, JetBrains Mono als WOFF2 (SIL Open Font License, siehe `LIZENZ.txt`)
-- `downloads/` – die beiden öffentlichen PDFs, für das Web verkleinert (je ca. 3 MB)
+- `downloads/` – die öffentlichen PDFs, für das Web verkleinert (je ca. 3 MB)
 
 ## Veröffentlichen
 

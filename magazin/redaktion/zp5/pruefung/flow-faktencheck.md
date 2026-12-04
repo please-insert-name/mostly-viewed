@@ -121,3 +121,91 @@ Nr. 67 steht unter „bestätigt“; dort entfiel nur der Zusatz „laut Wikiped
 8. Wang u. a.: Die Mehrheitsklassen-Baseline kennt die Verteilung der Antworten je Spiel; sie ist damit ein Vergleich mit einem Raten, das die Verteilung schon kennt („sture Raten“ im Text trifft das).
 9. EA SEED (Nr. 53) ist eine Herstellerangabe; Dossier 12 nennt dazu keine unabhängige Prüfung. Im Text nun als „laut Herstellern“ gekennzeichnet. Die Bilder im Heft (TikZ-Zeichnung des Kanalmodells) wurde nur auf Inhalt, nicht auf Layout geprüft; die Bildunterschrift „Die einzige Abbildung …, die keine KI erzeugt hat“ gilt für das Foto, die Zeichnung stammt von der Redaktion.
 10. Textstellen in `flow.tex`, die das Dossier nur als Suchsnippet führt, wurden nicht in den Text übernommen (Sweetser, Jackson und Marsh, Schüll, Hunicke 2005).
+
+## Abgleich der Neufassung
+
+Stand 4. Dezember 2026, ohne neue Webrecherche. Gegenstand: die von der Chefredaktion nach dem Leserpanel neu und kürzer geschriebenen `flow.tex`, `flow-kasten.tex`, `flow-lesen.tex`. Verglichen mit der faktengeprüften Fassung (oben), den Dossiers `11-flow-grundlagen.md` und `12-flow-ki.md` und, für Aussagen über das eigene Spiel, mit `developer.tex` und `interview.tex`. Die Q-Nummern in dieser Tabelle meinen die neue, gekürzte Nummerierung in `quellen/flow.md` (alt/neu: Q1/1, Q2/2, Q3/3, Q4/4, Q5/5, Q6/6, Q7/7, Q9/8, Q11/9, Q15/10, Q16/11, Q17/12, Q18/13, Q21/14, Q22/15, Q23/16, Q25/17, Q26/18, Q28/19). Gestrichene Studien (Roohi 2020, Wang, AtariBench, RuleSmith, Politowski, godot-mcp, Flow-Kurzskala, EA SEED) stehen nicht mehr in der Quellenliste.
+
+Befund: **bestätigt** / **korrigiert** / **abgeschwächt** / **Stilmittel** (bildlich oder Meinung, zulässig).
+
+| Stelle | Befund | Eingriff |
+|---|---|---|
+| flow: Bild, hellgraue Schrift auf dunkelgrauem Grund, Satz „You have been doing Nothing for 4 seconds“ mit Übersetzung | bestätigt (Bilddatei, Q1) | keiner |
+| flow: „Nothing“, Studio Pixelatto; Verkaufsseite nennt es ein Spiel über das Nichtstun; wir kennen nur das Bild | bestätigt (Q2) | keiner |
+| flow: „Vier Sekunden hält jeder aus. Und vierzig?“ | Stilmittel | keiner |
+| flow: Interview, Herausgeber über Heroes of Arx Lumina, der KI habe manchmal das Gefühl für Geschwindigkeit gefehlt, etwa wie schnell eine Figur über die Karte zieht | bestätigt (`interview.tex`, Frage 5; „Gefühl“ im Original in Anführungszeichen, Paraphrase ok) | keiner |
+| flow: „Das klingt nach einer Kleinigkeit“ | bestätigt (Interview: „Stockfehler“) | keiner |
+| flow: „am Tempo hängt, ob ein Spiel langweilt oder überfordert“ | zugespitzt: Quellen sagen nur, dass Tempo mitbestimmt (alte Fassung: „bestimmt mit“) | „hängt“ zu „entscheidet mit“ |
+| flow: „Wie schwer ein Spiel ist, kann sie schätzen“ | bestätigt (Q6, Q7); Vorbehalt der menschlichen Eichung steht weiter unten im Text („klappt nur, weil vorher Menschen gespielt haben“) | keiner |
+| flow: „Ob es langweilt, bisher nicht“ | zugespitzt: Dossier belegt nur „nicht belegt“, Melhart liegt über der Baseline | „ist bisher nicht belegt“ |
+| flow, 200 Tage: Bericht des Autors ab `\pageref{titel}`; Computergegner, zehn Partien, jede bis zu 200 Spieltage | bestätigt (`developer.tex`: „zehn Partien, jede bis zu 200 Spieltage lang“) | keiner |
+| flow: „Um seine Regeln zu prüfen“ | ungenau: Titelgeschichte prüft eine Regel, die des Wettrennens ums Herz („Ob die Regel trägt“) | „seine Regeln“ zu „eine Regel“ |
+| flow: „Keine einzige ging zu Ende“ | bestätigt: „brachten in 200 Spieltagen kein Spiel zu Ende“, dazu „sechs Gründe, warum niemand gewann“. „Einzige“ ist nur Verstärkung, in der Sache nicht mehr als „kein“. Bezug auf die zehn Partien ist die naheliegende Lesart; die Titelgeschichte sagt „kein Spiel“ ohne Zahl | keiner |
+| flow: „spielten trotzdem weiter, Tag um Tag; keiner legte den Controller weg, keiner gähnte“ | Stilmittel (die Partien liefen bis zur Obergrenze von 200 Tagen) | keiner |
+| flow: „Ein Mensch hätte das getan“ | Stilmittel, Spekulation erkennbar | keiner |
+| flow: Als der Herausgeber spielte, fiel ihm auf, dass die Standbilder zittern | bestätigt (`developer.tex`: Dienstag, erster Mensch, sieben Anmerkungen, eine davon „Die Standbilder zittern“). Zeitliche Reihenfolge stimmt: Test der 200 Spieltage am Montag, Zittern danach; der Text behauptet keine andere | keiner |
+| flow: „Keine der Prüfungen hatte das bemerkt“ | bestätigt (`developer.tex`: „Keine Prüfung hatte das bemerkt, ich auch nicht“) | keiner |
+| flow: Einer der vier KI-Kritiker; der Spielkritiker fand, das Wettrennen dauere zu lange, und unterschrieb nie | bestätigt (`developer.tex`: vier Kritiker unter den Helfern, die KI-Programme sind; „Der Spielkritiker unterschrieb nie. Ihm dauert das Wettrennen zu lange.“) | keiner |
+| flow: „kam der Sache am nächsten“ | Meinung der Redaktion, zulässig | keiner |
+| flow: „Er urteilte nach Regeln und Zahlen“ | nicht gedeckt: die Titelgeschichte sagt nichts darüber, worauf der Spielkritiker sein Urteil stützte | „als Programm, nicht als Spieler“ (folgt aus „KI-Programme“) |
+| flow: „Ob er recht hat, weiß erst, wer spielt“ | Meinung | keiner |
+| flow, Kanal: Flow = in einer Aufgabe aufgehen, weder zu leicht noch zu schwer; Designer arbeiten seit Langem damit | bestätigt (Q3, Q4, Q5; Kasten) | keiner |
+| flow: Chen 2007 in einer Fachzeitschrift (CACM); die meisten Spiele böten nur eine enge, feste Erfahrung, die Profis wie Neulinge verfehle | bestätigt (Q3: „single narrow, static experience“, „hardcore or even the novice“) | keiner |
+| flow: Chens Vorschlag: Spieler wählen mitten im Spiel selbst, wie schwer, wie ein Surfer seine Welle | bestätigt (Q3: Wahl in die Kernaktivität eingebettet, Surfer wählen ihre Wellen) | keiner |
+| flow: Hamlet, Forschungssystem auf der Technik von Half-Life, steuert Munition und Heilung; „in the flow channel“ / „im Flow-Kanal“ | bestätigt (Q4: Valves Half-Life-Engine; „Here our goal is to keep the player in the flow channel“). „Auf der Technik von“ ist die richtige Zurückhaltung (Engine, nicht Spiel) | keiner |
+| flow: Left 4 Dead, Spiel um vier Überlebende; „Director“ rechnet für jeden die Belastung mit und schickt Gegner in Wellen: Aufbau, Spitze, Ruhe | bestätigt (Q5: „emotional intensity“ je Überlebendem; Build Up, Sustain Peak, Peak Fade, Relax; „Druck“ als Umschreibung, „Abklingen“ im Text zusammengezogen) | keiner |
+| flow: Director und Hamlet stehen unter „Andere lassen das Spiel regeln“, ohne dass gesagt wird, dass der Director auf Drama zielt | Vorbehalt verloren: Dossier 11 und Protokoll Nr. 16 (Ziel „dramatic game pacing“, nicht Flow-Balance) | „Er zielt auf Drama, nicht auf Balance.“ ergänzt |
+| flow: „Beide Systeme rechnen mit Ereignissen im Spiel. Was der Mensch vor dem Bildschirm fühlt, wissen sie nicht.“ | bestätigt für den Director (Intensität aus Schaden, Sturz, Tod Infizierter); für Hamlet Einordnung (Angebot und Nachfrage an Inventar), Lesart | keiner |
+| flow, Zählen: King, „der Hersteller von Candy Crush Saga“, KI-Programm lernt aus den Zügen seiner Spieler, sagt voraus, wie viele ein neues Level schaffen | bestätigt (Q6); Firmenangabe ist genannt („Hersteller“, „Das sind Angaben der Firma“) | keiner |
+| flow: mittlerer Fehler vier bis fünf Prozent; statt tagelang Testspieler genügte eine Minute | bestätigt (Q6: 4,0 und 4,9 Prozent, „less than a minute“ gegen 7 Tage je Episode); Vorbehalt „Angaben der Firma“ steht direkt dahinter. „Much noisier“ bei wenig Daten ist entfallen, ersetzt durch „klappt nur, weil vorher Menschen gespielt haben“, zulässig | keiner |
+| flow: „Gemessen wird damit Schwierigkeit, nicht Flow“ | bestätigt (Q6, Dossier 12 Abschn. 5) | keiner |
+| flow: Melhart, Barthet, Yannakakis 2025: KI-Modelle, die Bilder und Text verarbeiten, 80 Minuten Video aus Schießspielen | bestätigt (Q8: 20 Ego-Shooter; „Schießspiele“ deckt das) | keiner |
+| flow: „sollten sagen, wann die Spannung steigt und wann sie fällt“ | ungenau: gemessen wurde Engagement, nicht Spannung | „das Engagement steigt und wann es fällt“ |
+| flow: „Das beste war besser als stures Raten“ | irreführend: die Baseline ist „immer die häufigste Klasse“ (F1 0,37), nicht Raten; das beste Modell lag bei 0,57 (Q8) | „schlug eine Vergleichsmethode, die stets die häufigste Antwort gibt“ |
+| flow: „Hinter den Menschen blieben die Modelle laut den Autoren zurück“ | bestätigt (Q8, Abstract „fall behind“); Zuschreibung an die Autoren ist erhalten | keiner |
+| flow: „Beim Tempo sieht es am schlechtesten aus“ | vertretbare Einordnung (TempGlitch nahe Zufall, Dossier 12 „offen als Lücke“) | keiner |
+| flow: TempGlitch 2026, zwölf Modelle, Zeitfehler, etwa eine Figur, die viel zu schnell über den Bildschirm springt | bestätigt (Q9: „velocity glitch“, Tempo extrem erhöht, Strecke in einem Bild); Umschreibung ungenauer als die alte, aber nicht falsch | keiner |
+| flow: bestes Modell 54,1 Prozent richtig; „Ein Münzwurf schafft 50“ | bestätigt (Q9: GPT 5.4 Mini, 50-Prozent-Zufallsgrenze); 54,1 gegen 50 ist als Gegenüberstellung korrekt | keiner |
+| flow: „Beide Arbeiten liegen als Vorabfassungen vor“ | bestätigt: beide verlinkt auf arXiv, Dossier 12 „Preprints“. Ob Melhart oder Yu später in einer Zeitschrift oder bei einer Konferenz erschienen sind, wurde nicht geprüft (bei Roohi war das der Fall), siehe offener Punkt 1 | keiner |
+| flow: „getestet wurden Schießspiele, kein Strategiespiel mit Karte“ | für Melhart bestätigt (Ego-Shooter); für TempGlitch nennt das Dossier die Spielart nicht. „Kein Strategiespiel mit Karte“ ist für beide gedeckt (Dossier 12, offener Punkt 4) | „getestet wurde kein Strategiespiel mit Karte, sondern etwa Schießspiele“ |
+| flow: „Dass es für unseren Fall gilt, ist plausibel. Gemessen hat es niemand.“ | zugespitzt: Negativbefund; Dossier 12, offener Punkt 9: Suche „breit, aber nicht erschöpfend“ | „soweit wir sehen“ ergänzt |
+| flow: GitHub-Werkzeug „spielt Spiele vom Titelbild bis zum Abspann durch“; Plattform für Programmcode | bestätigt (Q12/Q13: „from the title screen to the credits“). „KI-Tester“ nicht belegt, das Dossier nennt es „Agent“ ohne KI-Angabe | „KI-Tester“ zu „Test-Agent“ |
+| flow: „there is no detector for boring“, „Einen Detektor für Langeweile gibt es nicht“ | Übersetzung korrekt (Q13: „there is no detector for boring, and the report does not pretend there is“; Verkürzung ohne Sinnänderung). „Am ehrlichsten sagt es ein Werkzeug selbst“ passt: Aussage über den eigenen Bericht. Alpha-Hinweis und „Selbstauskunft“ stehen im Kasten Nachlesen | keiner |
+| flow: „Unsere Lesart“ (Stoppuhr, Tempo als Felder pro Sekunde, Regeln ausspielen, 200 Spieltage, Mensch früh einbinden) | Meinung, durch Dossier 12 („meine Einschätzung“) und Titelgeschichte gestützt | keiner |
+| flow: „Im Programm steht die Zeit als Zahl“; Spiel kursiert im Freundeskreis des Herausgebers | bestätigt (Interview, Randnotiz „Das Tempo“; Frage zur Beta) | keiner |
+| flow: „Dort sitzen die Detektoren“ | Stilmittel | keiner |
+| Kasten: Gleichgewicht von Anforderung und Können; zu leicht Langeweile, zu schwer Angst; klare Ziele, sofortige Rückmeldung | bestätigt (Q3) | keiner |
+| Kasten: Csíkszentmihályi (1934 bis 2021); Bücher 1975 und 1990 | bestätigt (Q14, Q15, Q16) | keiner |
+| Kasten: befragte Menschen zuerst nach Höhepunkten; später achtmal täglich zu zufälligen Zeiten angepiept, notieren Tätigkeit und Befinden | bestätigt (Q14: „eight times a day, at random moments“; Dossier 11) | keiner |
+| Kasten: Übersichtsartikel von 2020: aus dem Gleichgewicht allein lasse sich Flow nicht ablesen; Wertung eines Autors, kein Konsens | bestätigt (Q17: Frontiers in Psychology 2020, Alleinautor Abuhamdeh) | keiner |
+| Kasten: „Wer nur danach gehe, stufe oft ein Viertel des Alltags oder mehr als Flow ein“ | ungenau: die 25 Prozent gelten für das Quadranten-Verfahren (beide Größen über dem eigenen Durchschnitt), nicht für „Gleichgewicht“ allgemein; die frühere Klammer war entfallen | „nur auf Anforderung und Können über dem eigenen Durchschnitt achte“ |
+| Kasten: Dark Flow, Versinken an Spielautomaten; Waterloo, 136 Teilnehmende; Zusammenhang mit Schwere des Problemspiels, keine Ursache | bestätigt (Q18: 136 verwertbare Teilnehmende, korrelativ) | keiner |
+| Lesen: Roohi u. a. 2021, Schwierigkeit mit KI-Spielern schätzen; solide Datenbasis; arXiv-Fassung; Studioeinsatz laut Autor:innen erst geplant | bestätigt (Q7: 95.266 Spieler, 168 Level; „we plan to test our method …“) | keiner |
+| Lesen: Melhart u. a. 2025, besser als einfache Vergleichswerte, schlechter als Menschen | bestätigt (Q8) | keiner |
+| Lesen: Yu u. a. 2026, TempGlitch; sehr neu, kaum geprüft | bestätigt (Q9) | keiner |
+| Lesen: balance-sim, „Bots are not humans“; von uns nur gelesen | bestätigt (Q10, Q11); Zitat nicht übersetzt, Aussage im Satz davor erklärt | keiner |
+| Lesen: game-qa-agent, Agent spielt ein Spiel durch; Alpha-Version, Selbstauskunft | bestätigt (Q12, Q13: „v0.1, alpha“) | keiner |
+| Bildunterschriften (Heftblock, nicht Gegenstand dieser Prüfung, unverändert): Bild 10. Januar 2024, Pixelatto, gemeinfrei laut Commons; Kanalmodell nach Csíkszentmihályi | bestätigt (Q1, Q3); Quellen bleiben in der Liste | keiner |
+
+### Zählung
+
+| | Anzahl |
+|---|---|
+| Geprüfte Aussagen (Zeilen der Tabelle) | 56 |
+| bestätigt oder Stilmittel/Meinung, kein Eingriff | 45 |
+| korrigiert (Eingriff) | 11 |
+| davon flow.tex | 10 |
+| davon flow-kasten.tex | 1 |
+| davon flow-lesen.tex | 0 |
+
+Die elf Eingriffe: „entscheidet mit“; „ist bisher nicht belegt“; „eine Regel“; „als Programm, nicht als Spieler“; „Er zielt auf Drama, nicht auf Balance“; „Engagement“; „schlug eine Vergleichsmethode …“; „kein Strategiespiel mit Karte, sondern etwa Schießspiele“; „soweit wir sehen“; „Test-Agent“ (alle flow.tex); „Anforderung und Können über dem eigenen Durchschnitt“ (flow-kasten.tex).
+
+### Offene Punkte
+
+1. Melhart 2025 und TempGlitch: „Vorabfassungen“ stimmt für die verlinkten arXiv-Fassungen. Ob eine begutachtete Fassung existiert, ist ohne neue Recherche nicht zu sagen. Bei Roohi war es der Fall; vor Druck eine kurze Suche nach Zeitschriften- oder Konferenzfassung.
+2. TempGlitch: Spielart der Testvideos steht nicht im Dossier. Der Text sagt jetzt „etwa Schießspiele“, gedeckt ist nur Melhart.
+3. game-qa-agent: Ob der Agent ein KI-Modell nutzt, ist im Dossier nicht belegt. Der Text sagt nur „Test-Agent“; im Kasten steht „Agent“.
+4. Der Spielkritiker: Wie er zu seinem Urteil kam (Berichte, Bilder, Zahlen), steht nicht in der Titelgeschichte. Der Text behauptet es nicht mehr. „Kam der Sache am nächsten“ bleibt Meinung.
+5. „Keine einzige ging zu Ende“: Die Titelgeschichte sagt „kein Spiel“ in den 200 Spieltagen. Die Gleichsetzung mit allen zehn Partien ist die naheliegende, nicht die wörtlich ausgesprochene Lesart. Wer es strikt will: „Keine ging zu Ende“.
+6. Offene Punkte 1 bis 9 der älteren Prüfung gelten für die Neufassung nur noch, soweit die Stellen im Text stehen; GitHub-Sterne und Aktualität bleiben ungeprüft.
+

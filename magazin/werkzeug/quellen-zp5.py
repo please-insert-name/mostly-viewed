@@ -2,7 +2,7 @@
 """Erzeugt tex/zp5/seiten/quellen.tex aus den Quellenlisten in redaktion/zp5/quellen/*.md."""
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-gruppen = [("Report: Von zwei bis acht", "entwickler.md"), ("Report: Das Spiel, das es nicht gibt", "publisher.md"),
+gruppen = [("Spezial: Vier Sekunden nichts", "flow.md"), ("Report: Von zwei bis acht", "entwickler.md"), ("Report: Das Spiel, das es nicht gibt", "publisher.md"),
            ("Preprint und Repo-Schau", "service.md"), ("Kalender 2027", "kalender.md")]
 out = []
 for titel, datei in gruppen:

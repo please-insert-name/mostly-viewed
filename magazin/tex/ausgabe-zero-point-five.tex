@@ -13,6 +13,44 @@
 \input{zp5/seiten/titel}
 \input{zp5/seiten/interview}
 
+% ============================================================ Spezial: Flow
+\hell\rubrik{Titel · Spezial: Flow}{mvviolet}\label{flow}
+\kopf{Titel · Spezial}{Vier Sekunden nichts}{Ob ein Spiel langweilt oder überfordert, spürt ein Mensch meist schnell. Eine KI, die nur Standbilder sieht, spürt es nicht. Was Maschinen über Flow messen können und was dem Testspieler bleibt.}
+\noindent\cropbild{\textwidth}{72mm}{nothing.jpg}\par\bildunterschrift{„Du tust seit vier Sekunden nichts“: Bildschirmfoto aus dem Spiel „Nothing“, 10. Januar 2024. Bild: Pixelatto, gemeinfrei laut Wikimedia Commons. Die einzige Abbildung in diesem Beitrag, die keine KI erzeugt hat.}\vspace{6mm}
+\zwischenreset
+\begin{fliess}
+\input{zp5/artikel/flow}
+\end{fliess}
+\clearpage
+\noindent\begin{minipage}[t][0.90\textheight][t]{\textwidth}
+\noindent\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[mvviolet!10] (0,0) rectangle (66,66);
+  \fill[mvlime!75] (0,0) -- (14,0) -- (66,52) -- (66,66) -- (52,66) -- (0,14) -- cycle;
+  \draw[mvink,line width=1.1pt,-stealth] (0,0) -- (70,0);
+  \draw[mvink,line width=1.1pt,-stealth] (0,0) -- (0,70);
+  \node[rotate=45,font=\fontsize{13pt}{13pt}\mvdisplaybold\selectfont,text=mvink] at (33,33) {Flow-Kanal};
+  \node[font=\fontsize{11pt}{11pt}\mvdisplaybold\selectfont,text=mvviolet] at (17,52) {Angst};
+  \node[font=\fontsize{11pt}{11pt}\mvdisplaybold\selectfont,text=mvviolet] at (48,13) {Langeweile};
+  \node[anchor=north east,font=\fontsize{7.4pt}{9pt}\sffamily\selectfont] at (70,-2) {Können};
+  \node[anchor=south east,rotate=90,font=\fontsize{7.4pt}{9pt}\sffamily\selectfont] at (-2,70) {Anforderung};
+\end{tikzpicture}
+\par\bildunterschrift{Das Kanal-Modell, vereinfacht: Wächst das Können, muss die Anforderung mitwachsen, sonst kippt das Erleben in Langeweile oder Angst. Zeichnung: Redaktion, nach Csíkszentmihályi.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\textwidth}\vspace{-5mm}
+\input{zp5/artikel/flow-kasten}
+\end{minipage}
+\par\vspace{2mm}
+\input{zp5/artikel/flow-lesen}
+\par\vfill
+\noindent\begin{minipage}{0.86\textwidth}
+{\color{mvviolet}\rule{\linewidth}{2.2pt}}\par\vspace{3mm}
+{\raggedright\fontsize{34pt}{37pt}\mvserifdisplay\itshape\selectfont „There is no detector for boring.“\par}
+\vspace{3mm}{\raggedright\fontsize{11pt}{15pt}\sffamily\selectfont Auf Deutsch: Es gibt keinen Detektor für Langeweile.\par}
+\vspace{2.5mm}{\fontsize{6.4pt}{8.4pt}\selectfont\color{mvgrey}\mvlabel{Aus der Projektbeschreibung von game-qa-agent, einem KI-Tester auf GitHub}\par}
+\end{minipage}
+\end{minipage}
+
 % ============================================================ Report 1
 \clearpage\rubrik{Report · Die KI als Spiele-Entwickler}{mvlime}\label{entwickler}
 \aufmacher{figuren.jpg}{Report · Die KI als Spiele-Entwickler}{Von zwei bis acht}{Ein Prototyp, der nach einer Minute endet, drückt den Kurs von Unity um fast ein Viertel. Google sagt, es sei gar keine Engine. Was die Maschine beim Spielebauen wirklich kann und wen es trifft.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}

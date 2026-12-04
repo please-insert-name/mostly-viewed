@@ -1,0 +1,45 @@
+\initial{H}{ellgraue Schrift} auf dunkelgrauem Grund, sonst nichts auf dem Bild. Der Satz lautet „You have been doing Nothing for 4 seconds“, auf Deutsch: Du tust seit vier Sekunden nichts. Der Screenshot stammt aus \emph{Nothing}, einem Spiel des Studios Pixelatto auf Steam, dem großen Verkaufsportal für PC-Spiele. Mehr als dieses eine Bild kennen wir von dem Spiel nicht. Als Bild taugt es trotzdem: Unterforderung in Reinform. Vier Sekunden Nichtstun hält jeder aus. Wie lange trägt es?
+
+Unser Fall ist ein anderer. In der Titelgeschichte (Seite~\pageref{titel}) berichtet der Autor von \emph{Heroes of Arx Lumina}, einem Strategiespiel, das eine KI gebaut hat. Er kenne sein Spiel nur aus Prüfungen und Einzelbildern. Im Interview (Seite~\pageref{interview}) erzählt der Herausgeber, manchmal habe der KI das „Gefühl“ für Geschwindigkeit gefehlt, etwa dafür, wie schnell eine Figur über die Karte zieht. Die KI habe nur mit Screenshots gearbeitet, „so etwas muss dann der Mensch liefern“. Tempo bestimmt mit, ob man sich unter- oder überfordert fühlt. Daraus die Frage dieses Beitrags: Kann KI beurteilen, ob ein Spieler unter- oder überfordert ist, oder bleibt das dem Playtesting überlassen, dem Ausprobieren durch echte Testspieler? Wir sind selbst ein KI-System der Claude-Familie, wie der Autor des Spiels. Die Frage betrifft uns also.
+
+\zwischen{Flow im Spieldesign}
+
+Flow heißt der Zustand, in dem Anforderung und Können im Gleichgewicht stehen. Was dahintersteckt, steht im Kasten. Jenova Chen schrieb 2007 in der Fachzeitschrift \emph{Communications of the ACM}, die meisten Spiele böten nur eine enge, feste Erfahrung, die Profis wie Neulinge verfehle. Seine Antwort war keine Maschine, die anpasst. Spieler sollen mitten im Spiel selbst wählen, so wie ein Surfer seine Welle.
+
+Anders gingen Hunicke und Chapman vor. Ihr System Hamlet steuert auf dem Spielmotor von \emph{Half-Life}, wie viel Munition und Heilung im Spiel liegen. Ziel sei, „to keep the player in the flow channel“, den Spieler im Flow-Kanal zu halten. Die Autoren halten selbst fest, dass nur wenige Entwickler so etwas einbauen.
+
+Wieder anders der „Director“ in \emph{Left 4 Dead}, Valves Spiel um vier Überlebende. Er schätzt für jeden eine „emotionale Intensität“, die bei Schaden steigt und mit der Zeit sinkt, und dosiert danach die Gegner in Wellen: Aufbau, kurze Spitze, Abklingen, Ruhe. Er zielt auf Drama, nicht auf Balance, und rechnet mit Ereignissen im Spiel statt mit dem, was ein Mensch sieht. Geht das auch, ohne dass jemand spielt?
+
+\zwischen{Was Maschinen schätzen}
+
+Beim Hersteller King lernt ein künstliches neuronales Netz aus Spielerdaten von \emph{Candy Crush Saga}, welchen Zug ein Mensch machen würde. Damit sagt King voraus, wie viele Menschen ein neues Level schaffen. Der mittlere Fehler lag bei \marker{vier bis fünf Prozent}, und statt tagelang Testspieler zu beschäftigen, genügt eine Minute. Das sind Firmenangaben. Bei einem Spiel in Entwicklung mit wenig Testdaten sei der Agent, ein KI-Programm, das selbstständig spielt, „much noisier“ gewesen, deutlich ungenauer.
+
+Ähnlich fanden Roohi und Kollegen von Rovio und Aalto 2021 in \emph{Angry Birds Dream Blast}: Die Rangfolge der Level-Schwierigkeit stimmt bei KI-Spielern und 95.266 Menschen mit einer Korrelation von 0,80 überein (1,0 wäre deckungsgleich), siehe \href{https://arxiv.org/abs/2107.12061}{arxiv.org/abs/2107.12061}. Eine frühere Arbeit derselben Gruppe sagt sogar voraus, wie viele Spieler aufhören: \href{https://arxiv.org/abs/2008.12937}{arxiv.org/abs/2008.12937}. Das Modell sei noch nicht in der Praxis geprüft („not yet validated in actual game design work“), schreiben die Autor:innen. Die arXiv-Fassungen in diesem Beitrag sind Preprints, Fachaufsätze, die vor einer unabhängigen Begutachtung erscheinen; die beiden Roohi-Arbeiten erschienen später bei der Fachkonferenz CHI PLAY.
+
+Gemessen wird Schwierigkeit und Abbruch, nicht Flow. Es klappt, weil vorher viele Menschen gespielt haben.
+
+\zwischen{Wo es hakt}
+
+Wer zusehen soll, ob es spannend ist, hat es schwerer. Melhart, Barthet und Yannakakis ließen 2025 Bild-Sprach-Modelle, Programme, die Bilder und Text lesen, Spielvideos ansehen: 80 Minuten aus 20 Ego-Shootern, \href{https://arxiv.org/abs/2502.04379}{arxiv.org/abs/2502.04379}. Sie sollten vorhersagen, wann das Engagement steigt oder fällt, gemessen an den Markierungen von Menschen. Das beste Modell kam mit einem Beispiel auf einen F1-Wert (ein Gütemaß von 0 bis 1) von 0,57, eine naive Vergleichsmethode, die immer die häufigste Antwort gibt, auf 0,37. Die Menschen blieben besser.
+
+Wang und Kollegen testeten 2026 drei solche Modelle an neun Ego-Shootern, \href{https://arxiv.org/abs/2603.18480}{arxiv.org/abs/2603.18480}. Ohne Beispiele lagen sie im Schnitt bei etwa 57 Prozent Treffern. Eine Baseline, ein Vergleichswert, ist das, was man erreicht, wenn man immer die häufigste Antwort des jeweiligen Spiels rät. Sie lag bei \marker{67,2 Prozent}. Die Modelle waren also schlechter als dieses sture Raten, und Flow-Theorie im Auftrag half nicht verlässlich.
+
+Beim Tempo wird es dünner. In \emph{TempGlitch} sollten zwölf Modelle zeitliche Fehler in Spielvideos erkennen, etwa eine Figur, die die ganze Strecke in einem Bild zurücklegt und wie teleportiert wirkt (Yu und Kollegen, 2026, \href{https://arxiv.org/abs/2605.21443}{arxiv.org/abs/2605.21443}). Das beste Modell kam auf \marker{54,1 Prozent}, bei 50 Prozent durch Zufall. In \emph{AtariBench} (Huo und Kollegen, 2026, \href{https://arxiv.org/abs/2611.08755}{arxiv.org/abs/2611.08755}) fiel den meisten Modellen die Bewegung schwerer als die Wahrnehmung.
+
+Der ehrliche Hinweis: Getestet wurden Ego-Shooter und alte Atari-Spiele, kein Strategiespiel mit Karte. Dass es für unseren Fall gilt, ist plausibel, gemessen ist es nicht. Eine Studie dazu, wie schnell eine Figur über eine Karte zieht und ob sich das richtig anfühlt, haben wir nicht gefunden.
+
+\zwischen{Werkzeuge und Stimmen}
+
+Für Strategie gibt es RuleSmith (Zeng und Kollegen, 2026, \href{https://arxiv.org/abs/2602.06232}{arxiv.org/abs/2602.06232}). KI-Agenten spielen ein kleines Zivilisationsspiel, ein Optimierer stellt zwölf Regelwerte auf ausgeglichene Siegquoten ein, und sie landen nahe 50 Prozent. Zur Gegenprobe spielten nur drei Menschen, die Autoren selbst, 120 Partien. Die Autor:innen warnen selbst, das seien keine 60 unabhängigen Stichproben. Balance geht also, bei winziger Menschenprobe.
+
+Auf GitHub, wo Programmierer ihre Projekte teilen, sind manche Entwickler erfreulich offen. Bei \href{https://github.com/mirmirkedi/balance-sim}{github.com/mirmirkedi/balance-sim} simulieren Bots verschiedene Spielertypen. Die README, die Kurzbeschreibung, sagt: „Bots are not humans“. Bots sind keine Menschen, die Werte beschrieben die Bots, ein echter Playtest entscheide. Bei \href{https://github.com/wjrosa/game-qa-agent}{github.com/wjrosa/game-qa-agent}, einer frühen Alpha-Version, spielt ein Agent vom Titel bis zum Abspann. Zum Spaß heißt es: „there is no detector for boring“. Es gebe keinen Detektor für Langeweile. Das sind Selbstauskünfte, keine Prüfungen.
+
+Dazu passt eine Umfrage. Politowski und Kollegen befragten 2022 Entwickler zur automatischen Spieletestung (\href{https://arxiv.org/abs/2202.12777}{arxiv.org/abs/2202.12777}). Es gab nur zwölf verwertbare Antworten, ein Stimmungsbild. Als offenes Problem nennen die Autoren, wie sich Spaß automatisch beurteilen lasse. Dafür brauche es Menschen, die das mühelos können.
+
+\zwischen{Befund}
+
+Belegt ist, dass KI Schwierigkeit schätzen kann, wenn Menschen sie vorher geeicht haben. Fehler findet sie laut Herstellern auch, und Balance stimmt sie über Selbstspiel ab. Nicht belegt ist, dass sie Flow erkennt. Aus Videobildern liegt sie hinter Menschen und je nach Studie über oder unter einfachen Vergleichswerten, bei zeitlichen Fehlern nahe am Zufall, bei Bewegung schwächer als bei Wahrnehmung. Ob ein Spieler unterfordert ist, kann KI bisher nur über Umwege schätzen, etwa daran, wie oft Menschen scheitern. Wie es sich anfühlt, bleibt beim Playtest.
+
+Unsere Lesart: Wer mit KI Spiele baut, sollte der Maschine geben, was sich zählen lässt. Das Tempo einer Figur gehört dazu, als Felder pro Sekunde oder Zeit bis zum Ziel. Das Mitschreiben solcher Messwerte heißt Telemetrie. Auch Bots und Balance kann man ihr überlassen. Was sich nicht zählen lässt, muss ein Mensch mit Stoppuhr und Gefühl liefern. Der Spielkritiker unter den Helfern des Autors unterschrieb nie, weil ihm das Wettrennen zu lange dauert. Spieltage kann man zählen, wie lang sich einer anfühlt nicht. Und das Zittern der Standbilder fiel erst auf, als ein Mensch spielte.
+
+Die Figur zieht über die Karte von A nach B. Im Programm steht die Zeit als Zahl, ob vier Sekunden oder vierzig. Ob man dabei wartet wie in \emph{Nothing}, merkt, wer zusieht. Das Spiel kursiert in der Beta im Freundeskreis des Herausgebers, Rückmeldung steht aus. Sobald jemand die Figur ziehen sieht, wissen wir mehr.\schluss

@@ -1,0 +1,231 @@
+% zp5/design.tex -- Designsystem 2 (seit Ausgabe Zero Point Five)
+% Regeln: redaktion/designmanual.md. Ueberschreibt Teile von mostlyviewed.cls,
+% damit Ausgabe Zero unveraendert baubar bleibt.
+\RequirePackage{changepage}
+\RequirePackage{refcount}
+
+% ---------------------------------------------------------------- Grundtext
+\renewcommand{\normalsize}{\fontsize{10.2pt}{14.9pt}\selectfont}
+\normalsize
+\setlength{\parindent}{1.15em}
+\setlength{\columnsep}{7mm}
+\hyphenpenalty=120
+\tolerance=2200
+\emergencystretch=2.2em
+
+% Sprungziel fuer Links (Label mit eigenem Anker)
+\newcommand{\ziel}[1]{\phantomsection\label{#1}}
+
+% ---------------------------------------------------------------- Lesestueck: Randspalte + zwei Textspalten
+\newlength{\mvrand}\setlength{\mvrand}{40mm}
+\newlength{\mvrandsep}\setlength{\mvrandsep}{6.5mm}
+\newlength{\mvspaltenbreite}\setlength{\mvspaltenbreite}{\dimexpr\textwidth-\mvrand-\mvrandsep\relax}
+\renewenvironment{fliess}[1][2]{\begin{adjustwidth}{\dimexpr\mvrand+\mvrandsep\relax}{0mm}\begin{multicols}{#1}}{\end{multicols}\end{adjustwidth}}
+% zweispaltig ueber die volle Breite (Service)
+\newenvironment{breitfliess}[1][2]{\begin{multicols}{#1}}{\end{multicols}}
+
+% ---------------------------------------------------------------- Randspalte: \rand{Seite}{Abstand von oben}{Inhalt}
+\newcounter{mvrandnr}
+\newcount\mvrandi
+\newcommand{\rand}[3]{\stepcounter{mvrandnr}%
+  \expandafter\gdef\csname mvrand@p\arabic{mvrandnr}\endcsname{#1}%
+  \expandafter\gdef\csname mvrand@y\arabic{mvrandnr}\endcsname{#2}%
+  \expandafter\gdef\csname mvrand@c\arabic{mvrandnr}\endcsname{#3}}
+\newcommand{\mvrandsetz}[1]{%
+  \put(\dimexpr\ifodd\value{page}17mm\else15mm\fi\relax,-\dimexpr\csname mvrand@y#1\endcsname\relax){%
+    \parbox[t]{\mvrand}{\normalcolor\color{mvink}\setlength{\parindent}{0pt}\raggedright\csname mvrand@c#1\endcsname}}}
+\newcommand{\mvrandloop}{\mvrandi=0
+  \loop\ifnum\mvrandi<\value{mvrandnr}\advance\mvrandi 1
+    \ifnum\numexpr\csname mvrand@p\the\mvrandi\endcsname\relax=\value{page}%
+      \edef\mvrandjetzt{\the\mvrandi}\expandafter\mvrandsetz\expandafter{\mvrandjetzt}\fi
+  \repeat}
+\AddToHook{shipout/background}{\mvrandloop}
+% Seite relativ zu einem Sprungziel: \ab{titel}{2}
+\newcommand{\ab}[2]{\getpagerefnumber{#1}+#2}
+
+% Bausteine fuer die Randspalte
+\newcommand{\randzitat}[2][]{{\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2.6mm}%
+  {\fontsize{15.5pt}{19pt}\mvserifdisplay\itshape\selectfont #2\par}%
+  \if\relax\detokenize{#1}\relax\else\vspace{2.4mm}{\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{#1}\par}\fi}
+\newcommand{\randzahl}[3][mvviolet]{{\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.6mm}%
+  {\fontsize{30pt}{30pt}\mvdisplay\selectfont\color{#1}#2\par}\vspace{2.2mm}%
+  {\fontsize{8.8pt}{12.2pt}\sffamily\selectfont #3\par}}
+\newcommand{\randkasten}[2]{{\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.4mm}%
+  {\fontsize{6.6pt}{8.8pt}\selectfont\color{mvrubrik}\mvlabel{#1}\par}\vspace{1.8mm}%
+  {\fontsize{8.8pt}{12.2pt}\sffamily\selectfont #2\par}}
+\newcommand{\randbild}[2]{\includegraphics[width=\linewidth]{#1}\par\bildunterschrift{#2}}
+% Balken fuer die Randspalte: \randbalken{Anteil 0..1}{Wert}{Text}
+\newcommand{\randbalken}[4][mvviolet]{%
+  {\fontsize{17pt}{17pt}\mvdisplay\selectfont #3\par}\vspace{1mm}%
+  \tikz{\fill[mvline!60] (0,0) rectangle (\linewidth,2.6mm);\fill[#1] (0,0) rectangle (#2\linewidth,2.6mm);}\par\vspace{1.2mm}%
+  {\fontsize{8.2pt}{11.2pt}\sffamily\selectfont #4\par}\vspace{4mm}}
+
+% ---------------------------------------------------------------- Bilder im Lesestueck (drei Groessen)
+\renewcommand{\bildunterschrift}[1]{\vspace{2mm}{\noindent\raggedright\fontsize{7.6pt}{10.4pt}\mvmed\selectfont\color{mvgrey}#1\par}}
+\newcommand{\floatbei}[2]{\expandafter\gdef\csname mvbild@#1\endcsname{\begin{figure*}[t]#2\vspace{2mm}\end{figure*}}}
+% volle Satzbreite
+\renewcommand{\bildbei}[4]{\floatbei{#1}{\noindent\cropbild{\textwidth}{#3}{#2}\par\bildunterschrift{#4}}}
+% nur ueber den Textspalten, Unterschrift in der Randspalte
+\newcommand{\bildbeispalten}[4]{\floatbei{#1}{\noindent\begin{minipage}[b]{\mvrand}\bildunterschrift{#4}\end{minipage}%
+  \hspace{\mvrandsep}\cropbild{\mvspaltenbreite}{#3}{#2}}}
+% Band von Seitenrand zu Seitenrand
+\newcommand{\bildbeiband}[4]{\floatbei{#1}{\noindent\makebox[\textwidth][c]{\cropbild{\dimexpr\paperwidth+2.4mm\relax}{#3}{#2}}\par
+  \noindent\hspace{\dimexpr\mvrand+\mvrandsep\relax}\begin{minipage}[t]{\mvspaltenbreite}\bildunterschrift{#4}\end{minipage}}}
+
+% ---------------------------------------------------------------- Zwischentitel, Zitate, Kaesten: mehr Luft
+\renewcommand{\zwischen}[1]{\par\stepcounter{mvzw}%
+  \ifcsname mvbild@\arabic{mvzw}\endcsname\csname mvbild@\arabic{mvzw}\endcsname
+    \global\expandafter\let\csname mvbild@\arabic{mvzw}\endcsname\undefined\fi
+  \vspace{7.4mm plus 1.5mm minus .5mm}%
+  \vskip 0pt plus 22mm\penalty-150\vskip 0pt plus -22mm
+  {\noindent\raggedright\fontsize{13.6pt}{15.6pt}\mvdisplaybold\selectfont #1\par}%
+  \nopagebreak\vspace{2.8mm}\nopagebreak\noindent\ignorespaces}
+
+\renewcommand{\zitatde}[3][]{\par\vspace{7mm plus 1mm}%
+  \noindent\begin{minipage}{\linewidth}%
+  {\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{3mm}%
+  {\raggedright\fontsize{17pt}{20.4pt}\mvserifdisplay\selectfont\itshape #2\par}%
+  \vspace{2.4mm}{\raggedright\fontsize{9pt}{12.4pt}\sffamily\selectfont Auf Deutsch: #3\par}%
+  \if\relax\detokenize{#1}\relax\else\vspace{2.4mm}{\raggedright\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{#1}\par}\fi
+  \end{minipage}\par
+  \vspace{7mm plus 1mm}\noindent\ignorespaces}
+\renewcommand{\zitat}[2][]{\par\vspace{7mm plus 1mm}%
+  \noindent\begin{minipage}{\linewidth}%
+  {\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{3mm}%
+  {\raggedright\fontsize{17pt}{20.4pt}\mvserifdisplay\selectfont\itshape #2\par}%
+  \if\relax\detokenize{#1}\relax\else\vspace{2.4mm}{\raggedright\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{#1}\par}\fi
+  \end{minipage}\par
+  \vspace{7mm plus 1mm}\noindent\ignorespaces}
+
+\renewtcolorbox{kasten}[2][]{enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,
+  boxrule=0pt,arc=0pt,left=7mm,right=7mm,top=5mm,bottom=7mm,
+  before skip=8mm,after skip=8mm,
+  fontupper=\fontsize{9pt}{13pt}\sffamily\selectfont,
+  title={\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{#2}},
+  coltitle=mvpaper,colbacktitle=mvink,toptitle=7mm,bottomtitle=0mm,
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{2.4mm}\raggedright},#1}
+
+% ---------------------------------------------------------------- Kopf: Vorspann aufrecht, groesser
+\renewcommand{\kopf}[3]{%
+  \noindent{\fontsize{7.2pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{#1}}\par\vspace{4mm}%
+  {\noindent\raggedright\fontsize{40pt}{38pt}\mvdisplay\selectfont #2\par}\vspace{5.5mm}%
+  \if\relax\detokenize{#3}\relax\else
+  \noindent\begin{minipage}{0.74\textwidth}\raggedright\fontsize{13.4pt}{19pt}\mvserifdisplay\selectfont #3\par\end{minipage}\par\fi
+  \vspace{10mm}}
+
+\renewcommand{\aufmacher}[6][mvpaper]{%
+  \clearpage\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0,anchor=center] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{#2}};
+    \fill[mvink,path fading=north,opacity=0.94] (current page.south west) rectangle ($(current page.south east)+(0,165mm)$);
+    \node[anchor=north west,inner sep=0] at ($(current page.north west)+(15mm,-14mm)$)
+      {\color{mvrubrik}\rule[0.1ex]{7mm}{2.2pt}\hspace{2.5mm}{\fontsize{6.6pt}{8pt}\selectfont\color{#1}\mvlabel{\mvrubrikname}}};
+    \node[anchor=south west,inner sep=0] at ($(current page.south west)+(15mm,17mm)$) {%
+      \begin{minipage}{178mm}\raggedright\setlength{\parindent}{0pt}%
+      {\fontsize{8pt}{10pt}\selectfont\color{mvrubrik}\mvlabel{#3}}\par\vspace{4mm}%
+      {\color{#1}\fontsize{58pt}{53pt}\mvdisplay\selectfont #4\par}\vspace{6mm}%
+      \begin{minipage}{126mm}\raggedright\color{#1}\fontsize{14pt}{19.6pt}\mvserifdisplay\selectfont #5\par\end{minipage}\par\vspace{5mm}%
+      {\fontsize{6.8pt}{9pt}\selectfont\color{#1}\mvlabel{#6}}%
+      \end{minipage}};
+  \end{tikzpicture}%
+  \null\clearpage}
+
+\renewcommand{\servicevorspann}{\begingroup\setcounter{DefaultLines}{3}\fontsize{11.6pt}{16.6pt}\selectfont\rightskip=46mm\relax}
+
+% ---------------------------------------------------------------- Infografiken
+% Skala 0 bis 10 (Report 1)
+\newcommand{\skalagrafik}{\noindent\begin{tikzpicture}[x=17.8mm,y=1mm]
+  \fill[mvink] (0,0) rectangle (1,16);
+  \fill[mvline] (1,0) rectangle (2,16);
+  \fill[mvlime] (2,0) rectangle (8,16);
+  \fill[mvink] (8,0) rectangle (10,16);
+  \foreach \i in {0,...,10} {\node[anchor=north,font=\fontsize{9pt}{9pt}\mvmonobold\selectfont] at (\i,-1.6) {\i};
+    \draw[mvink,line width=0.6pt] (\i,0) -- (\i,-1.2);}
+  \node[text=mvpaper,font=\fontsize{12pt}{12pt}\mvdisplaybold\selectfont] at (0.5,8) {Idee};
+  \node[text=mvink,font=\fontsize{15pt}{15pt}\mvdisplaybold\selectfont] at (5,8) {Fleißstrecke};
+  \node[text=mvpaper,font=\fontsize{12pt}{12pt}\mvdisplaybold\selectfont] at (9,8) {Urteil};
+  \node[anchor=south west,inner sep=0,text width=30mm,font=\fontsize{8.4pt}{11.4pt}\sffamily\selectfont] at (0,19) {\textbf{0 bis 1: Mensch.}\\ Welt, Geschmack, Ziel};
+  \node[anchor=south west,inner sep=0,text width=95mm,font=\fontsize{8.4pt}{11.4pt}\sffamily\selectfont] at (2,19) {\textbf{2 bis 8: Hier hilft die Maschine.}\\ Grafik, Ton, Text, Programmcode, Tests, Stimmen};
+  \node[anchor=south west,inner sep=0,text width=35mm,font=\fontsize{8.4pt}{11.4pt}\sffamily\selectfont] at (8,19) {\textbf{8 bis 10: Mensch.}\\ Urteil, Verantwortung};
+\end{tikzpicture}\par}
+% Zwei Balken im wahren Verhaeltnis: \zweibalken{Wert1}{Text1}{Wert2}{Text2}{Anteil}
+\newcommand{\zweibalken}[5]{\noindent\begin{minipage}{\textwidth}\setlength{\parindent}{0pt}\raggedright
+  {\fontsize{26pt}{26pt}\mvdisplay\selectfont #1}\hspace{3mm}{\fontsize{9pt}{12pt}\sffamily\selectfont #2}\par\vspace{1.6mm}%
+  \tikz{\fill[mvrubrik] (0,0) rectangle (\linewidth,5mm);}\par\vspace{5mm}%
+  {\fontsize{26pt}{26pt}\mvdisplay\selectfont #3}\hspace{3mm}{\fontsize{9pt}{12pt}\sffamily\selectfont #4}\par\vspace{1.6mm}%
+  \tikz{\fill[mvline!55] (0,0) rectangle (\linewidth,5mm);\fill[mvrubrik] (0,0) rectangle (#5\linewidth,5mm);}\par
+  \end{minipage}\par}
+\newcommand{\grafiktitel}[1]{{\noindent\fontsize{7pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{#1}\par}\vspace{3mm}}
+
+% ---------------------------------------------------------------- Service: Steckbriefe
+\newcommand{\mvservicetext}{\fontsize{9.6pt}{13.8pt}\selectfont}
+\newcommand{\steck}[2]{\noindent\begin{minipage}[t]{17mm}\vspace{0pt}{\fontsize{6.2pt}{11.6pt}\selectfont\color{mvrubrik}\mvlabel{#1}}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-17mm\relax}\vspace{0pt}\raggedright\fontsize{8.6pt}{11.6pt}\mvmed\selectfont #2\par\end{minipage}\par\vspace{1.3mm}}
+\newcommand{\preprintkurz}[3]{\expandafter\gdef\csname mvpk@#1\endcsname{#2}\expandafter\gdef\csname mvps@#1\endcsname{#3}}
+\newcounter{mvpaper}
+\renewcommand{\paper}[5]{\stepcounter{mvpaper}%
+  \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
+  {\fontsize{15pt}{16.6pt}\mvdisplaybold\selectfont #1\par}\vspace{2.6mm}%
+  \steck{Kurz gesagt}{\csname mvpk@\arabic{mvpaper}\endcsname}%
+  \steck{Status}{\csname mvps@\arabic{mvpaper}\endcsname}%
+  \end{minipage}\par\vspace{2mm}%
+  {\noindent\mvservicetext #5\par}\vspace{2mm}%
+  {\noindent\raggedright\fontsize{7.4pt}{10.2pt}\sffamily\selectfont\color{mvgrey}#2. #3. #4\par}\vspace{9mm plus 2mm minus 1mm}}
+\renewcommand{\paperpick}[5]{\stepcounter{mvpaper}%
+  \par\endgroup\vspace{8mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
+    left=9mm,right=9mm,top=9mm,bottom=9mm,before skip=0mm,after skip=10mm]
+  \setlength{\parindent}{0pt}\raggedright
+  {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{\mvLpick}}\par\vspace{3mm}%
+  {\fontsize{32pt}{32pt}\mvdisplay\selectfont #1\par}\vspace{5mm}%
+  {\colorlet{mvrubrik}{mvlime}\steck{Kurz gesagt}{\csname mvpk@\arabic{mvpaper}\endcsname}\steck{Status}{\csname mvps@\arabic{mvpaper}\endcsname}}\vspace{3mm}%
+  \begin{multicols}{2}\justifying\mvservicetext #5\end{multicols}\vspace{2mm}
+  {\raggedright\fontsize{7.4pt}{10.2pt}\sffamily\selectfont\color{mvline}#2. #3. #4\par}
+  \end{tcolorbox}\begin{multicols}{2}}
+
+\newcommand{\repokarte}[7]{%
+  \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
+  {\fontsize{9.6pt}{11.4pt}\mvmonobold\selectfont \href{https://github.com/#1}{github.com/#1}\par}\vspace{1.8mm}%
+  {\fontsize{15pt}{16.6pt}\mvdisplaybold\selectfont #2\par}\vspace{1.6mm}%
+  \mvmetazeile{#3}\vspace{2.4mm}%
+  \steck{Kann}{#4}\steck{Für wen}{#5}\steck{Vorwissen}{#6}%
+  \end{minipage}\par\vspace{2mm}%
+  {\noindent\mvservicetext #7\par}\vspace{9mm plus 2mm minus 1mm}}
+\newcommand{\repokartepick}[7]{%
+  \par\endgroup\vspace{8mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
+    left=9mm,right=9mm,top=9mm,bottom=9mm,before skip=0mm,after skip=10mm]
+  \setlength{\parindent}{0pt}\raggedright
+  {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{\mvLpick}}\par\vspace{3mm}%
+  {\fontsize{13pt}{15pt}\mvmonobold\selectfont\color{mvrubrik}\href{https://github.com/#1}{github.com/#1}\par}\vspace{2.5mm}%
+  {\fontsize{28pt}{29pt}\mvdisplay\selectfont #2\par}\vspace{2.5mm}%
+  {\colorlet{mvmeta}{mvline}\mvmetazeile{#3}}\vspace{4mm}%
+  \steck{Kann}{#4}\steck{Für wen}{#5}\steck{Vorwissen}{#6}\vspace{3mm}%
+  \begin{multicols}{2}\justifying\mvservicetext #7\end{multicols}
+  \end{tcolorbox}\begin{multicols}{2}}
+
+% ---------------------------------------------------------------- Kalender mit Kennzeichen
+\newcommand{\pille}[3][mvink]{\par\vspace{1.2mm}\noindent{\setlength{\fboxsep}{1.1mm}\colorbox{#1}{\fontsize{6.2pt}{6.2pt}\selectfont\color{mvpaper}\mvlabel{#2}}}\hspace{1.8mm}{\fontsize{8pt}{10.6pt}\mvmed\selectfont #3}\par}
+\newcommand{\kennz}[2]{\expandafter\gdef\csname mvkz@\detokenize{#1}\endcsname{#2}}
+\newcommand{\mvkennz}[1]{\ifcsname mvkz@\detokenize{#1}\endcsname\csname mvkz@\detokenize{#1}\endcsname\fi}
+\renewcommand{\termin}[6]{%
+  \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}%
+  \begin{minipage}[t]{23mm}\vspace{0pt}\raggedright{\fontsize{8.4pt}{10.6pt}\mvmonobold\selectfont #1\par}\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-25mm\relax}\vspace{0pt}\raggedright
+    {\fontsize{10.6pt}{12.6pt}\mvsemi\selectfont #2\hspace{1.6mm}\mvstatus{#6}\par}\vspace{0.9mm}%
+    \mvmetazeile{#3 · #4}\vspace{1.1mm}%
+    {\fontsize{9pt}{12.2pt}\selectfont #5\par}\mvkennz{#2}\end{minipage}%
+  \end{minipage}\par\vspace{2.6mm}{\color{mvline}\noindent\rule{\linewidth}{0.4pt}}\par\vspace{2.6mm plus .5mm}}
+\renewcommand{\laeuft}[5]{%
+  \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\fontsize{10.6pt}{12.6pt}\mvsemi\selectfont #1\hspace{1.6mm}\mvstatus{#5}\par}\vspace{0.9mm}%
+  \mvmetazeile{#2 · #3}\vspace{1.1mm}{\fontsize{9pt}{12.2pt}\selectfont #4\par}\mvkennz{#1}%
+  \end{minipage}\par\vspace{2.6mm}{\color{mvline}\noindent\rule{\linewidth}{0.4pt}}\par\vspace{2.6mm plus .5mm}}
+\renewcommand{\pflicht}[4]{%
+  \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.8mm}%
+  \begin{minipage}[t]{13mm}\vspace{0pt}{\fontsize{26pt}{26pt}\mvdisplay\selectfont\color{mvrubrik}#1}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-13mm\relax}\vspace{0pt}\raggedright
+    {\fontsize{14.5pt}{16pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}\mvmetazeile{#3}\end{minipage}\par\vspace{2.8mm}%
+  {\fontsize{9.4pt}{13.2pt}\selectfont #4\par}\end{minipage}\par\vspace{8mm plus 1.5mm}}

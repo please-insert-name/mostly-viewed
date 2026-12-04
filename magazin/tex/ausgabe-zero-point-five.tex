@@ -4,6 +4,7 @@
 \renewcommand{\mvissue}{Ausgabe Zero Point Five}
 \renewcommand{\mvillustrationshinweis}{Sie zeigen keine realen Gegenstände, Personen oder Orte. Die Bilder der Titelgeschichte sind dagegen Originalaufnahmen aus dem Spiel „Heroes of Arx Lumina“; dessen Gemälde und Filme wurden nach Angaben des Autors ebenfalls mit Higgsfield erzeugt.}
 \hypersetup{pdftitle={Mostly Viewed – Ausgabe Zero Point Five},pdfauthor={Mostly Viewed},pdfsubject={Schwerpunkt: Gaming und KI}}
+\input{zp5/design}
 \begin{document}
 \input{zp5/seiten/cover}
 \input{zp5/seiten/editorial}
@@ -14,9 +15,12 @@
 \input{zp5/seiten/interview}
 
 % ============================================================ Spezial: Flow
-\hell\rubrik{Titel · Spezial: Flow}{mvviolet}\label{flow}
+\hell\rubrik{Titel · Spezial: Flow}{mvviolet}\ziel{flow}
 \kopf{Titel · Spezial}{Vier Sekunden nichts}{Ob ein Spiel langweilt oder überfordert, spürt ein Mensch meist schnell. Eine KI, die nur Standbilder sieht, spürt es nicht. Was Maschinen über Flow messen können und was dem Testspieler bleibt.}
-\noindent\cropbild{\textwidth}{50mm}{nothing.jpg}\par\bildunterschrift{„Du tust seit vier Sekunden nichts“: Bildschirmfoto aus dem Spiel „Nothing“, 10. Januar 2024. Bild: Pixelatto, gemeinfrei laut Wikimedia Commons. Die einzige Abbildung in diesem Beitrag, die keine KI erzeugt hat.}\vspace{6mm}
+\noindent\begin{minipage}[b]{\mvrand}\bildunterschrift{„Du tust seit vier Sekunden nichts“: Bildschirmfoto aus dem Spiel „Nothing“, 10. Januar 2024. Bild: Pixelatto, gemeinfrei laut Wikimedia Commons. Die einzige Abbildung in diesem Beitrag, die keine KI erzeugt hat.}\end{minipage}\hspace{\mvrandsep}\cropbild{\mvspaltenbreite}{52mm}{nothing.jpg}\par\vspace{9mm}
+\rand{\ab{flow}{1}}{120mm}{\randkasten{Zeitfehler in Spielvideos erkennen}{Test mit zwölf KI-Modellen, 2026. Anteil richtiger Antworten:}\vspace{4mm}
+  \randbalken[mvgrey]{0.50}{50 \%}{Münzwurf}\randbalken{0.541}{54,1 \%}{bestes Modell}
+  {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: arxiv.org/abs/2605.21443, Vorabfassung}\par}}
 \zwischenreset
 \begin{fliess}
 \input{zp5/artikel/flow}
@@ -43,66 +47,70 @@
 \input{zp5/artikel/flow-lesen}
 
 % ============================================================ Report 1
-\clearpage\rubrik{Report · Die KI als Spiele-Entwickler}{mvlime}\label{entwickler}
+\clearpage\rubrik{Report · Die KI als Spiele-Entwickler}{mvlime}\ziel{entwickler}
 \aufmacher{figuren.jpg}{Report · Die KI als Spiele-Entwickler}{Von zwei bis acht}{Ein Prototyp, der nach einer Minute endet, drückt den Kurs von Unity um fast ein Viertel. Google sagt, es sei gar keine Engine. Was die Maschine beim Spielebauen wirklich kann und wen es trifft.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}
 \hell\rubrik{Report · Die KI als Spiele-Entwickler}{mvviolet}
 \zwischenreset
-\bildbei{2}{kaefer.jpg}{92mm}{Fehler suchen, bevor es das Publikum tut: Square Enix will bis Ende 2027 den Großteil der Tests automatisieren. Illustration, kein Prüfstand.}
-\bildbei{4}{mikro.jpg}{92mm}{Die Maschine skizziert, der Mensch nimmt auf: Bei „Arc Raiders“ kamen später teils menschliche Stimmen dazu.}
+\floatbei{1}{\grafiktitel{Die Formel als Skala}\skalagrafik\bildunterschrift{Ein Spiel als Strecke von null (nichts) bis zehn (fertig), nach dem Satz des Direktors aus Tennessee. Die Zuordnung der Arbeiten stammt von der Redaktion und folgt den Abschnitten dieses Reports.}\vspace{4mm}}
+\bildbeispalten{3}{kaefer.jpg}{84mm}{Fehler suchen, bevor es das Publikum tut: Square Enix will bis Ende 2027 den Großteil der Tests automatisieren. Illustration, kein Prüfstand.}
+\bildbeiband{5}{mikro.jpg}{76mm}{Die Maschine skizziert, der Mensch nimmt auf: Bei „Arc Raiders“ kamen später teils menschliche Stimmen dazu. Illustration.}
+\rand{\ab{entwickler}{1}}{150mm}{\randkasten{GDC-Umfrage, November 2026}{Wie Entwickler:innen den Einfluss generativer KI auf Spiele sehen:}\vspace{4mm}
+  \randbalken{0.55}{55 \%}{negativ}\randbalken[mvink]{0.08}{8 \%}{positiv}\randbalken[mvgrey]{0.40}{40 \%}{nutzen sie selbst im Job}
+  {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: GDC, nach 80.lv}\par}}
+\rand{\ab{entwickler}{2}}{95mm}{\randkasten{Steam: Spiele mit KI-Hinweis}{Anteil der Neuerscheinungen, die KI-Inhalte angeben. Selbstauskünfte, gezählt von einem Reddit-Nutzer:}\vspace{4mm}
+  \randbalken[mvgrey]{0.017}{1,7 \%}{Anfang 2024}\randbalken{0.499}{49,9 \%}{Oktober 2026}\randbalken[mvink]{0.14}{14 \%}{Spiele von 2026 mit mindestens 1.000 Bewertungen}
+  {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: Dexerto}\par}}
+\rand{\ab{entwickler}{4}}{150mm}{\randzahl{25 → 2–4}{Köpfe im Team von „Sunrise Village“ bei InnoGames, vorher und nachher. Die Übrigen wechselten laut Studio zu einem anderen Spiel. Angabe nach GamesWirtschaft, von uns nicht geprüft.}}
 \begin{fliess}
 \input{zp5/artikel/entwickler}
 \end{fliess}
 \input{zp5/artikel/entwickler-kasten}
-\restbild[0.62\textwidth]{pokal.jpg}{Zwei Preise zurück: Die Indie Game Awards nahmen „Clair Obscur“ zwei Auszeichnungen wieder ab.}
 
 % ============================================================ Zahlen
 \input{zp5/seiten/zahlen}
 
 % ============================================================ Report 2
-\clearpage\rubrik{Report · Die KI als Publisher}{mvred}\label{publisher}
+\clearpage\rubrik{Report · Die KI als Publisher}{mvred}\ziel{publisher}
 \aufmacher{regal.jpg}{Report · Die KI als Publisher}{Das Spiel, das es nicht gibt}{Auf Instagram läuft Werbung für Spiele, die kein Studio angekündigt hat. Ein KI-Kiosk will Zwiebeln auf Termin kaufen. Ein Quiz erreicht keine fünf Menschen. Eine Suche nach der Maschine, die Spiele verkauft.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}
 \hell\rubrik{Report · Die KI als Publisher}{mvred}
 \zwischenreset
-\bildbei{2}{zwiebeln.jpg}{92mm}{400 Pfund Zwiebeln zum Festpreis: Ein Mensch wies auf ein Gesetz hin, der Handel des KI-Kiosks wurde abgesagt. Illustration.}
-\bildbei{4}{megafon.jpg}{92mm}{Werbematerial wird, so die Anbieter, immer billiger. Beim Steam Next Fest hatte das mittlere Spiel außerhalb der 100 meistgespielten Demos am Vortag 15 Follower.}
+\bildbeispalten{2}{zwiebeln.jpg}{84mm}{400 Pfund Zwiebeln zum Festpreis: Ein Mensch wies auf ein Gesetz hin, der Handel des KI-Kiosks wurde abgesagt. Illustration.}
+\floatbei{3}{\grafiktitel{Steam Next Fest, Oktober 2026: Follower am Vortag}\zweibalken{5.519}{Follower hatte das mittlere Spiel unter den 25 meistgespielten Demos.}{15}{Follower hatte das mittlere Spiel ab Rang 101. Der Balken ist maßstäblich.}{0.0027}\bildunterschrift{7.240 Spiele traten an. Quelle: Auswertung des Blogs How to Market a Game, 21. Oktober 2026.}\vspace{4mm}}
+\bildbeiband{5}{megafon.jpg}{64mm}{Werbematerial wird, so die Anbieter, immer billiger. Aufmerksamkeit nicht. Illustration.}
+\rand{\ab{publisher}{1}}{150mm}{\randkasten{KI für Werbemotive}{Branchenbericht zum ersten Halbjahr 2026, an dem Anbieter mitschrieben:}\vspace{4mm}
+  \randbalken[mvred]{0.49}{49 \%}{der Projekte setzen KI für Werbemotive ein}\randbalken[mvink]{0.30}{30 \%}{sehen messbar mehr Ertrag}}
+\rand{\ab{publisher}{2}}{180mm}{\randzahl[mvred]{3–4}{Menschen von außen machten das Quiz, das KI-Agenten im AI Village gebaut und beworben hatten.}}
+\rand{\ab{publisher}{3}}{185mm}{\randzahl[mvred]{400+}{negative Bewertungen bekam „Big Walk“ an zwei Tagen im November 2026. Die Gesamtwertung blieb „Very Positive“.}}
 \begin{fliess}
 \input{zp5/artikel/publisher}
 \end{fliess}
 \input{zp5/artikel/publisher-kasten}
-\restbild[150mm]{rueckwand.jpg}{Von hinten sieht man, was fehlt: Bauen kann die Maschine, ein Publikum findet sie nach unseren Funden bisher nicht. Illustration.}
 
 % ============================================================ Preprint
-\hell\rubrik{Preprint · Neues von arXiv}{mvviolet}\label{preprint}
-\noindent\begin{minipage}[b]{0.52\textwidth}
-\kopf{Preprint}{Frisch vom Server}{Zehn neue Arbeiten über Spiele und KI, in acht Notizen, die Sie nicht selbst lesen müssen. Wir haben die Zusammenfassungen gelesen, meist auch den ganzen Text.}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{62mm}{papier.jpg}\vspace{7mm}\end{minipage}
+\hell\rubrik{Preprint · Neues von arXiv}{mvviolet}\ziel{preprint}
+\kopf{Preprint}{Frisch vom Server}{Zehn neue Arbeiten über Spiele und KI, in acht Notizen. Wir haben die Zusammenfassungen gelesen, meist auch den ganzen Text. Wer es eilig hat, liest nur „Kurz gesagt“.}
+\input{zp5/artikel/preprint-kurz}
 \servicevorspann
 \input{zp5/artikel/preprint}
 \end{multicols}
-\par\vspace{5mm}\noindent\cropbild{\textwidth}{100mm}{sanduhr.jpg}\par\bildunterschrift{Eine Welt, die verrinnt: Auch Genie 4 hält seine Umgebungen nach Angaben des Herstellers nur über kurze Sitzungen stimmig.}
 
 % ============================================================ Repo-Schau
-\hell\rubrik{Repo-Schau · Neues von GitHub}{mvcyan}\label{repos}
-\noindent\begin{minipage}[b]{0.52\textwidth}
-\kopf{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf GitHub, mit denen KI Spiele baut, testet, umbaut und mitspielt.}
+\hell\rubrik{Repo-Schau · Neues von GitHub}{mvcyan}\ziel{repos}
+\noindent\begin{minipage}[b]{0.56\textwidth}
+\kopf{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf GitHub, mit denen KI Spiele baut, testet, umbaut und mitspielt. Jedes mit Steckbrief: Was kann es, für wen, mit welchem Vorwissen?}
 \end{minipage}\hfill
-\begin{minipage}[b]{0.44\textwidth}\cropbild{\linewidth}{50mm}{werkzeug.jpg}\vspace{5mm}\end{minipage}
+\begin{minipage}[b]{0.38\textwidth}\cropbild{\linewidth}{58mm}{werkzeug.jpg}\vspace{10mm}\end{minipage}
 \servicevorspann
-\let\mvrepoalt\repo\let\mvrepopickalt\repopick
-\renewcommand{\repo}[4]{\mvrepoalt{\href{https://github.com/#1}{github.com/#1}}{#2}{#3}{#4}}
-\renewcommand{\repopick}[4]{\mvrepopickalt{\href{https://github.com/#1}{github.com/#1}}{#2}{#3}{#4}}
-\input{zp5/artikel/repos}
+\input{zp5/artikel/repos-neu}
 \end{multicols}
-\restbild[150mm]{modul.jpg}{Offen heißt: Man darf hineinsehen. Illustration, kein Modul, das es je gab.}
 
 % ============================================================ Kalender
-\hell\rubrik{Kalender 2027}{mvred}\label{kalender}
+\hell\rubrik{Kalender 2027}{mvred}\ziel{kalender}
 \input{zp5/seiten/kalenderkopf}
+\input{zp5/artikel/kalender-kennz}
 \begin{multicols}{2}
 \input{zp5/artikel/kalender}
 \end{multicols}
-\restbild[120mm]{tisch.jpg}{Ein Platz ist noch frei: Wer 2027 mitreden will, findet hier die Termine. Illustration.}
 
 % ============================================================ Werkstatt, Impressum
 \input{zp5/seiten/werkstatt}

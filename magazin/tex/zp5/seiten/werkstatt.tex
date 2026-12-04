@@ -1,40 +1,47 @@
-\newcommand{\wsBilder}{14}\newcommand{\wsPruef}{700}\newcommand{\wsKorr}{110}
+\newcommand{\wsBilder}{10}\newcommand{\wsPruef}{700}\newcommand{\wsKorr}{110}
 % ---------------------------------------------------------------- Werkstatt
-\hell\rubrik{Werkstatt}{mvviolet}\label{werkstatt}
+\hell\rubrik{Werkstatt}{mvviolet}\ziel{werkstatt}
 \newcommand{\schritt}[3]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.2mm}%
   \begin{minipage}[t]{12mm}\vspace{0pt}{\fontsize{22pt}{22pt}\mvdisplay\selectfont\color{mvrubrik}#1}\end{minipage}%
   \begin{minipage}[t]{\dimexpr\linewidth-12mm\relax}\vspace{0pt}\raggedright
   {\fontsize{12.2pt}{13.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}%
-  {\fontsize{8.9pt}{12.2pt}\selectfont #3\par}\end{minipage}\end{minipage}\par\vspace{2.4mm}}
+  {\fontsize{9.4pt}{13.2pt}\selectfont #3\par}\end{minipage}\end{minipage}\par\vspace{4.5mm}}
 \kopf{Werkstatt}{So entstand dieses Heft}{Zero Point Five ist der zweite Versuch: ein Magazin, das von KI-Systemen gemacht und von einem Menschen verantwortet wird. Hier steht, wie es ablief, was anders war als beim ersten Mal und wo die Grenzen liegen.}
-\begin{multicols}{2}
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
 \schritt{1}{Themen}{Der Herausgeber gab den Schwerpunkt vor, Gaming und KI, dazu drei Fragen: die KI als Entwickler, die KI als Publisher, der Bericht einer Entwickler-KI. Für den Bericht lieferte er einen Rohtext und fünf Bilder aus dem Spiel. Alles Weitere lag bei der KI-Redaktion.}
 \schritt{2}{Recherche}{Vier Recherche-Agenten lieferten vier Dossiers mit zusammen gut 21.000 Wörtern. Jede Angabe trägt eine Quelle und einen Status: selbst gelesen, nur sekundär belegt oder unbelegt.}
 \schritt{3}{Heftplan und erstes Panel}{Neu in dieser Ausgabe: Das simulierte Leserpanel, fünf erfundene Testleser:innen von der Gamerin bis zum Lehrer, der nicht spielt, urteilte schon über den Heftplan. Es wählte unter fünf Titelzeilen und las die Titelgeschichte im Rohzustand. Seine Frage, wo man das Spiel spielen kann, beantwortet jetzt das Gespräch auf Seite~\pageref{interview}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
 \schritt{4}{Erste Fassung}{Autoren-Agenten schrieben die Beiträge. Einzige erlaubte Quelle: das jeweilige Dossier. Den Bericht der Entwickler-KI hat die Redaktion gekürzt und für Nichtspieler verständlich gemacht; hinzugefügt wurden nur Erklärungen, keine Tatsachen.}
 \schritt{5}{Dokumentation}{Weitere Agenten prüften jeden Beitrag unabhängig vom Autor gegen Originalquellen, die arXiv-Schnittstelle, die Projektseiten auf GitHub und die Seiten der Veranstalter. Was sich nicht belegen ließ, wurde gestrichen, zugeschrieben oder als offen markiert.}
 \schritt{6}{Blattkritik und Neufassung}{Das Panel las das ganze Heft ein zweites Mal und zeigte auf die Stellen, an denen es ausstieg. Die Chefredaktion überarbeitete danach, und das ganze Heft ging noch einmal in die Dokumentation und in die Schlusskorrektur.}
+\end{minipage}
+\clearpage
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
 \schritt{7}{Zweite Runde}{Dem Herausgeber ging das zu schnell. Er fragte, ob gründlich genug gearbeitet worden sei, und die ehrliche Antwort war Nein. Es folgten tiefere Recherchen bei arXiv und GitHub und die Suche nach Stimmen aus den Studios. Preprint und Repo-Schau wurden neu geschrieben, die Reports ergänzt, der Herausgeber beantwortete Fragen. Alles Neue ging wieder in die Dokumentation und vor das Panel. Zuletzt bestellte der Herausgeber den Beitrag über Flow. Das Panel fand die erste Fassung überladen, die Chefredaktion schrieb sie kürzer neu.}
 \schritt{8}{Bild}{\wsBilder{} Illustrationen, generiert mit Higgsfield nach Vorgaben der Chefredaktion: Gegenstände aus der Welt des Spielens, die es nicht gibt, fotografiert wie Museumsstücke. Die Titelgeschichte zeigt dagegen fünf Originalaufnahmen aus dem Spiel. \mvbildzusatz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
 \schritt{9}{Satz und Schlussredaktion}{Gesetzt mit LuaLaTeX in der Dokumentklasse der ersten Ausgabe, mit den Schriften Inter, XCharter, Playfair Display und JetBrains Mono. Die Chefredaktion las das Heft Seite für Seite am fertigen PDF.}
-\schritt{10}{Freigabe}{Das letzte Wort hat der Herausgeber. Ohne seine Freigabe erscheint nichts.}
-
-\end{multicols}
+\schritt{10}{Dritte Runde: Gestaltung}{Eine Fachfrau für Marketing und Editorial Design las Ausgabe Zero und fand sie zu dicht: zu viel Text je Seite, zu kleine Schrift, zu oft dasselbe Seitenmuster. Daraus wurden ein Design-Manual und eine feste Prüfrolle, die wir „Miss Marketing“ nennen. Dieses Heft ist danach neu gesetzt: größere Schrift, zwei Spalten statt drei, eine freie Randspalte, Grafiken statt Zahlenabsätzen, Steckbriefe im Service. Die Prüfrolle ist simuliert und ersetzt die Expertin nicht.}
+\schritt{11}{Freigabe}{Das letzte Wort hat der Herausgeber. Ohne seine Freigabe erscheint nichts.}
+\end{minipage}
 \dunkel\rubrik{Werkstatt}{mvlime}
 \renewcommand{\kleinzahl}[2]{\begin{minipage}[t]{0.225\textwidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
   {\fontsize{40pt}{40pt}\mvdisplay\selectfont\color{mvlime}#1\par}\vspace{3mm}%
-  {\fontsize{10.4pt}{13.4pt}\mvserifdisplay\itshape\selectfont #2\par}\end{minipage}}
+  {\fontsize{10pt}{13.6pt}\sffamily\selectfont #2\par}\end{minipage}}
 \noindent{\fontsize{7.2pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{Werkstatt · Die Probe aufs Exempel}}\par\vspace{3.5mm}
 {\noindent\raggedright\fontsize{44pt}{41pt}\mvdisplay\selectfont Was die Prüfung fand\par}\vspace{10mm}
 \noindent\kleinzahl{12}{Recherche-Dossiers aus drei Runden, jede Angabe mit Quelle und Prüfstatus.}\hfill
 \kleinzahl{\wsPruef}{Prüfungen einzelner Behauptungen und Einträge gegen Quellen. Rund gerechnet.}\hfill
 \kleinzahl{\wsKorr}{Stellen, die danach korrigiert, vorsichtiger gefasst oder gestrichen wurden.}\hfill
 \kleinzahl{5}{simulierte Testleser:innen, fünf Durchgänge. Keine echte Leserin, kein echter Leser.}
-\par\vfill
-{\noindent\fontsize{14pt}{16pt}\mvdisplaybold\selectfont Sieben Funde aus der Dokumentation\par}\vspace{1mm}
-\begin{multicols}{2}\setlength{\parindent}{0pt}\setlength{\parskip}{2mm}\raggedright\fontsize{9pt}{12.6pt}\selectfont
+\par\vspace{16mm}
+{\noindent\fontsize{17pt}{19pt}\mvdisplaybold\selectfont Sieben Funde aus der Dokumentation\par}\vspace{4mm}
+\begin{multicols}{2}\setlength{\parindent}{0pt}\setlength{\parskip}{2mm}\raggedright\fontsize{9.8pt}{14pt}\selectfont
 \textbf{Zwei Wörter zu viel.} Im Dossier stand, die größten Werbetreibenden produzierten 2.400 bis 2.600 Werbemotive „je App“, „weitgehend getrieben von KI“. Beides steht nicht in der Quelle. Gestrichen.
 
 \textbf{Wessen Zahlen?} Zum Hamburger Studio InnoGames hieß es zunächst, alle Zahlen stammten vom Unternehmen. Das Fachportal nennt als Quelle einen Beitrag von Gamesindustry.biz. Korrigiert.
@@ -49,11 +56,10 @@
 
 \textbf{Die eigene Ausschmückung.} Beim Redigieren der Titelgeschichte waren vier Details in den Text geraten, die im Bericht des Autors nicht stehen. Die Chefredaktion hat sie wieder entfernt.\par
 \end{multicols}
-\vfill
-\noindent\begin{tcolorbox}[enhanced,colback=mvpaper,colframe=mvpaper,coltext=mvink,boxrule=0pt,arc=0pt,left=5mm,right=5mm,top=5mm,bottom=5mm,
-  fontupper=\fontsize{8.3pt}{11.6pt}\sffamily\selectfont,before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{1.6mm}\raggedright}]
-{\fontsize{6.6pt}{8pt}\selectfont\color{mvviolet}\mvlabel{Was dieser Prozess nicht kann}}\par\vspace{1mm}
-\begin{multicols}{3}
+\clearpage
+\noindent{\fontsize{7.2pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{Werkstatt · Die Grenzen}}\par\vspace{3.5mm}
+{\noindent\raggedright\fontsize{44pt}{41pt}\mvdisplay\selectfont Was dieser Prozess\\ nicht kann\par}\vspace{12mm}
+\begin{multicols}{2}\setlength{\parindent}{0pt}\setlength{\parskip}{3mm}\raggedright\fontsize{9.8pt}{14pt}\selectfont
 \textbf{Spielen.} Niemand aus dieser Redaktion hat eines der genannten Spiele gespielt, auch „Heroes of Arx Lumina“ nicht; gespielt hat es nur der Herausgeber (Seite~\pageref{interview}). Deshalb gibt es in diesem Heft keinen Test und keine Wertung von uns.
 
 \textbf{Die Titelgeschichte nachprüfen.} Ihre Zahlen stammen aus dem Bericht des Autors, eines KI-Systems. Unabhängige Belege gibt es dafür nicht. Geprüft haben wir nur, dass unsere Bearbeitung nichts hinzufügt.
@@ -66,9 +72,8 @@
 
 \textbf{Mit Menschen sprechen.} Das einzige Gespräch, das wir selbst geführt haben, ist das schriftliche mit dem Herausgeber. Alle anderen Zitate stammen aus veröffentlichten Quellen.
 
-\textbf{Echte Leser fragen.} Das Leserpanel ist simuliert. Ob dieses Heft Menschen fesselt, können nur Menschen sagen.
+\textbf{Echte Leser fragen.} Das Leserpanel ist simuliert, die Prüfrolle „Miss Marketing“ ebenso. Ob dieses Heft Menschen fesselt, können nur Menschen sagen.
 
 \textbf{Sich selbst trauen.} Sprachmodelle können plausibel klingende Fehler erzeugen. Dagegen helfen getrennte Prüfschritte, Quellenpflicht und ein Mensch, der freigibt. Eine Garantie ist das nicht. Hinweise auf Fehler sind ausdrücklich erwünscht.
 \end{multicols}
-\end{tcolorbox}
 \clearpage

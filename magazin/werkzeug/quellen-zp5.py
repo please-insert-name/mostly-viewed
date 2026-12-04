@@ -14,6 +14,7 @@ for titel, datei in gruppen:
             urls.append(u)
     out.append("\\quellgruppe{%s}" % titel)
     for u in urls:
-        out.append("\\quellurl{%s}" % u.replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("&", "\\&").replace("~", "\\textasciitilde{}"))
+        esc = u.replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("&", "\\&")
+        out.append("\\quellurl{%s}{%s}" % (esc.replace("~", "\\string~"), esc.replace("~", "\\textasciitilde{}")))
     print(titel, len(urls))
 (root / "tex" / "zp5" / "seiten" / "quellen.tex").write_text("\n".join(out) + "\n", encoding="utf-8")

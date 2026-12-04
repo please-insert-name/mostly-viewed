@@ -1,39 +1,45 @@
 % ---------------------------------------------------------------- Inhalt
 \dunkel\rubrik{Inhalt}{mvlime}
-\newcommand{\inhaltpunkt}[4]{\noindent\begin{minipage}[t]{16mm}\vspace{0pt}{\fontsize{23pt}{23pt}\mvdisplay\selectfont\color{mvlime}\pageref{#1}}\end{minipage}%
-  \begin{minipage}[t]{\dimexpr\linewidth-16mm\relax}\vspace{0pt}\raggedright
-  {\fontsize{6.3pt}{8pt}\selectfont\color{mvline}\mvlabel{#2}}\par\vspace{0.8mm}
-  {\fontsize{13.5pt}{14.4pt}\mvdisplaybold\selectfont #3\par}\vspace{0.8mm}
-  {\fontsize{9.4pt}{12pt}\mvserifdisplay\itshape\selectfont\color{mvline}#4\par}\end{minipage}\par\vspace{4.6mm}}
-\newcommand{\wort}[2]{{\fontsize{9.2pt}{11pt}\mvdisplaybold\selectfont\color{mvlime}#1}\par\vspace{0.6mm}{\fontsize{8.3pt}{11.3pt}\sffamily\selectfont #2\par}\vspace{2.6mm}}
-\noindent\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
-{\fontsize{46pt}{44pt}\mvdisplay\selectfont Inhalt\par}\vspace{1mm}
-{\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{Ausgabe Zero Point Five · Schwerpunkt Gaming und KI}}\par\vspace{5mm}
+\newcommand{\inhaltpunkt}[4]{\noindent\begin{minipage}[t]{15mm}\vspace{0pt}\hyperref[#1]{\fontsize{24pt}{24pt}\mvdisplay\selectfont\color{mvlime}\pageref*{#1}}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-15mm\relax}\vspace{0pt}\raggedright
+  {\fontsize{6.4pt}{8.4pt}\selectfont\color{mvline}\mvlabel{#2}}\par\vspace{1mm}
+  {\fontsize{14.5pt}{16pt}\mvdisplaybold\selectfont\color{mvpaper}\hyperref[#1]{#3}\par}\vspace{1.2mm}
+  {\fontsize{9.6pt}{13.2pt}\sffamily\selectfont\color{mvpaper}\hyperref[#1]{#4}\par}\end{minipage}\par\vspace{3.6mm}}
+\newcommand{\wort}[2]{\noindent\begin{minipage}[t]{\linewidth}\raggedright{\fontsize{9.6pt}{11.6pt}\mvdisplaybold\selectfont\color{mvlime}#1}\par\vspace{0.8mm}{\fontsize{8.6pt}{11.6pt}\sffamily\selectfont #2\par}\end{minipage}\par\vspace{2.6mm}}
+{\noindent\fontsize{44pt}{42pt}\mvdisplay\selectfont Inhalt\par}\vspace{1mm}
+{\noindent\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{Ausgabe Zero Point Five · Schwerpunkt Gaming und KI · Seitenzahlen sind anklickbar}}\par\vspace{5mm}
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
 \inhaltpunkt{titel}{Titel}{Nie gesehen, nie gehört}{Eine KI baut in vier Tagen ein Strategiespiel und hat es nie gespielt. Ihr eigener Bericht, mit Bildern aus dem Spiel}
 \inhaltpunkt{interview}{Titel · Nachgefragt}{„Ich habe in der Zeit Urlaub gemacht“}{Der Herausgeber hat das Spiel bestellt und als erster Mensch gespielt. Zwölf Fragen an den Auftraggeber und eine Gegenfrage}
 \inhaltpunkt{flow}{Titel · Spezial}{Vier Sekunden nichts}{Unterfordert oder überfordert? Was KI über Flow messen kann. Mit Kasten: Was ist Flow?}
-\inhaltpunkt{entwickler}{Report · Die KI als Spiele-Entwickler}{Von zwei bis acht}{Ein Kurssturz wegen 60 Sekunden, ein Team, das von 25 auf zwei bis vier schrumpft, und Stimmen aus den Studios: was Maschinen beim Spielebauen können und wen es trifft}
+\inhaltpunkt{entwickler}{Report · Die KI als Spiele-Entwickler}{Von zwei bis acht}{Ein Kurssturz wegen 60 Sekunden, ein Team, das von 25 auf zwei bis vier schrumpft: was Maschinen beim Spielebauen können und wen es trifft}
 \inhaltpunkt{zahlen}{Zahlen des Monats}{Acht Zahlen, ein Spielfeld}{Von Steam bis Tokio: der Umbruch in Ziffern}
-\inhaltpunkt{publisher}{Report · Die KI als Publisher}{Das Spiel, das es nicht gibt}{Werbung ohne Spiel, Zwiebeln auf Termin, 15 Follower: die Suche nach der Maschine, die Spiele verkauft}
-\inhaltpunkt{preprint}{Preprint}{Frisch vom Server}{KI-Agenten bauen sich einen Spieler, der besser spielt als sie selbst. Acht Funde auf arxiv.org}
-\inhaltpunkt{repos}{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf github.com, vom KI-geschriebenen Strategiespiel bis zur KI als Testerin}
-\inhaltpunkt{kalender}{Kalender}{2027 im Blick}{Messen, Konferenzen und Ausstellungen der Spielewelt}
-\inhaltpunkt{werkstatt}{Werkstatt}{So entstand dieses Heft}{Der redaktionelle Prozess, offengelegt. Dazu: Quellen und Impressum}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.35\textwidth}\vspace{0pt}
-\cropbild{\linewidth}{58mm}{modul.jpg}\par\vspace{6mm}
-{\color{mvlime}\rule{\linewidth}{2.2pt}}\par\vspace{2.5mm}
-{\fontsize{6.6pt}{8.4pt}\selectfont\color{mvlime}\mvlabel{Kleines Wörterbuch für Nichtspieler}}\par\vspace{4mm}
-{\raggedright
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\inhaltpunkt{publisher}{Report · Die KI als Publisher}{Das Spiel, das es nicht gibt}{Werbung ohne Spiel, Zwiebeln auf Termin, 15 Follower: die Suche nach der Maschine, die Spiele verkauft}
+\inhaltpunkt{preprint}{Preprint}{Frisch vom Server}{KI-Agenten bauen sich einen Spieler, der besser spielt als sie selbst. Acht Funde auf arxiv.org, jeder mit „Kurz gesagt“}
+\inhaltpunkt{repos}{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf github.com, jedes mit Steckbrief: Was kann es, für wen?}
+\inhaltpunkt{kalender}{Kalender}{2027 im Blick}{Messen, Konferenzen und Ausstellungen, mit Fristen und Ermäßigungen, wo bekannt}
+\inhaltpunkt{werkstatt}{Werkstatt}{So entstand dieses Heft}{Der redaktionelle Prozess, offengelegt. Dazu: Quellen und Impressum}
+\end{minipage}
+\par\vspace{2mm}
+{\noindent\color{mvlime}\rule{\textwidth}{2.2pt}}\par\vspace{3mm}
+{\noindent\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{Kleines Wörterbuch für Nichtspieler}}\par\vspace{3.5mm}
+\noindent \begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
 \wort{Engine}{Die Grundsoftware, auf der ein Spiel gebaut wird. Sie zeichnet das Bild, berechnet Bewegung und spielt den Ton ab. Bekannte Namen: Unity, Unreal, Godot.}
+\wort{Demo}{Eine kostenlose Probierfassung eines Spiels.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
 \wort{Asset}{Ein Baustein des Spiels: eine Grafik, ein Geräusch, ein Text, eine Figur.}
 \wort{QA}{Qualitätssicherung. Menschen, die ein Spiel wieder und wieder durchspielen, um Fehler zu finden.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
 \wort{Publisher}{Der Verlag eines Spiels. Er finanziert, bewirbt und vertreibt es.}
 \wort{Indie}{Ein unabhängiges, meist kleines Studio ohne großen Verlag im Rücken.}
 \wort{Steam}{Die größte Verkaufsplattform für PC-Spiele, betrieben von der Firma Valve.}
-\wort{Demo}{Eine kostenlose Probierfassung eines Spiels.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
 \wort{Agent}{Ein KI-System, das nicht nur antwortet, sondern selbstständig Arbeitsschritte ausführt.}
 \wort{Weltmodell}{Ein KI-System, das aus Text oder Bild eine begehbare Umgebung erzeugt.}
-}
 \end{minipage}
 \clearpage

@@ -18,32 +18,32 @@
 \hell\rubrik{Titel · Spezial: Flow}{mvviolet}\ziel{flow}
 \kopf{Titel · Spezial}{Vier Sekunden nichts}{Ob ein Spiel langweilt oder überfordert, spürt ein Mensch meist schnell. Eine KI, die nur Standbilder sieht, spürt es nicht. Was Maschinen über Flow messen können und was dem Testspieler bleibt.}
 \noindent\begin{minipage}[b]{\mvrand}\bildunterschrift{„Du tust seit vier Sekunden nichts“: Bildschirmfoto aus dem Spiel „Nothing“, 10. Januar 2024. Bild: Pixelatto, gemeinfrei laut Wikimedia Commons. Die einzige Abbildung in diesem Beitrag, die keine KI erzeugt hat.}\end{minipage}\hspace{\mvrandsep}\cropbild{\mvspaltenbreite}{52mm}{nothing.jpg}\par\vspace{9mm}
-\rand{\ab{flow}{1}}{120mm}{\randkasten{Zeitfehler in Spielvideos erkennen}{Test mit zwölf KI-Modellen, 2026. Anteil richtiger Antworten:}\vspace{4mm}
-  \randbalken[mvgrey]{0.50}{50 \%}{Münzwurf}\randbalken{0.541}{54,1 \%}{bestes Modell}
+\rand{\ab{flow}{1}}{120mm}{\randkasten{Zeitfehler in Spielvideos erkennen}{Test mit zwölf KI-Modellen, 2026. Frage: Läuft in diesem Spielvideo die Zeit falsch, ja oder nein? Anteil richtiger Antworten:}\vspace{4mm}
+  \randbalken[mvgrey]{0.50}{50 \%}{bloßes Raten (Münzwurf)}\randbalken{0.541}{54,1 \%}{bestes der zwölf Modelle}
   {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: arxiv.org/abs/2605.21443, Vorabfassung}\par}}
 \zwischenreset
 \begin{fliess}
 \input{zp5/artikel/flow}
 \end{fliess}
-\par\vspace{3mm}\enlargethispage{45mm}
-\noindent\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
-\begin{tikzpicture}[x=0.9mm,y=0.9mm]
+\clearpage
+\noindent\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\begin{tikzpicture}[x=1.2mm,y=1.2mm]
   \fill[mvviolet!10] (0,0) rectangle (66,66);
   \fill[mvlime!75] (0,0) -- (14,0) -- (66,52) -- (66,66) -- (52,66) -- (0,14) -- cycle;
   \draw[mvink,line width=1.1pt,-stealth] (0,0) -- (70,0);
   \draw[mvink,line width=1.1pt,-stealth] (0,0) -- (0,70);
-  \node[rotate=45,font=\fontsize{13pt}{13pt}\mvdisplaybold\selectfont,text=mvink] at (33,33) {Flow-Kanal};
-  \node[font=\fontsize{11pt}{11pt}\mvdisplaybold\selectfont,text=mvviolet] at (17,52) {Angst};
-  \node[font=\fontsize{11pt}{11pt}\mvdisplaybold\selectfont,text=mvviolet] at (48,13) {Langeweile};
-  \node[anchor=north east,font=\fontsize{7.4pt}{9pt}\sffamily\selectfont] at (70,-2) {Können};
-  \node[anchor=south east,rotate=90,font=\fontsize{7.4pt}{9pt}\sffamily\selectfont] at (-2,70) {Anforderung};
+  \node[rotate=45,font=\fontsize{17pt}{17pt}\mvdisplaybold\selectfont,text=mvink] at (33,33) {Flow-Kanal};
+  \node[font=\fontsize{14pt}{14pt}\mvdisplaybold\selectfont,text=mvviolet] at (17,52) {Angst};
+  \node[font=\fontsize{14pt}{14pt}\mvdisplaybold\selectfont,text=mvviolet] at (48,13) {Langeweile};
+  \node[anchor=north east,font=\fontsize{9.4pt}{11pt}\mvsemi\selectfont] at (70,-2) {Können};
+  \node[anchor=south east,rotate=90,font=\fontsize{9.4pt}{11pt}\mvsemi\selectfont] at (-2,70) {Anforderung};
 \end{tikzpicture}
 \par\bildunterschrift{Das Kanal-Modell, vereinfacht: Wächst das Können, muss die Anforderung mitwachsen, sonst kippt das Erleben in Langeweile oder Angst. Zeichnung: Redaktion, nach Csíkszentmihályi.}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.56\textwidth}\vspace{-2mm}
+\begin{minipage}[t]{0.46\textwidth}\vspace{-2mm}
 \input{zp5/artikel/flow-kasten}
 \end{minipage}
-\par\vspace{-5mm}
+\par\vspace{8mm}
 \input{zp5/artikel/flow-lesen}
 
 % ============================================================ Report 1
@@ -51,20 +51,21 @@
 \aufmacher{figuren.jpg}{Report · Die KI als Spiele-Entwickler}{Von zwei bis acht}{Ein Prototyp, der nach einer Minute endet, drückt den Kurs von Unity um fast ein Viertel. Google sagt, es sei gar keine Engine. Was die Maschine beim Spielebauen wirklich kann und wen es trifft.}{Text: KI-Redaktion Mostly Viewed · Illustrationen: generiert mit Higgsfield}
 \hell\rubrik{Report · Die KI als Spiele-Entwickler}{mvviolet}
 \zwischenreset
-\floatbei{1}{\grafiktitel{Die Formel als Skala}\skalagrafik\bildunterschrift{Ein Spiel als Strecke von null (nichts) bis zehn (fertig), nach dem Satz des Direktors aus Tennessee. Die Zuordnung der Arbeiten stammt von der Redaktion und folgt den Abschnitten dieses Reports.}\vspace{4mm}}
+\floatbei{1}{\grafiktitel{Die Formel als Skala}\skalagrafik\bildunterschrift{Ein Spiel als Strecke von null (nichts) bis zehn (fertig), nach dem Satz des Direktors aus Tennessee. Die Zuordnung der Arbeiten stammt von der Redaktion und folgt den Abschnitten dieses Reports. Ob die Maschine zwischen zwei und acht Arbeit ersetzt oder nur verschiebt, ist offen.}\vspace{4mm}}
 \bildbeispalten{3}{kaefer.jpg}{84mm}{Fehler suchen, bevor es das Publikum tut: Square Enix will bis Ende 2027 den Großteil der Tests automatisieren. Illustration, kein Prüfstand.}
 \bildbeiband{5}{mikro.jpg}{76mm}{Die Maschine skizziert, der Mensch nimmt auf: Bei „Arc Raiders“ kamen später teils menschliche Stimmen dazu. Illustration.}
 \rand{\ab{entwickler}{1}}{150mm}{\randkasten{GDC-Umfrage, November 2026}{Wie Entwickler:innen den Einfluss generativer KI auf Spiele sehen:}\vspace{4mm}
   \randbalken{0.55}{55 \%}{negativ}\randbalken[mvink]{0.08}{8 \%}{positiv}\randbalken[mvgrey]{0.40}{40 \%}{nutzen sie selbst im Job}
-  {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: GDC, nach 80.lv}\par}}
-\rand{\ab{entwickler}{2}}{95mm}{\randkasten{Steam: Spiele mit KI-Hinweis}{Anteil der Neuerscheinungen, die KI-Inhalte angeben. Selbstauskünfte, gezählt von einem Reddit-Nutzer:}\vspace{4mm}
-  \randbalken[mvgrey]{0.017}{1,7 \%}{Anfang 2024}\randbalken{0.499}{49,9 \%}{Oktober 2026}\randbalken[mvink]{0.14}{14 \%}{Spiele von 2026 mit mindestens 1.000 Bewertungen}
+  {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: GDC, nach 80.lv und GamingOnLinux}\par}}
+\rand{\ab{entwickler}{2}}{95mm}{\randkasten{Steam: Spiele mit KI-Hinweis}{Anteil der Spiele, die KI-Inhalte angeben (Selbstauskünfte, gezählt von einem Reddit-Nutzer):}\vspace{4mm}
+  \randbalken[mvgrey]{0.017}{1,7 \%}{Neuerscheinungen Anfang 2024}\randbalken{0.499}{49,9 \%}{Neuerscheinungen Oktober 2026}\randbalken[mvink]{0.14}{14 \%}{Spiele von 2026 mit mindestens 1.000 Bewertungen (andere Auswahl)}
   {\fontsize{6.4pt}{8.8pt}\selectfont\color{mvgrey}\mvlabel{Quelle: Dexerto}\par}}
-\rand{\ab{entwickler}{4}}{150mm}{\randzahl{25 → 2–4}{Köpfe im Team von „Sunrise Village“ bei InnoGames, vorher und nachher. Die Übrigen wechselten laut Studio zu einem anderen Spiel. Angabe nach GamesWirtschaft, von uns nicht geprüft.}}
+\rand{\ab{entwickler}{4}}{150mm}{\randzahl{25 → 2–4}{Köpfe im Team von „Sunrise Village“ bei InnoGames, vorher und nachher. Die Übrigen wechselten laut GamesWirtschaft zu einem anderen Spiel, einen Stellenabbau plant das Studio nach eigener Aussage nicht. Zahlen von uns nicht geprüft.}}
 \begin{fliess}
 \input{zp5/artikel/entwickler}
 \end{fliess}
 \input{zp5/artikel/entwickler-kasten}
+\restbild[105mm]{pokal.jpg}{Zwei Preise zurück: Die Indie Game Awards nahmen „Clair Obscur“ zwei Auszeichnungen wieder ab. Illustration.}
 
 % ============================================================ Zahlen
 \input{zp5/seiten/zahlen}
@@ -75,34 +76,44 @@
 \hell\rubrik{Report · Die KI als Publisher}{mvred}
 \zwischenreset
 \bildbeispalten{2}{zwiebeln.jpg}{84mm}{400 Pfund Zwiebeln zum Festpreis: Ein Mensch wies auf ein Gesetz hin, der Handel des KI-Kiosks wurde abgesagt. Illustration.}
-\floatbei{3}{\grafiktitel{Steam Next Fest, Oktober 2026: Follower am Vortag}\zweibalken{5.519}{Follower hatte das mittlere Spiel unter den 25 meistgespielten Demos.}{15}{Follower hatte das mittlere Spiel ab Rang 101. Der Balken ist maßstäblich.}{0.0027}\bildunterschrift{7.240 Spiele traten an. Quelle: Auswertung des Blogs How to Market a Game, 21. Oktober 2026.}\vspace{4mm}}
+\floatbei{3}{\grafiktitel{Steam Next Fest, Oktober 2026: Follower am Vortag}\zweibalken{5.519}{Follower hatte das mittlere Spiel unter den 25 meistgespielten Demos.}{15}{Follower hatte das mittlere Spiel ab Rang 101. Der Balken ist maßstäblich.}{0.0027}\bildunterschrift{7.240 Spiele traten an. Quelle: Auswertung des Blogs How to Market a Game, 21. Oktober 2026, vorläufige Zahlen.}\vspace{4mm}}
 \bildbeiband{5}{megafon.jpg}{64mm}{Werbematerial wird, so die Anbieter, immer billiger. Aufmerksamkeit nicht. Illustration.}
 \rand{\ab{publisher}{1}}{150mm}{\randkasten{KI für Werbemotive}{Branchenbericht zum ersten Halbjahr 2026, an dem Anbieter mitschrieben:}\vspace{4mm}
-  \randbalken[mvred]{0.49}{49 \%}{der Projekte setzen KI für Werbemotive ein}\randbalken[mvink]{0.30}{30 \%}{sehen messbar mehr Ertrag}}
-\rand{\ab{publisher}{2}}{180mm}{\randzahl[mvred]{3–4}{Menschen von außen machten das Quiz, das KI-Agenten im AI Village gebaut und beworben hatten.}}
-\rand{\ab{publisher}{3}}{185mm}{\randzahl[mvred]{400+}{negative Bewertungen bekam „Big Walk“ an zwei Tagen im November 2026. Die Gesamtwertung blieb „Very Positive“.}}
+  \randbalken[mvred]{0.49}{49 \%}{der Projekte setzen KI für Werbemotive ein}\randbalken[mvink]{0.30}{30 \%}{der Projekte sehen messbar mehr Ertrag}\vspace{1mm}{\fontsize{6.2pt}{8.4pt}\selectfont\color{mvgrey}\mvlabel{Quelle: Game World Observer, 18.9.2026, ohne Angaben zur Stichprobe}\par}}
+\rand{\ab{publisher}{2}}{180mm}{\randkasten{Quiz im AI Village: Reichweite}{}\vspace{-2mm}{\fontsize{30pt}{30pt}\mvdisplay\selectfont\color{mvred}etwa 3–4\par}\vspace{2.2mm}{\fontsize{8.8pt}{12.2pt}\sffamily\selectfont Menschen von außen machten bei dem Quiz mit, das KI-Agenten im AI Village bauen und bewerben sollten.\par}}
 \begin{fliess}
 \input{zp5/artikel/publisher}
 \end{fliess}
 \input{zp5/artikel/publisher-kasten}
+\restbild[120mm]{rueckwand.jpg}{Von hinten sieht man, was fehlt: Bauen kann die Maschine, ein Publikum findet sie nach unseren Funden bisher nicht. Illustration.}
 
 % ============================================================ Preprint
 \hell\rubrik{Preprint · Neues von arXiv}{mvviolet}\ziel{preprint}
 \kopf{Preprint}{Frisch vom Server}{Zehn neue Arbeiten über Spiele und KI, in acht Notizen. Wir haben die Zusammenfassungen gelesen, meist auch den ganzen Text. Wer es eilig hat, liest nur „Kurz gesagt“.}
 \input{zp5/artikel/preprint-kurz}
-\servicevorspann
 \input{zp5/artikel/preprint}
 \end{multicols}
+\restbild[115mm]{sanduhr.jpg}{Vorabfassungen sind Momentaufnahmen: Was hier steht, kann nach der Begutachtung anders aussehen. Illustration.}
 
 % ============================================================ Repo-Schau
 \hell\rubrik{Repo-Schau · Neues von GitHub}{mvcyan}\ziel{repos}
-\noindent\begin{minipage}[b]{0.56\textwidth}
+\noindent\begin{minipage}[b]{0.49\textwidth}
 \kopf{Repo-Schau}{Offene Werkstatt}{Neun Projekte auf GitHub, mit denen KI Spiele baut, testet, umbaut und mitspielt. Jedes mit Steckbrief: Was kann es, für wen, mit welchem Vorwissen?}
 \end{minipage}\hfill
-\begin{minipage}[b]{0.38\textwidth}\cropbild{\linewidth}{58mm}{werkzeug.jpg}\vspace{10mm}\end{minipage}
-\servicevorspann
+\begin{minipage}[b]{0.47\textwidth}\grafiktitel{Sterne im Vergleich}
+\sternbalken{Claude-Code-Game-Studios}{rund 42.000}{1}
+\sternbalken{unity-mcp}{rund 16.400}{0.390}
+\sternbalken{universal-modder}{rund 10.000}{0.238}
+\sternbalken{vcmi}{rund 6.100}{0.145}
+\sternbalken{mindcraft}{rund 6.100}{0.145}
+\sternbalken{sprite-gen}{rund 4.500}{0.107}
+\sternbalken{godot-ai}{rund 3.900}{0.093}
+\sternbalken{autopilot}{921}{0.022}
+\sternbalken{battledrones}{73}{0.0017}
+\bildunterschrift{Sterne sind Lesezeichen von Nutzer:innen auf GitHub, kein Qualitätsurteil. Unser Pick des Monats hat die wenigsten. Stand 3. Dezember 2026, teils gerundet; Quellen wie in den Notizen.}\vspace{10mm}\end{minipage}
 \input{zp5/artikel/repos-neu}
 \end{multicols}
+\restbild[125mm]{werkzeug.jpg}{Werkzeug, das noch niemand in der Redaktion in der Hand hatte: Wir kennen die neun Projekte nur aus ihren Beschreibungen. Illustration.}
 
 % ============================================================ Kalender
 \hell\rubrik{Kalender 2027}{mvred}\ziel{kalender}
@@ -110,7 +121,6 @@
 \input{zp5/artikel/kalender-kennz}
 \begin{multicols}{2}
 \input{zp5/artikel/kalender}
-\end{multicols}
 
 % ============================================================ Werkstatt, Impressum
 \input{zp5/seiten/werkstatt}

@@ -77,7 +77,7 @@
   \ifcsname mvbild@\arabic{mvzw}\endcsname\csname mvbild@\arabic{mvzw}\endcsname
     \global\expandafter\let\csname mvbild@\arabic{mvzw}\endcsname\undefined\fi
   \vspace{7.4mm plus 1.5mm minus .5mm}%
-  \vskip 0pt plus 22mm\penalty-150\vskip 0pt plus -22mm
+  \penalty-60
   {\noindent\raggedright\fontsize{13.6pt}{15.6pt}\mvdisplaybold\selectfont #1\par}%
   \nopagebreak\vspace{2.8mm}\nopagebreak\noindent\ignorespaces}
 
@@ -140,28 +140,28 @@
   \fill[mvline] (1,0) rectangle (2,16);
   \fill[mvlime] (2,0) rectangle (8,16);
   \fill[mvink] (8,0) rectangle (10,16);
-  \foreach \i in {0,...,10} {\node[anchor=north,font=\fontsize{9pt}{9pt}\mvmonobold\selectfont] at (\i,-1.6) {\i};
+  \foreach \i in {0,...,10} {\node[anchor=north,font=\fontsize{10.5pt}{10.5pt}\mvmonobold\selectfont] at (\i,-1.6) {\i};
     \draw[mvink,line width=0.6pt] (\i,0) -- (\i,-1.2);}
   \node[text=mvpaper,font=\fontsize{12pt}{12pt}\mvdisplaybold\selectfont] at (0.5,8) {Idee};
   \node[text=mvink,font=\fontsize{15pt}{15pt}\mvdisplaybold\selectfont] at (5,8) {Fleißstrecke};
   \node[text=mvpaper,font=\fontsize{12pt}{12pt}\mvdisplaybold\selectfont] at (9,8) {Urteil};
-  \node[anchor=south west,inner sep=0,text width=30mm,font=\fontsize{8.4pt}{11.4pt}\sffamily\selectfont] at (0,19) {\textbf{0 bis 1: Mensch.}\\ Welt, Geschmack, Ziel};
-  \node[anchor=south west,inner sep=0,text width=95mm,font=\fontsize{8.4pt}{11.4pt}\sffamily\selectfont] at (2,19) {\textbf{2 bis 8: Hier hilft die Maschine.}\\ Grafik, Ton, Text, Programmcode, Tests, Stimmen};
-  \node[anchor=south west,inner sep=0,text width=35mm,font=\fontsize{8.4pt}{11.4pt}\sffamily\selectfont] at (8,19) {\textbf{8 bis 10: Mensch.}\\ Urteil, Verantwortung};
+  \node[anchor=south west,inner sep=0,text width=30mm,font=\fontsize{9pt}{12.2pt}\sffamily\selectfont] at (0,19) {\textbf{0 bis 1: Mensch.}\\ Welt, Geschmack, Ziel};
+  \node[anchor=south west,inner sep=0,text width=95mm,font=\fontsize{9pt}{12.2pt}\sffamily\selectfont] at (2,19) {\textbf{2 bis 8: Hier setzt die Maschine an.}\\ Grafik, Ton, Text, Programmcode, Tests, Stimmen};
+  \node[anchor=south west,inner sep=0,text width=35mm,font=\fontsize{9pt}{12.2pt}\sffamily\selectfont] at (8,19) {\textbf{8 bis 10: Mensch.}\\ Urteil, Verantwortung};
 \end{tikzpicture}\par}
 % Zwei Balken im wahren Verhaeltnis: \zweibalken{Wert1}{Text1}{Wert2}{Text2}{Anteil}
 \newcommand{\zweibalken}[5]{\noindent\begin{minipage}{\textwidth}\setlength{\parindent}{0pt}\raggedright
   {\fontsize{26pt}{26pt}\mvdisplay\selectfont #1}\hspace{3mm}{\fontsize{9pt}{12pt}\sffamily\selectfont #2}\par\vspace{1.6mm}%
-  \tikz{\fill[mvrubrik] (0,0) rectangle (\linewidth,5mm);}\par\vspace{5mm}%
+  \tikz{\fill[mvrubrik] (0,0) rectangle (\linewidth,8mm);}\par\vspace{6mm}%
   {\fontsize{26pt}{26pt}\mvdisplay\selectfont #3}\hspace{3mm}{\fontsize{9pt}{12pt}\sffamily\selectfont #4}\par\vspace{1.6mm}%
-  \tikz{\fill[mvline!55] (0,0) rectangle (\linewidth,5mm);\fill[mvrubrik] (0,0) rectangle (#5\linewidth,5mm);}\par
+  \tikz{\fill[mvline!55] (0,0) rectangle (\linewidth,8mm);\fill[mvrubrik] (0,0) rectangle (#5\linewidth,8mm);}\par
   \end{minipage}\par}
 \newcommand{\grafiktitel}[1]{{\noindent\fontsize{7pt}{9pt}\selectfont\color{mvrubrik}\mvlabel{#1}\par}\vspace{3mm}}
 
 % ---------------------------------------------------------------- Service: Steckbriefe
-\newcommand{\mvservicetext}{\fontsize{9.6pt}{13.8pt}\selectfont}
-\newcommand{\steck}[2]{\noindent\begin{minipage}[t]{17mm}\vspace{0pt}{\fontsize{6.2pt}{11.6pt}\selectfont\color{mvrubrik}\mvlabel{#1}}\end{minipage}%
-  \begin{minipage}[t]{\dimexpr\linewidth-17mm\relax}\vspace{0pt}\raggedright\fontsize{8.6pt}{11.6pt}\mvmed\selectfont #2\par\end{minipage}\par\vspace{1.3mm}}
+\newcommand{\mvservicetext}{\fontsize{10pt}{14.4pt}\selectfont}
+\newcommand{\steck}[2]{\noindent\begin{minipage}[t]{18mm}\vspace{0pt}{\fontsize{6.4pt}{12.4pt}\selectfont\color{mvrubrik}\mvlabel{#1}}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-18mm\relax}\vspace{0pt}\raggedright\fontsize{9.2pt}{12.6pt}\mvmed\selectfont #2\par\end{minipage}\par\vspace{1.3mm}}
 \newcommand{\preprintkurz}[3]{\expandafter\gdef\csname mvpk@#1\endcsname{#2}\expandafter\gdef\csname mvps@#1\endcsname{#3}}
 \newcounter{mvpaper}
 \renewcommand{\paper}[5]{\stepcounter{mvpaper}%
@@ -174,7 +174,7 @@
   {\noindent\mvservicetext #5\par}\vspace{2mm}%
   {\noindent\raggedright\fontsize{7.4pt}{10.2pt}\sffamily\selectfont\color{mvgrey}#2. #3. #4\par}\vspace{9mm plus 2mm minus 1mm}}
 \renewcommand{\paperpick}[5]{\stepcounter{mvpaper}%
-  \par\endgroup\vspace{8mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
+  \par\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
     left=9mm,right=9mm,top=9mm,bottom=9mm,before skip=0mm,after skip=10mm]
   \setlength{\parindent}{0pt}\raggedright
   {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{\mvLpick}}\par\vspace{3mm}%
@@ -194,7 +194,7 @@
   \end{minipage}\par\vspace{2mm}%
   {\noindent\mvservicetext #7\par}\vspace{9mm plus 2mm minus 1mm}}
 \newcommand{\repokartepick}[7]{%
-  \par\endgroup\vspace{8mm}\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
+  \par\noindent\begin{tcolorbox}[enhanced,colback=mvink,colframe=mvink,coltext=mvpaper,boxrule=0pt,arc=0pt,
     left=9mm,right=9mm,top=9mm,bottom=9mm,before skip=0mm,after skip=10mm]
   \setlength{\parindent}{0pt}\raggedright
   {\fontsize{6.6pt}{8pt}\selectfont\color{mvrubrik}\mvlabel{\mvLpick}}\par\vspace{3mm}%
@@ -206,26 +206,52 @@
   \end{tcolorbox}\begin{multicols}{2}}
 
 % ---------------------------------------------------------------- Kalender mit Kennzeichen
-\newcommand{\pille}[3][mvink]{\par\vspace{1.2mm}\noindent{\setlength{\fboxsep}{1.1mm}\colorbox{#1}{\fontsize{6.2pt}{6.2pt}\selectfont\color{mvpaper}\mvlabel{#2}}}\hspace{1.8mm}{\fontsize{8pt}{10.6pt}\mvmed\selectfont #3}\par}
+\newcommand{\pille}[3][mvink]{\par\vspace{1.2mm}\noindent{\setlength{\fboxsep}{1.1mm}\colorbox{#1}{\fontsize{7pt}{7pt}\selectfont\color{mvpaper}\mvlabel{#2}}}\hspace{1.8mm}{\fontsize{8.8pt}{11.6pt}\mvmed\selectfont #3}\par}
 \newcommand{\kennz}[2]{\expandafter\gdef\csname mvkz@\detokenize{#1}\endcsname{#2}}
 \newcommand{\mvkennz}[1]{\ifcsname mvkz@\detokenize{#1}\endcsname\csname mvkz@\detokenize{#1}\endcsname\fi}
+\newcommand{\mvkalmeta}[1]{{\fontsize{7pt}{9.4pt}\selectfont\color{mvink!72!mvpaper}\mvlabel{#1}\par}}
 \renewcommand{\termin}[6]{%
   \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}%
   \begin{minipage}[t]{23mm}\vspace{0pt}\raggedright{\fontsize{8.4pt}{10.6pt}\mvmonobold\selectfont #1\par}\end{minipage}\hfill
   \begin{minipage}[t]{\dimexpr\linewidth-25mm\relax}\vspace{0pt}\raggedright
     {\fontsize{10.6pt}{12.6pt}\mvsemi\selectfont #2\hspace{1.6mm}\mvstatus{#6}\par}\vspace{0.9mm}%
-    \mvmetazeile{#3 · #4}\vspace{1.1mm}%
+    \mvkalmeta{#3 · #4}\vspace{1.1mm}%
     {\fontsize{9pt}{12.2pt}\selectfont #5\par}\mvkennz{#2}\end{minipage}%
-  \end{minipage}\par\vspace{2.6mm}{\color{mvline}\noindent\rule{\linewidth}{0.4pt}}\par\vspace{2.6mm plus .5mm}}
+  \end{minipage}\par\vspace{2.2mm}{\color{mvline}\noindent\rule{\linewidth}{0.4pt}}\par\vspace{2.2mm plus .5mm}}
 \renewcommand{\laeuft}[5]{%
   \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
   {\fontsize{10.6pt}{12.6pt}\mvsemi\selectfont #1\hspace{1.6mm}\mvstatus{#5}\par}\vspace{0.9mm}%
-  \mvmetazeile{#2 · #3}\vspace{1.1mm}{\fontsize{9pt}{12.2pt}\selectfont #4\par}\mvkennz{#1}%
-  \end{minipage}\par\vspace{2.6mm}{\color{mvline}\noindent\rule{\linewidth}{0.4pt}}\par\vspace{2.6mm plus .5mm}}
+  \mvkalmeta{#2 · #3}\vspace{1.1mm}{\fontsize{9pt}{12.2pt}\selectfont #4\par}\mvkennz{#1}%
+  \end{minipage}\par\vspace{2.2mm}{\color{mvline}\noindent\rule{\linewidth}{0.4pt}}\par\vspace{2.2mm plus .5mm}}
 \renewcommand{\pflicht}[4]{%
   \par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvrubrik}\rule{\linewidth}{1.6pt}}\par\vspace{2.8mm}%
   \begin{minipage}[t]{13mm}\vspace{0pt}{\fontsize{26pt}{26pt}\mvdisplay\selectfont\color{mvrubrik}#1}\end{minipage}%
   \begin{minipage}[t]{\dimexpr\linewidth-13mm\relax}\vspace{0pt}\raggedright
     {\fontsize{14.5pt}{16pt}\mvdisplaybold\selectfont #2\par}\vspace{1.4mm}\mvmetazeile{#3}\end{minipage}\par\vspace{2.8mm}%
-  {\fontsize{9.4pt}{13.2pt}\selectfont #4\par}\end{minipage}\par\vspace{8mm plus 1.5mm}}
+  {\fontsize{9.4pt}{13.2pt}\selectfont #4\par}\end{minipage}\par\vspace{5.5mm plus 1.5mm}}
+
+\newcommand{\rubrikhinweis}[1]{\end{multicols}\par\noindent\begin{minipage}{\textwidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvink}\rule{\linewidth}{1.6pt}}\par\vspace{3mm}%
+  \begin{minipage}[t]{38mm}\fontsize{6.6pt}{9pt}\selectfont\mvlabel{So lesen Sie\\diese Rubrik}\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-46mm\relax}\raggedright\fontsize{9.2pt}{13.2pt}\sffamily\selectfont #1\end{minipage}\end{minipage}\par\vspace{9mm}\begin{multicols}{2}}
+% Sterne-Vergleich (Repo-Schau): \sternbalken{Name}{Text}{Anteil}
+\newcommand{\sternbalken}[3]{\noindent\begin{minipage}[c]{31mm}\raggedleft\fontsize{7pt}{9.6pt}\mvmono\selectfont #1\end{minipage}\hspace{3mm}%
+  \begin{minipage}[c]{\dimexpr\linewidth-34mm\relax}\tikz[baseline=0.4mm]{\pgfmathsetlengthmacro{\mvsb}{max(0.5mm,#3*(\linewidth-21mm))}\fill[mvrubrik] (0,0) rectangle (\mvsb,3.4mm);}\hspace{2mm}{\fontsize{8.8pt}{10pt}\mvsemi\selectfont #2}\end{minipage}\par\vspace{1.9mm}}
+
+\renewcommand{\restbild}[3][400mm]{\par\vspace{6mm}\dimen0=\dimexpr\pagegoal-\pagetotal-38mm\relax
+  \ifdim\dimen0>\dimexpr#1\relax\dimen0=\dimexpr#1\relax\fi
+  \ifdim\dimen0>40mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#2}\par\bildunterschrift{#3}\fi}
+% Jahresleiste fuer den Kalender
+\newcommand{\jahresleiste}{\noindent\begin{tikzpicture}[x=14.833mm,y=1mm]
+  \foreach \m/\n in {0/Jan,1/Feb,2/Mär,3/Apr,4/Mai,5/Jun,6/Jul,7/Aug,8/Sep,9/Okt,10/Nov,11/Dez} {
+    \fill[mvline!45] (\m+0.03,0) rectangle (\m+0.97,7);
+    \node[font=\fontsize{7.4pt}{7.4pt}\mvmonobold\selectfont] at (\m+0.5,3.5) {\MakeUppercase{\n}};}
+  \foreach \x/\nr in {2.06/1,4.19/2,4.84/3,7.77/4,7.9/5,10.4/6} {
+    \fill[mvred] (\x,7) -- (\x-0.07,12) -- (\x+0.07,12) -- cycle;}
+  \node[anchor=south,font=\fontsize{8.4pt}{10pt}\mvsemi\selectfont] at (2.06,12.6) {1 GDC};
+  \node[anchor=south east,font=\fontsize{8.4pt}{10pt}\mvsemi\selectfont] at (4.3,12.6) {2 A MAZE.};
+  \node[anchor=south west,font=\fontsize{8.4pt}{10pt}\mvsemi\selectfont] at (4.72,12.6) {3 Nordic Game};
+  \node[anchor=south,font=\fontsize{8.4pt}{10pt}\mvsemi\selectfont] at (7.84,12.6) {4/5 gamescom, gamescom dev};
+  \node[anchor=south,font=\fontsize{8.4pt}{10pt}\mvsemi\selectfont] at (10.4,12.6) {6 Games Ground};
+\end{tikzpicture}\par\bildunterschrift{Das Jahr auf einen Blick: die sechs Pflichttermine der Redaktion. Alle 42 Termine folgen nach Monaten.}}

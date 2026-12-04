@@ -29,7 +29,7 @@ Stand 3. Dezember 2026. Faktenbasis: `redaktion/zp5/recherche/04-kalender-2027.m
 | 21 | PAX West, 3.–6.9. | https://www.paxsite.com/ | b (L) |
 | 22 | Tokyo Game Show, 16.–20.9. | https://tgs.cesa.or.jp/en/ | b (L) |
 | 23 | IEEE Conference on Games, „üblich: Spätsommer“ | https://www.ieee-cog.org/2027/ | o; Seite 503; 2026: 1.–4.9. Madrid |
-| 24 | HeroFest Bern, „üblich: Oktober“ | https://bern.com/en/news/event-calendar/events/herofest | o; 2026: 2.–4.10. laut Berner Kalender (Drittquelle) |
+| 24 | HeroFest Bern, 8.–10.10. | https://www.herofest.ch/ | b; Veranstalterseite gelesen am 4.12.2026; 2026: 2.–4.10. |
 | 25 | CHI PLAY, „üblich: Herbst“ | https://chiplay.acm.org/ | o; 2026: 2.–5.11. York; Seite 403 |
 | 26 | Games Ground, 11.–14.11. | https://www.gamesground.de/ | b (L) |
 | 27 | AIIDE, „üblich: November“ | https://aaai.org/conference/aiide-2/ | o; 2026: 9.–13.11. Belo Horizonte |

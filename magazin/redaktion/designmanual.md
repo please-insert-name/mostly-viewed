@@ -31,7 +31,8 @@ oder das Heft bekommt eine Seite mehr. Die Schrift wird nie verkleinert.
 | Element | Schrift | Größe / Zeilenabstand |
 |---|---|---|
 | Fließtext | XCharter | 10,2 / 14,9 pt |
-| Service-Text (Notizen, Kalender) | XCharter | 9,0 bis 9,6 / 12,2 bis 13,8 pt |
+| Service-Text (Notizen) | XCharter | 10 / 14,4 pt |
+| Kalendereintrag, Steckbrief | XCharter, Inter | 9,0 bis 9,4 / 12,2 bis 13,2 pt |
 | Vorspann | Playfair Display, aufrecht | 13,4 / 19 pt |
 | Zwischentitel | Inter Display ExtraBold | 13,6 pt |
 | Überschrift Beitrag | Inter Display Black | 40 pt (Aufmacher 58 bis 66 pt) |
@@ -42,8 +43,9 @@ oder das Heft bekommt eine Seite mehr. Die Schrift wird nie verkleinert.
 
 - Untergrenzen: Lesetext nie unter 9 pt, Kasten nie unter 8,6 pt,
   Kennzeilen nie unter 6,2 pt. Ausnahme: Quellenverzeichnis (6 pt, anklickbar).
-- **Kursive nur gezielt:** für herausgestellte Zitate und die Titelzeile des
-  Covers. Nie für Vorspann, Cover-Teaser, Inhaltsverzeichnis, Erläuterungen
+- **Kursive nur gezielt:** für herausgestellte Zitate, das Wort „Viewed“ im
+  Titelschriftzug, die Unterzeile des Titelthemas auf dem Cover und die
+  Schlusszeile der Rückseite. Nie für Vorspann, Cover-Teaser, Inhaltsverzeichnis, Erläuterungen
   unter Zahlen.
 - Blocksatz mit Silbentrennung im Fließtext, Flattersatz in Kästen,
   Randspalte und Steckbriefen.
@@ -78,7 +80,7 @@ oder das Heft bekommt eine Seite mehr. Die Schrift wird nie verkleinert.
 | Service-Notiz | 75 Wörter plus Steckbrief (Pick: 110) |
 | Preprint-Notiz | 190 Wörter plus „Kurz gesagt“ und „Status“ |
 | Kasten | 170 Wörter |
-| Zahlenseite | vier Zahlen |
+| Zahlenseite | vier Zahlen. Ausnahme: ein Übersichtsraster mit bis zu zwölf kleinen Zahlen, höchstens einmal je Heft |
 | Cover-Teaser | vier Teaser, je höchstens zehn Wörter Erläuterung |
 | Inhaltseintrag | höchstens 22 Wörter Erläuterung |
 
@@ -92,7 +94,9 @@ oder das Heft bekommt eine Seite mehr. Die Schrift wird nie verkleinert.
 - **Interview:** Fragen fett in Schwarz mit farbigem Quadrat, Antworten in
   der Grundschrift, Anmerkungen der Redaktion in der Seitenspalte.
 - **Zahlen:** dunkle Doppelseite, vier Zahlen je Seite, Prozentwerte mit Balken.
-- **Service:** Kopf, kurzer Einstieg, Pick im dunklen Kasten, danach Karten.
+- **Service:** Kopf, Pick im dunklen Kasten, dann der Hinweis „So lesen Sie
+  diese Rubrik“ über die volle Breite, danach Karten. Der Hinweis steht hinter
+  dem Pick, damit die erste Seite der Rubrik gefüllt ist.
   Jede Karte hat einen Steckbrief: Preprint „Kurz gesagt / Status“,
   Repo-Schau „Kann / Für wen / Vorwissen“. Kalender mit Kennzeichen
   Kostenlos, Online, Ermäßigt, Frist, nur wo der Veranstalter es angibt.
@@ -104,6 +108,9 @@ oder das Heft bekommt eine Seite mehr. Die Schrift wird nie verkleinert.
 - Ein Bild muss etwas zeigen, das der Text behauptet oder pointiert.
   Bilder, die nur Fläche füllen, entfallen. Freie Fläche ist besser.
 - Kein Motiv zweimal im Heft.
+- Ein Bild am Ende eines Beitrags (Restbild) steht nur, wenn mindestens
+  45 mm Höhe frei sind. Sonst bleibt die Fläche leer.
+- Der Kalender beginnt mit einer Jahresleiste der Pflichttermine.
 - Stehen in einem Absatz zwei oder mehr vergleichbare Zahlen, wird geprüft,
   ob sie als Grafik in die Randspalte oder als Band über die Seite gehören.
   Balken sind maßstäblich. Jede Grafik nennt ihre Quelle und, wo nötig,

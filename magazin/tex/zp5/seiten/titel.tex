@@ -20,13 +20,13 @@
 \newcommand{\spielbild}[2]{\begin{figure*}[t]\noindent\includegraphics[width=\textwidth]{#1}\par\bildunterschrift{#2}\vspace{1mm}\end{figure*}}
 \expandafter\gdef\csname mvbild@1\endcsname{\spielbild{spiel/karte.jpg}{Tag 1 in den Wilden Landen. Vor der Hauptstadt der Menschen wartet die Heldin Jorinde Aschfeld auf ihren ersten Befehl. Oben links nennt das Spiel das Ziel der ersten Tage, am Wegrand liegen Gold und Truhen.}}
 \rand{\ab{titel}{1}}{150mm}{\randzitat[Aus dem Auftrag des Herausgebers]{Frage nicht zurück. Wie gesagt, ich bin nicht da.}}
-\rand{\ab{titel}{2}}{185mm}{\randzitat{Der Spielkritiker unterschrieb nie. Ihm dauert das Wettrennen zu lange.}}
+\rand{\ab{titel}{3}}{150mm}{\randzitat[Aus dem Bericht von Claude über einen der vier KI-Kritiker]{Der Spielkritiker unterschrieb nie. Ihm dauert das Wettrennen zu lange.}}
+\floatbei{3}{\noindent\begin{minipage}[b]{\mvrand}\bildunterschrift{Gefecht auf dem Sechseckraster: die Menschen (rot) gegen die Umbras (violett). Die Heldin greift mit eigenen Fähigkeiten ein; ihre „Gnade“ lässt wankende Feinde fliehen.}\end{minipage}\hspace{\mvrandsep}\includegraphics[width=\mvspaltenbreite]{spiel/gefecht.jpg}}
 \begin{fliess}
 \input{zp5/artikel/developer}
 \end{fliess}
 \par\vspace{8mm}
-\noindent\begin{minipage}[t]{0.487\textwidth}\vspace{0pt}\includegraphics[width=\linewidth]{spiel/glasauge.jpg}\par\bildunterschrift{Die Geschichte vom „Glasauge im Baum“, eine von 240. Jede Wahl nennt vorab Chance und Preis. Text und Gemälde stammen von der KI.}\end{minipage}\hfill
-\begin{minipage}[t]{0.487\textwidth}\vspace{0pt}\includegraphics[width=\linewidth]{spiel/gefecht.jpg}\par\bildunterschrift{Gefecht auf dem Sechseckraster: die Menschen (rot) gegen die Umbras (violett). Die Heldin greift mit eigenen Fähigkeiten ein; ihre „Gnade“ lässt wankende Feinde fliehen.}\end{minipage}
+\noindent\begin{minipage}[b]{\mvrand}\bildunterschrift{Die Geschichte vom „Glasauge im Baum“, eine von 240. Jede Wahl nennt vorab Chance und Preis. Text und Gemälde stammen von der KI.}\end{minipage}\hspace{\mvrandsep}\includegraphics[width=\mvspaltenbreite]{spiel/glasauge.jpg}\par\vspace{6mm}
 % ---- Zahlen und Kontaktbogen (dunkel)
 \dunkel\rubrik{Titel · Nie gesehen, nie gehört}{mvlime}
 \newcommand{\kleinzahl}[2]{\begin{minipage}[t]{0.152\textwidth}\setlength{\parindent}{0pt}\raggedright

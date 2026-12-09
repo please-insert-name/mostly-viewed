@@ -1,6 +1,6 @@
 % Titel: Der eigene Schreibassistent | Vorspann: Ein Befehl wie /extract-npcs zieht die Figuren aus deiner Geschichte und legt Steckbriefe an. Die Anleitung zeigt zwei Wege: eine einzige Textdatei ohne Programmcode oder ein eigenes Plugin für VS Code.
 
-\initial{J}{ule leitet} eine Rollenspielrunde. Dafür hat sie ein Abenteuer geschrieben, zwölf Seiten lang, mit sieben Figuren. Diese Figuren spielen nicht die Mitspielenden, sondern Jule selbst, etwa den Wirt und die Schmugglerin. In der Szene heißen sie NPCs, kurz für „Nicht-Spieler-Figuren“. Jule ist erfunden, ihr Problem nicht. Am Donnerstagabend fragt ein Spieler, welche Augenfarbe der Wirt hat. Jule blättert. Auf Seite 2 sind seine Augen grau, auf Seite 9 braun. Niemand am Tisch weiß mehr, was gilt.
+\initial{J}{ule leitet} eine Rollenspielrunde. Dafür hat sie ein Abenteuer geschrieben, zwölf Seiten lang, mit sieben Figuren. Die Figuren sind keine Mitspielenden. Jule spielt sie selbst, etwa den Wirt und die Schmugglerin. In der Szene heißen sie NPCs, kurz für „Nicht-Spieler-Figuren“. Jule ist erfunden, ihr Problem nicht. Am Donnerstagabend fragt ein Spieler, welche Augenfarbe der Wirt hat. Jule blättert. Auf Seite 2 sind seine Augen grau, auf Seite 9 braun. Niemand am Tisch weiß mehr, was gilt.
 
 Helfen würde eine Liste mit einer kurzen Datei je Figur, einem Steckbrief. Darin stehen Aussehen, Absicht und die Stelle im Text, an der das steht. Von Hand ist das mühsam. Einer KI kann man es als Befehl beibringen: Man tippt \texttt{/extract-npcs}, und im Ordner sollen sieben Steckbriefe liegen. Drei weitere Befehle lassen Ideen ergänzen, Absätze umformulieren und Fortsetzungen vorschlagen.
 
@@ -8,9 +8,9 @@ Diese Anleitung hat zwei Stufen. Stufe 1 ist eine einzige Textdatei. Stufe 2 bau
 
 \zwischen{Der Befehl als Datei}
 
-Claude Code kennt für eigene Befehle den Skill. Ein Skill ist eine Textdatei mit Anweisungen, die Claude Code ausführt, wenn man ihren Namen mit Schrägstrich eintippt. Du legst sie im Projektordner an: im Ordner \texttt{.claude/skills/} ein Unterordner \texttt{extract-npcs}, darin die Datei \texttt{SKILL.md}. Nach der Anleitung des Herstellers sind die früheren eigenen Befehle in Skills aufgegangen, und ältere Dateien laufen weiter. Das sagt der Hersteller selbst.
+Eigene Befehle heißen in Claude Code Skills. Ein Skill ist eine Textdatei mit Anweisungen, die Claude Code ausführt, wenn man ihren Namen mit Schrägstrich eintippt. Du legst sie im Projektordner an: im Ordner \texttt{.claude/skills/} ein Unterordner \texttt{extract-npcs}, darin die Datei \texttt{SKILL.md}. Nach der Anleitung des Herstellers sind die früheren eigenen Befehle in Skills aufgegangen, und ältere Dateien laufen weiter.
 
-Die Datei beginnt mit dem Frontmatter. Das ist ein kurzer Kopf zwischen zwei Zeilen aus drei Strichen, in dem Name und Beschreibung des Befehls stehen. Darunter folgt die Arbeitsanweisung für die KI, in der Fachsprache Prompt. Sie ist gewöhnlicher Text im Format Markdown, das Überschriften und Listen mit einfachen Zeichen auszeichnet. Die Zeile \texttt{disable-model-invocation: true} sorgt dafür, dass Claude den Skill nicht von sich aus startet. Ohne sie darf er es nach der Anleitung selbst tun.
+Die Datei beginnt mit dem Frontmatter. Das ist ein kurzer Kopf zwischen zwei Zeilen aus drei Strichen, in dem Name und Beschreibung des Befehls stehen. Die Striche musst du nicht verstehen, sie gehören einfach an den Anfang und das Ende des Kopfs. Darunter folgt die Arbeitsanweisung für die KI, in der Fachsprache Prompt. Sie ist gewöhnlicher Text im Format Markdown, das Überschriften und Listen mit einfachen Zeichen auszeichnet. Die Zeile \texttt{disable-model-invocation: true} verhindert, dass Claude den Skill von sich aus startet. Er läuft dann nur, wenn du den Befehl tippst. Ohne die Zeile darf Claude ihn nach der Anleitung selbst starten.
 
 \end{multicols}
 \begin{promptkasten}{Die Datei SKILL.md für /extract-npcs}
@@ -46,17 +46,19 @@ vorhanden (zum Beispiel "nur Nebenfiguren"): $ARGUMENTS
 \end{promptkasten}
 \begin{multicols}{2}
 
-Das Platzhalterwort \texttt{\$ARGUMENTS} ersetzt Claude Code beim Aufruf durch alles, was hinter dem Befehl steht. Mit \texttt{/extract-npcs Nebenfiguren} würdest du die Auswahl also eingrenzen.
+\textbf{In vier Schritten.} \textbf{1.} Öffne deinen Projektordner in VS Code. Deine Geschichte liegt darin als Textdateien im Ordner \texttt{kapitel/}. \textbf{2.} Lege im Projektordner den Ordner \texttt{.claude/skills/extract-npcs} an und speichere den Text aus dem Kasten dort als Datei \texttt{SKILL.md}, mit den drei Strichen. \textbf{3.} Starte Claude Code im Seitenfenster. \textbf{4.} Tippe dort \texttt{/extract-npcs} und sieh im Ordner \texttt{figuren/} nach, ob die Steckbriefe da sind. Den Skill, die Testgeschichte und die Auswertung findest du in der Datei „Mostly-Viewed-Zero-Point-Nine-Werkstatt.zip“, die mit dem Heft verschickt wird.
 
-Gestartet wird in VS Code: Projektordner öffnen, Claude Code im Seitenfenster starten, den Befehl tippen. Laut Hersteller genügt dafür ein bezahltes Claude-Abo oder ein Konto in der Entwicklerkonsole. Einen API-Schlüssel braucht es nicht. Das ist eine lange Zeichenfolge, mit der sich ein Programm bei einem Anbieter ausweist und Modellaufrufe abrechnet, wobei API die Schnittstelle bezeichnet, über die Programme ein Modell ansprechen. Laut Skill-Seite erscheinen Skills standardmäßig im Schrägstrich-Menü. Die VS-Code-Seite spricht aber nur von einer Teilmenge. Fehlt dein Skill, öffne mit \texttt{/skills} die Liste der Skills und prüfe dort.
+Das Platzhalterwort \texttt{\$ARGUMENTS} im Kasten ist eine Lücke im Text. Claude Code füllt sie beim Aufruf mit allem, was hinter dem Befehl steht. Mit \texttt{/extract-npcs Nebenfiguren} würdest du die Auswahl also eingrenzen.
+
+Gestartet wird in VS Code: Projektordner öffnen, Claude Code im Seitenfenster starten, den Befehl tippen. Laut Hersteller genügt dafür ein bezahltes Claude-Abo oder ein Konto in der Entwicklerkonsole. Einen API-Schlüssel braucht es nicht. Das ist eine lange Zeichenfolge, mit der sich ein Programm bei einem Anbieter ausweist. Der Anbieter rechnet darüber die Modellaufrufe ab. API steht für die Schnittstelle, über die Programme ein Modell ansprechen. Laut der Seite zu Skills erscheinen Skills standardmäßig im Menü, das sich beim Tippen von \texttt{/} öffnet. Die Seite zu VS Code nennt dort nur einen Teil der Skills. Fehlt dein Skill, öffne mit \texttt{/skills} die Liste der Skills und prüfe dort.
 
 \zwischen{Der Test: ein Lauf}
 
 Die Redaktion hat den Skill am 9. Dezember 2026 einmal laufen lassen, mit einem KI-Coding-Agenten. Als Eingabe diente ein erfundenes Abenteuer von 671 Wörtern mit drei Szenen. Die Lösung kannten wir vorher: Es sollten genau sieben Figuren entstehen. Es entstanden sieben Dateien, aber nicht die richtigen.
 
-Gelungen ist vieles. Die Fährfrau, die erst im vierten Absatz einen Namen bekommt, steht als Wiebke Tarn in einer Datei. Der Ratsherr und sein Spitzname stehen auf einer Karte. Bei der Wirtin sind grüne und graue Augen mit Fundstelle vermerkt, der Widerspruch ist benannt. Beim Schreiber steht „nicht im Text“, erfunden wurde nichts. Alle Zitate sind wörtlich.
+Gelungen ist vieles. Die Fährfrau, die erst im vierten Absatz einen Namen bekommt, steht als Wiebke Tarn in einer Datei. Der Ratsherr und sein Spitzname stehen in einer Datei. Bei der Wirtin sind grüne und graue Augen mit Fundstelle vermerkt, der Widerspruch ist benannt. Beim Schreiber steht „nicht im Text“, erfunden wurde nichts. Alle Zitate sind wörtlich.
 
-Misslungen sind zwei Fälle. Der verschwundene Salzwäger fehlt, weil er nie auftritt und der Skill nur Figuren sucht, die handeln oder sprechen. Dafür steht der Hund Pfeffer als Figur in der Liste, ohne Hinweis. Dass es wieder sieben sind, ist Zufall. Außerdem heißt eine Datei \texttt{jorinmäuser.md}, mit Umlaut.
+Misslungen sind zwei Fälle. Der verschwundene Salzwäger fehlt, weil er nie auftritt und der Skill nur Figuren sucht, die handeln oder sprechen. Dafür steht der Hund Pfeffer als Figur in der Liste, ohne Hinweis. Dass es wieder sieben sind, ist Zufall. Außerdem enthält ein Dateiname einen Umlaut, \texttt{jorinmäuser.md}, und der Skill verlangte nur Kleinschreibung und keine Leerzeichen.
 
 Man könnte in Schritt 2 eine Zeile ergänzen: erwähnte Figuren aufnehmen, Tiere nicht. Getestet haben wir das nicht. Es war ein einziger Lauf, ein zweiter kann anders ausfallen.
 
@@ -91,17 +93,17 @@ jede die Zeile "KI-Vorschlag". Widersprich keinem Steckbrief.
 
 \zwischen{Der Ausbau zum Plugin}
 
-Stufe 1 reicht, wenn du feste Befehle mit Text dahinter willst, Dateien als Ergebnis erwartest und es dich nicht stört, dass alles in einem Chatfenster läuft. Für Jules Abenteuer ist das vermutlich genug. Weiterlesen lohnt, wenn eines von drei Dingen fehlt.
+Stufe 1 reicht, wenn du feste Befehle willst, Dateien als Ergebnis erwartest und ein Chatfenster dich nicht stört. Für Jules Abenteuer ist das vermutlich genug. Ein Plugin lohnt sich erst, wenn dir eines von drei Dingen fehlt.
 
-Ein Plugin ist ein kleines Programm, das einen Editor um Funktionen erweitert. VS Code nennt es Extension. Es kann Befehle in die Befehlspalette stellen, das Suchfeld für alle Editorbefehle, ohne dass ein Chat offen ist. Es kann eine Figurenliste in der Seitenleiste anzeigen, die der Ordner \texttt{figuren/} speist. Und es kann das Sprachmodell direkt aufrufen, ohne Agentensitzung. Dafür brauchst du Programmcode, und den schreibt der Agent für dich.
+Ein Plugin ist ein kleines Programm, das den Editor um Funktionen erweitert. VS Code nennt es Extension. Es kann erstens Befehle in die Befehlspalette stellen, das Suchfeld für alle Editorbefehle, ohne dass ein Chat offen ist. Es kann zweitens eine Figurenliste in der Seitenleiste zeigen, die der Ordner \texttt{figuren/} speist. Und es kann drittens das Sprachmodell direkt aufrufen, ohne Agentensitzung. Den nötigen Programmcode schreibt der Agent für dich.
 
-Eine Falle steckt in älteren Anleitungen. Viele zeigen die Chat-Participant-Schnittstelle, mit der man dem Chat von VS Code eigene Befehle beibringt. Sie ist veraltet.
+Ältere Anleitungen zeigen oft die Chat-Participant-Schnittstelle, mit der man dem Chat von VS Code eigene Befehle beibringt. Sie ist veraltet.
 
 \zitatde[Dokumentation von VS Code]{Chat participants are deprecated and are not supported in the Copilot harness.}{Chat Participants sind veraltet und werden im Copilot-Harness nicht unterstützt.}
 
-Das Local-Harness, die ältere Betriebsart des VS-Code-Chats, in der sie noch laufen, wird nach GitHub im Februar 2027 entfernt. Gib dem Agenten deshalb vor, nach aktueller Dokumentation zu arbeiten. Nicht alle Seiten sind nachgezogen: Die Seite zur Modellschnittstelle nennt noch Modelle wie gpt-4o.
+Chat Participants laufen nur noch in einer älteren Betriebsart des VS-Code-Chats, dem Local-Harness. Laut GitHub wird diese Betriebsart im Februar 2027 entfernt. Gib dem Agenten deshalb vor, nach aktueller Dokumentation zu arbeiten. Einige Seiten sind noch nicht nachgezogen, die zur Modellschnittstelle nennt etwa noch gpt-4o.
 
-Du brauchst Node.js, eine Umgebung, die JavaScript-Programme ausführt, und Git. Das Gerüst erzeugt das Werkzeug \texttt{yo code}. Mit der Taste F5 öffnet sich ein zweites Fenster, in dem das Plugin läuft. Mit \texttt{vsce package} entsteht eine Datei mit der Endung \texttt{.vsix}. Das ist die Pakethülle für ein Plugin. VS Code installiert sie über „Install from VSIX“ in der Erweiterungsansicht, ohne Marketplace. Für den direkten Modellaufruf braucht das Plugin einen eigenen API-Schlüssel. Laut Preisseite des Herstellers gibt es dafür keine kostenlose Stufe, der Mindestkauf liegt bei fünf US-Dollar.
+Du brauchst Node.js, eine Umgebung, die JavaScript-Programme ausführt, und Git. Das Gerüst erzeugt das Werkzeug \texttt{yo code}. Mit F5 öffnet sich ein zweites Fenster, in dem das Plugin läuft. Mit \texttt{vsce package} entsteht eine Datei mit der Endung \texttt{.vsix}, die Pakethülle des Plugins. VS Code installiert sie über „Install from VSIX“ in der Erweiterungsansicht, ohne Marketplace. Für den direkten Modellaufruf braucht das Plugin einen eigenen API-Schlüssel. Laut Preisseite des Herstellers gibt es dafür keine kostenlose Stufe, der Mindestkauf liegt bei fünf US-Dollar.
 
 \end{multicols}
 \begin{promptkasten}{Der Auftrag an den Agenten für das Plugin}
@@ -130,15 +132,15 @@ Ersetze in automatischen Tests den Modellaufruf durch eine Attrappe.
 \end{promptkasten}
 \begin{multicols}{2}
 
-Das SDK in Schritt 3 ist das fertige Programmpaket des Herstellers für solche Aufrufe. Ein Plugin ist außerdem Programmcode, der nachgezogen werden muss, wenn sich VS Code ändert. Eine Textdatei verlangt das kaum.
+Das SDK in Schritt 3 ist das fertige Programmpaket des Herstellers für solche Aufrufe. Ein Plugin muss außerdem nachgezogen werden, wenn sich VS Code ändert. Eine Textdatei verlangt das kaum.
 
 \zwischen{Was die Forschung sagt}
 
-Eine begutachtete Studie in Science Advances vom Juli 2024 ließ 293 Schreibende kurze Geschichten verfassen, 600 Personen bewerteten sie. Wer fünf Ideen von einer KI bekam, wurde als neuartiger und nützlicher eingestuft. Gleichzeitig gilt:
+Eine begutachtete Studie in Science Advances vom Juli 2024 ließ 293 Schreibende kurze Geschichten verfassen, 600 Personen bewerteten sie. Wer fünf Ideen von einer KI bekam, wurde als neuartiger und nützlicher eingestuft. Gleichzeitig gab es einen Nachteil, den die Autoren so beschreiben.
 
 \zitatde[Doshi und Hauser, Science Advances 2024]{generative AI–enabled stories are more similar to each other than stories by humans alone}{Mit KI entstandene Geschichten ähneln einander stärker als rein menschliche.}
 
-Das gilt nur für Geschichten von acht Sätzen, nur für das Modell GPT-4 und nur für Teilnehmende im Netz, die ihre Anweisungen nicht anpassen konnten. Für \texttt{/ideen} heißt das wohl: Nimm die Vorschläge als Rohstoff und nicht als Ergebnis.
+Beide Befunde stammen aus einem engen Aufbau. Die Geschichten hatten acht Sätze, das Modell war GPT-4, und die Teilnehmenden im Netz konnten ihre Anweisungen nicht anpassen. Für \texttt{/ideen} heißt das wohl: Nimm die Vorschläge als Rohstoff und nicht als Ergebnis.
 
 Eine Studie mit 13 veröffentlichten Autorinnen und Autoren von 2022, ein Vorabdruck ohne erkennbare Begutachtung, fand KI nützlich für Ideen, Details und Weltenbau. Sie tue sich aber schwer, Stil und Stimme einer Autorin zu halten. Das spricht gegen blindes Übernehmen von \texttt{/umformulieren}.
 

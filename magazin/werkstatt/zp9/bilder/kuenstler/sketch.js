@@ -22,31 +22,31 @@ for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
   const x = X0 + c * CELL, y = Y0 + r * CELL;
   const fade = 1 - sm(1300, 1640, y), top = sm(40, 260, y);
   const d = Math.hypot(x - hx, y - hy);
-  if (d < 70) continue;                              // leere Stelle um die Ausnahme
+  if (d < 118) continue;                              // leere Stelle um die Ausnahme
   let ang = Math.PI / 2;                             // alle gleich: senkrecht
   const infl = Math.exp(-Math.pow(d / 330, 2)) ;     // Ordnung beugt sich um die Lücke
   const tang = Math.atan2(y - hy, x - hx) + Math.PI / 2;
   let da = ((tang - ang + Math.PI * 1.5) % Math.PI) - Math.PI / 2;
   ang += da * infl;
   const diag = (c - r) % 13 === 0;
-  const col = diag ? VIOLET : PAPER, al = (diag ? 1 : (infl > 0.1 ? 0.85 : 0.62)) * fade * (0.4 + 0.6 * top);
+  const col = diag ? VIOLET : PAPER, al = (diag ? 1 : (infl > 0.1 ? 0.95 : 0.7)) * fade * (0.4 + 0.6 * top);
   if (al < 0.02) continue;
-  tick(x, y, ang, 30, col, al, diag ? 3 : 2.4);
+  tick(x, y, ang, 34, col, al, diag ? 3.6 : 3);
 }
 // die Ausnahme: orange, gedreht, von Hand gezogen (Strich + kleines Gekritzel)
 function hand(pts, w, col) {
   g.strokeStyle = col; g.lineWidth = w; g.beginPath();
-  pts.forEach((p, i) => { const jx = vn(i * 0.8, 3) * 3, jy = vn(i * 0.8, 7) * 3; i ? g.lineTo(p[0] + jx, p[1] + jy) : g.moveTo(p[0] + jx, p[1] + jy); }); g.stroke();
+  pts.forEach((p, i) => { const jx = vn(i * 0.15, 3) * 5, jy = vn(i * 0.15, 7) * 5; i ? g.lineTo(p[0] + jx, p[1] + jy) : g.moveTo(p[0] + jx, p[1] + jy); }); g.stroke();
 }
 const A = 0.55;                                       // gedreht
 const L = [];
-for (let s = 0; s <= 40; s++) { const t = s / 40; L.push([hx + Math.cos(A) * (t - 0.5) * 120 + vn(t * 4, 1) * 8, hy + Math.sin(A) * (t - 0.5) * 120 + vn(t * 4, 2) * 8]); }
-hand(L, 5.5, ORANGE);
-const L2 = []; for (let s = 0; s <= 40; s++) { const t = s / 40; L2.push([hx + 8 + Math.cos(A + 1.2) * (t - 0.5) * 70, hy - 18 + Math.sin(A + 1.2) * (t - 0.5) * 70]); }
-hand(L2, 3.2, ORANGE);
+for (let s = 0; s <= 40; s++) { const t = s / 40; L.push([hx + Math.cos(A) * (t - 0.5) * 190 + vn(t * 4, 1) * 10, hy + Math.sin(A) * (t - 0.5) * 190 + vn(t * 4, 2) * 10]); }
+hand(L, 9, ORANGE);
+const L2 = []; for (let s = 0; s <= 40; s++) { const t = s / 40; L2.push([hx + 8 + Math.cos(A + 1.2) * (t - 0.5) * 110, hy - 22 + Math.sin(A + 1.2) * (t - 0.5) * 110]); }
+hand(L2, 4.5, ORANGE);
 // Ring der abgelegten Zeichen: wenige gestrichelte Orange-Spuren, die zeigen, dass die Ordnung ihn umkreist
 for (let k = 0; k < 3; k++) {
-  const rr = 108 + k * 22; g.strokeStyle = rgba(ORANGE, 0.5 - k * 0.14); g.lineWidth = 1.8;
+  const rr = 135 + k * 26; g.strokeStyle = rgba(ORANGE, 0.85 - k * 0.22); g.lineWidth = 2.6;
   g.setLineDash([2 + k * 2, 14 + k * 4]); g.beginPath(); g.arc(hx, hy, rr, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
 }
 window.fertig = true;

@@ -12,7 +12,7 @@ function vn(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, y
 function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
 g.fillStyle = BG; g.fillRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
 // RUECKSEITE: ein Plotter hoert auf – Linien duennen nach oben aus und loesen sich in Punkte auf
-const TOP = 1500, BOT = H + 20, N = 118;
+const TOP = 1640, BOT = H + 20, N = 118;
 for (let i = 0; i < N; i++) {
   const t = i / (N - 1);                         // 0 oben, 1 unten
   const y0 = lerp(TOP, BOT, Math.pow(t, 0.8));
@@ -46,7 +46,7 @@ for (let x = -10; x <= ex; x += 4) x < 0 ? g.moveTo(x, oy2(x)) : g.lineTo(x, oy2
 g.fillStyle = BG; g.strokeStyle = ORANGE; g.lineWidth = 2.4; g.beginPath(); g.arc(ex, oy2(ex), 9, 0, 7); g.fill(); g.stroke();
 g.fillStyle = ORANGE; g.beginPath(); g.arc(ex, oy2(ex), 3.2, 0, 7); g.fill();
 // oberer Bereich 55 % bleibt ruhig: weiche Ausblendung
-const fg = g.createLinearGradient(0, 1400, 0, 1700); fg.addColorStop(0, rgba(BG, 1)); fg.addColorStop(1, rgba(BG, 0));
-g.fillStyle = fg; g.fillRect(0, 1400, W, 300);
-g.fillStyle = BG; g.fillRect(0, 0, W, 1400);
+const fg = g.createLinearGradient(0, 1500, 0, 1760); fg.addColorStop(0, rgba(BG, 1)); fg.addColorStop(1, rgba(BG, 0));
+g.fillStyle = fg; g.fillRect(0, 1500, W, 260);
+g.fillStyle = BG; g.fillRect(0, 0, W, 1500);
 window.fertig = true;

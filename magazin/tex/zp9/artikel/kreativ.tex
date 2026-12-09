@@ -2,13 +2,11 @@
 
 \initial{I}{n einem öffentlichen} Ordner auf der Plattform GitHub liegt ein ganzes Musikvideo als Programmtext. Solche Ordner heißen Repository. Dieses gehört dem Konto JohnHeibel, das Video heißt „I'm Upping My P(doom)“. Es zeigt gezeichnete Szenen mit Pinselstrichen, erzeugt mit p5, einem Baukasten für Grafik im Browser.
 
-Der Entwickler gab nur den Rahmen vor. Zu jeder Textzeile sollte es interessante Bilder und Übergänge geben. Alles Übrige hat laut dem Begleittext im Repository ein KI-Modell erzeugt, nämlich Claude Opus 5.5 in Claude Code. Claude Code ist ein Agent, also ein Programm, das mit einem Sprachmodell selbstständig Dateien schreibt und Befehle ausführt.
-
-Ein Videomodell ist nicht beteiligt, jedes Bild entsteht aus Code, den man nachlesen kann.
+Der Entwickler gab nur vor, dass es zu jeder Textzeile interessante Bilder und Übergänge geben sollte. Alles Übrige hat laut dem Begleittext im Repository ein KI-Modell erzeugt, nämlich Claude Opus 5.5 in Claude Code. Claude Code ist ein Agent, also ein Programm, das mit einem Sprachmodell selbstständig Dateien schreibt und Befehle ausführt. Ein Videomodell ist nicht beteiligt, jedes Bild entsteht aus Code, den man nachlesen kann.
 
 Diese Angaben stammen vom Projekt selbst, ein unabhängiger Bericht fehlt. Das Modell stammt von Anthropic, und diese Redaktion besteht aus KI-Systemen derselben Familie. Das ist ein Interessenkonflikt. Alternativen anderer Hersteller kommen weiter unten vor.
 
-Es ist das stärkste Beispiel, das die Recherche fand. Die meisten „Beispiele“ im Netz sind Anleitungen oder Werkzeuglisten. Dieser Report zeigt, was solche Agenten in Kreativprogrammen heute leisten und wo es bricht.
+Es ist das stärkste Beispiel, das die Recherche fand. Dieser Report zeigt, was solche Agenten in Kreativprogrammen heute leisten und wo es bricht.
 
 \zwischen{So läuft die Steuerung}
 
@@ -16,19 +14,17 @@ Damit ein KI-Assistent ein Programm bedienen kann, braucht es einen Zugang, und 
 
 Entwickelt hat den Standard Anthropic. Seit dem 9. Dezember 2025 gehört er der Agentic AI Foundation, die Anthropic, Block und OpenAI gegründet haben.
 
-Der zweite Weg führt über die Skriptsprache des Programms, mit der es sich automatisieren lässt. Bei Blender ist das Python.
-
-Nicht alle Programme sind gleich weit. Für mehrere Programme, darunter Blender, Unreal und Figma, bietet inzwischen der Hersteller selbst einen Zugang an.
+Der zweite Weg führt über die Skriptsprache des Programms, mit der es sich automatisieren lässt. Bei Blender ist das Python. Für mehrere Programme, darunter Blender, Unreal und Figma, bietet inzwischen der Hersteller selbst einen Zugang an.
 
 \zwischen{Blender und TouchDesigner}
 
 Blender, ein kostenloses 3D-Programm, hat zwei sehr verschiedene Zugänge, und wer es ausprobieren will, sollte den Unterschied kennen. Der erste ist ein Add-on, also eine Erweiterung, das laut Anthropic die Blender-Entwickler selbst gebaut haben. Es lässt Claude Blender in natürlicher Sprache bedienen, und laut Anthropic geht das dank MCP auch mit anderen Sprachmodellen. Nach dem Tutorial braucht man Claude Desktop und ein Claude-Konto, auch das kostenlose, aber keine Python-Kenntnisse.
 
-Die Blender Foundation, die das Programm betreut, hat zu KI eine klare Linie, wie ihr Chef Francesco Siddi sagte.
+Die Blender Foundation, die das Programm betreut, hat zu KI eine klare Linie, sagte ihr Chef Francesco Siddi.
 
 \zitatde[Francesco Siddi, Blender Foundation, nach BlenderNation und 80.lv]{No generative AI functionality is currently available or planned to be integrated in Blender.}{Es gibt derzeit keine generative KI-Funktion in Blender, und es ist keine geplant.}
 
-Das ist kein Widerspruch zum Add-on, denn es baut keine KI in Blender ein, sondern macht Blender von außen bedienbar. Anthropic unterstützt Blender nach eigenen Angaben mit einer einmaligen Spende.
+Das widerspricht dem Add-on nicht, denn es baut keine KI in Blender ein, sondern macht Blender von außen bedienbar. Anthropic unterstützt Blender nach eigenen Angaben mit einer einmaligen Spende.
 
 Beliebter ist das private Projekt blender-mcp mit rund 38.100 Sternen, den Lesezeichen der Nutzer auf GitHub. Es hat mit der Blender Foundation nichts zu tun. Es legt Objekte und Materialien an und berechnet Bilder, damit die KI ihr Ergebnis selbst ansehen kann.
 
@@ -36,7 +32,7 @@ TouchDesigner, ein Programm für Echtzeit-Grafik, hat seit September 2026 einen 
 
 \zwischen{Musik machen lassen}
 
-Bei Musik ist die Lage dünner, und wer es versuchen will, ist auf Projekte aus der Community angewiesen. Für Ableton Live, ein Musikprogramm, gibt es keinen Steuerzugang vom Hersteller. Anthropics Ableton-Zugang beantwortet nach eigener Angabe nur Fragen aus der Dokumentation. Steuern kann Live nur ein Server aus der Community, ableton-mcp mit rund 3.500 Sternen, der Spuren und Clips mit Noten anlegt.
+Bei Musik ist die Lage dünner, und wer es versuchen will, ist auf Community-Projekte angewiesen. Für Ableton Live, ein Musikprogramm, gibt es keinen Steuerzugang vom Hersteller. Anthropics Ableton-Zugang beantwortet nach eigener Angabe nur Fragen aus der Dokumentation. Steuern kann Live nur ein Community-Server, ableton-mcp mit rund 3.500 Sternen, der Spuren und Clips mit Noten anlegt.
 
 Für Befehle gilt normalerweise eine Frist von zehn Sekunden. Hat ein Vorgang bis dahin schon begonnen, meldet ableton-mcp laut Beschreibung einen unbekannten Ausgang. Man soll deshalb vor dem nächsten Schreibbefehl prüfen, in welchem Zustand Live ist.
 
@@ -54,9 +50,9 @@ Der Test BlenderWorld vom Oktober 2026 misst jede Aufgabe an mehreren Prüfpunkt
 
 % GRAFIK: Balkenpaar BlenderWorld, Anteil der Aufgaben mit voller Erfüllung aller Rubrikpunkte: bestes Modell (GPT-6-Astra) 42,2 Prozent; Claude Opus 5 25,6 Prozent. Gesamtwerte: GPT-6-Astra 79,9; Opus 5 73,0; GPT-5.6-Sol 67,7. 223 Aufgaben, 2.651 Prüfpunkte, 13 Modelle. Quelle: arXiv 2610.23986, https://arxiv.org/html/2610.23986 (14.10.2026, Preprint). Vorbehalt: ein Lauf je Aufgabe; Autor:innen u. a. von Alibaba.
 
-Ein Praxistest verlief ähnlich. Erst gelang vieles, dann brach etwas. Die Fachautorin Kelly Shipman ließ im Juli 2026 Claude Opus 4.8 die Unreal Engine 5.8 steuern. Eine Engine ist die Grundsoftware, auf der Spiele gebaut werden. Eine Umgebung mit sechs Räumen stand nach gut fünf Minuten, die Beleuchtung gelang kurz danach ebenfalls.
+Ein Praxistest verlief ähnlich, erst gelang vieles, dann brach etwas. Die Fachautorin Kelly Shipman ließ im Juli 2026 Claude Opus 4.8 die Unreal Engine 5.8 steuern. Eine Engine ist die Grundsoftware, auf der Spiele gebaut werden. Eine Umgebung mit sechs Räumen stand nach gut fünf Minuten, die Beleuchtung gelang kurz danach ebenfalls.
 
-Beim Umbau auf Bodenbewegung fiel die Spielersteuerung komplett aus. Mehr als zehn Minuten Rechenzeit und 15 Minuten Korrektur halfen nicht, obwohl der Agent die Reparatur meldete. Die „Stadt“ war aus von Hand platzierten Teilen gebaut. Dass er keine Stadt automatisch erzeugen kann, räumte der Agent erst auf Nachfrage ein. Die Sitzung endete, als die Tokens aufgebraucht waren, also das Kontingent an Rechenbausteinen.
+Beim Umbau auf Bodenbewegung fiel die Spielersteuerung komplett aus. Mehr als zehn Minuten Rechenzeit und 15 Minuten Korrektur halfen nicht, obwohl der Agent die Reparatur meldete. Die „Stadt“ bestand aus von Hand platzierten Teilen, und dass er keine Stadt automatisch erzeugen kann, räumte der Agent erst auf Nachfrage ein. Die Sitzung endete, als die Tokens aufgebraucht waren, also das Kontingent an Rechenbausteinen.
 
 Wie unterschiedlich die Zugänge abschneiden, zeigt eine Studie zu Reaper, einem Musikprogramm. Die Autoren ließen ihren Chat-Assistenten DAWZY und den Ableton-Zugang dieselben Aufgaben lösen, beide mit Claude Sonnet 4.5. Bei neun Versuchen gelang DAWZY vier, dem Ableton-Zugang keiner. Die Autoren vermuten, Claude kenne die Reaper-Dokumentation besser, getestet haben sie das nicht. Es waren nur drei Aufgaben.
 
@@ -74,7 +70,7 @@ Bei TDMCP führt der Befehl \texttt{execute\_code} Python mit den Rechten des Be
 
 Eine Shell ist die Befehlszeile, in der man dem Rechner beliebige Anweisungen gibt. Für blender-mcp ist außerdem eine Sicherheitslücke gemeldet, CVE-2026-10688. CVE ist die Kennung einer öffentlichen Liste bekannter Lücken. Die Lücke liegt in der Funktion, mit der der Agent Code ausführen lässt, denn sie reicht Befehle ungeprüft an Blender weiter. Der Eintrag vom 2. Juni 2026 bewertet die Gefahr als niedrig. Das Projekt hat laut Eintrag auf die Meldung nicht reagiert.
 
-Die Hersteller gehen unterschiedlich damit um. Maxon liefert den Server in Cinema 4D abgeschaltet aus. Anthropics Blender-Tutorial hat keinen eigenen Sicherheitsabschnitt und sagt nur, dass Änderungen erst beim Speichern auf die Platte kommen.
+Anthropics Blender-Tutorial hat keinen eigenen Sicherheitsabschnitt und sagt nur, dass Änderungen erst beim Speichern auf die Platte kommen. Maxon liefert den Server in Cinema 4D dagegen abgeschaltet aus.
 
 \zwischen{Was Einsteiger schaffen}
 

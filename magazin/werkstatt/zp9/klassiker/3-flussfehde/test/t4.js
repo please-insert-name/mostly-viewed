@@ -8,10 +8,10 @@ const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>
 await p.goto(url);await p.waitForTimeout(200);
 await p.evaluate(()=>{F.fast=true;});
 const res=[];
-for(let g=0;g<14;g++){
-  await p.evaluate(s=>{F.seed(s);F.newGame();},900+g);
+for(let g=0;g<1;g++){
+  await p.evaluate(s=>{F.seed(s);F.newGame();},906+g);
   let done=null;
-  for(let i=0;i<500&&!done;i++){
+  for(let i=0;i<4000&&!done;i++){
     const st=await p.evaluate((hit)=>{
       const S=F.S;
       if(S.phase==='player'&&!S.duel){
@@ -33,7 +33,7 @@ for(let g=0;g<14;g++){
     if(st.ph==='over')done={g,rounds:st.round,winner:st.over.house,counts:st.counts};
     await p.waitForTimeout(8);
   }
-  res.push(done||{g,stuck:true});
+  res.push(done||{g,stuck:true,state:await p.evaluate(()=>{const S=F.S;return {ph:S.phase,round:S.round,duel:S.duel&&{ph:S.duel.phase,t:S.duel.t,h:S.duel.human},troops:S.troops,ready:S.ready,owner:S.owner,gold:S.gold}})});
   console.log(JSON.stringify(res[res.length-1]));
 }
 console.log('errs',errs);await b.close();})();

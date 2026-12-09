@@ -12,6 +12,7 @@ Claude Code kennt für eigene Befehle den Skill. Ein Skill ist eine Textdatei mi
 
 Die Datei beginnt mit dem Frontmatter. Das ist ein kurzer Kopf zwischen zwei Zeilen aus drei Strichen, in dem Name und Beschreibung des Befehls stehen. Darunter folgt die Arbeitsanweisung für die KI, in der Fachsprache Prompt. Sie ist gewöhnlicher Text im Format Markdown, das Überschriften und Listen mit einfachen Zeichen auszeichnet. Die Zeile \texttt{disable-model-invocation: true} sorgt dafür, dass Claude den Skill nicht von sich aus startet. Ohne sie darf er es nach der Anleitung selbst tun.
 
+\end{multicols}
 \begin{promptkasten}{Die Datei SKILL.md für /extract-npcs}
 ---
 name: extract-npcs
@@ -43,6 +44,7 @@ vorhanden (zum Beispiel "nur Nebenfiguren"): $ARGUMENTS
    Angaben am Ende und markiere sie mit "(neu)".
 7. Gib zum Schluss eine Liste aus: neu angelegt, ergänzt, unverändert.
 \end{promptkasten}
+\begin{multicols}{2}
 
 Das Platzhalterwort \texttt{\$ARGUMENTS} ersetzt Claude Code beim Aufruf durch alles, was hinter dem Befehl steht. Mit \texttt{/extract-npcs Nebenfiguren} würdest du die Auswahl also eingrenzen.
 
@@ -68,6 +70,7 @@ Wer Git benutzt, ein Programm, das jede Änderung an Dateien festhält, sieht na
 
 Die drei weiteren Befehle sind Skills nach demselben Muster. \texttt{/ideen} schreibt drei Ideen in eine neue Datei. \texttt{/umformulieren} schreibt einen Absatz in einem Ton deiner Wahl neu, ebenfalls in eine neue Datei. \texttt{/weiter} liefert drei kurze Fortsetzungen, jede als „KI-Vorschlag“ gekennzeichnet. Die Vorschläge landen nie im Original. Warum, zeigt der Abschnitt über die Forschung.
 
+\end{multicols}
 \begin{promptkasten}{Drei weitere Befehle in Kurzform}
 /ideen   (neuer Ordner ideen/, Datei ideen/<Datum>.md)
 Lies die Kapitel und die Steckbriefe in figuren/. Schreibe drei Ideen
@@ -84,6 +87,7 @@ Lies die Datei $ARGUMENTS und die Steckbriefe. Schreibe drei
 Fortsetzungen mit je etwa 100 Wörtern in eine neue Datei. Setze über
 jede die Zeile "KI-Vorschlag". Widersprich keinem Steckbrief.
 \end{promptkasten}
+\begin{multicols}{2}
 
 \zwischen{Der Ausbau zum Plugin}
 
@@ -99,6 +103,7 @@ Das Local-Harness, die ältere Betriebsart des VS-Code-Chats, in der sie noch la
 
 Du brauchst Node.js, eine Umgebung, die JavaScript-Programme ausführt, und Git. Das Gerüst erzeugt das Werkzeug \texttt{yo code}. Mit der Taste F5 öffnet sich ein zweites Fenster, in dem das Plugin läuft. Mit \texttt{vsce package} entsteht eine Datei mit der Endung \texttt{.vsix}. Das ist die Pakethülle für ein Plugin. VS Code installiert sie über „Install from VSIX“ in der Erweiterungsansicht, ohne Marketplace. Für den direkten Modellaufruf braucht das Plugin einen eigenen API-Schlüssel. Laut Preisseite des Herstellers gibt es dafür keine kostenlose Stufe, der Mindestkauf liegt bei fünf US-Dollar.
 
+\end{multicols}
 \begin{promptkasten}{Der Auftrag an den Agenten für das Plugin}
 Baue ein VS-Code-Plugin namens "schreibassistent" in TypeScript. Es hilft
 beim Schreiben von Geschichten in einem Ordner mit kapitel/ und figuren/.
@@ -123,6 +128,7 @@ Den API-Schlüssel legst du im Schlüsselspeicher von VS Code ab
 Teste mit einer erfundenen Geschichte von 600 Wörtern mit drei Figuren.
 Ersetze in automatischen Tests den Modellaufruf durch eine Attrappe.
 \end{promptkasten}
+\begin{multicols}{2}
 
 Das SDK in Schritt 3 ist das fertige Programmpaket des Herstellers für solche Aufrufe. Ein Plugin ist außerdem Programmcode, der nachgezogen werden muss, wenn sich VS Code ändert. Eine Textdatei verlangt das kaum.
 

@@ -33,3 +33,13 @@
   \ifdim\dimen0>\dimexpr#1\relax\dimen0=\dimexpr#1\relax\fi
   \ifdim\dimen0>40mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#2}\par\bildunterschrift{#3}\fi}
 \newcommand{\festbild}[3]{\par\vspace{6mm}\noindent\cropbild{\textwidth}{#1}{#2}\par\bildunterschrift{#3}}
+% Füllbild: misst im ersten Lauf die Höhe der Stelle auf der Seite, füllt im nächsten den Rest bis zum Satzspiegelrand
+\makeatletter
+\newcommand{\mvfuss}{23mm}
+\newcommand{\fuellbild}[4][400mm]{\par\nobreak\savepos\write\@auxout{\gdef\string\mvfy@#2{\the\lastypos sp}}\nobreak\vspace{6mm}%
+  \ifcsname mvfy@#2\endcsname
+    \dimen0=\dimexpr\csname mvfy@#2\endcsname-\mvfuss-11mm\relax
+    \ifdim\dimen0>\dimexpr#1\relax\dimen0=\dimexpr#1\relax\fi
+    \ifdim\dimen0>36mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#3}\par\bildunterschrift{#4}\fi
+  \fi}
+\makeatother

@@ -149,4 +149,6 @@ Vor jeder Freigabe, am fertigen PDF, Seite für Seite:
    Stichprobe der Quellenlinks.
 7. Prüfrolle „Miss Marketing“ (`redaktion/pruefer/miss-marketing.md`) hat das
    Heft gesehen, ihr Protokoll liegt unter `pruefung/`.
-8. Leserpanel hat das Heft gesehen.
+8. Prüfrolle „Mr AI-nativ“ (`redaktion/pruefer/mr-ai-nativ.md`) hat die Texte
+   der gesetzten Fassung gelesen, ihr Protokoll liegt unter `pruefung/`.
+9. Leserpanel hat das Heft gesehen.

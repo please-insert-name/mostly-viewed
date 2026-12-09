@@ -43,3 +43,13 @@ Alle sechs Bilder sind Canvas-2D-Programme ohne Bibliotheken, mit festem Zufalls
 - Runden: 2. Schlecht war: erste Fassung dicht und gleichförmig, Orange ging unter; Ringabstand vergrößert, Punkte auf die Interferenzzone beschränkt.
 - Code: 65 Zeilen.
 - Urteil: gelungen.
+
+# Nachbestellung: Schlussbilder (2400 x 1500, ohne Ruhezone)
+Auf Wunsch des Leserpanels konkreter, bildfüllend, kräftige Linien (3 bis 7 Pixel). Je Motiv 2 Runden.
+
+- kreativ2 (ca. 70 Zeilen): Mischpult mit 24 Kanälen; 16 Fader und die obere Drehknopfreihe folgen einer orangen Kurve. Urteil: gelungen.
+- kuenstler2 (ca. 70 Zeilen): Sternrosette links mit Lineal, rechts mit Handschrift; orange Streichung und Neufassung. Erste Fassung hatte ein wirres Orange-Zickzack, ersetzt durch gerade Streichungen. Urteil: brauchbar (Korrektur noch etwas unruhig).
+- schreiben2 (ca. 55 Zeilen): sieben überlappende Karteikarten, eine mit Pfotenspur aus Punkten. Erste Fassung füllte das Blatt nicht, Karten auf 1,4-fach vergrößert. Urteil: gelungen.
+- bildung2 (ca. 50 Zeilen): schraffierter Balken, orange Stück 0,59 % der Länge (13 Pixel), Maßstabsleiste, acht leere gestrichelte Baustellen. Urteil: gelungen (das orange Stück ist maßstäblich bewusst winzig).
+- gespraech2 (ca. 50 Zeilen): Tisch von oben, zwei Stühle, 18 Felder, 7 orange. Urteil: gelungen.
+- klassiker2 (ca. 70 Zeilen): Diskette in Linien, Pixelstrom aus 1700 Quadraten ordnet sich zum Drahtgitter. Stromdichte in Runde 2 erhöht. Urteil: brauchbar bis gelungen (Übergang Strom zu Gitter etwas hart).

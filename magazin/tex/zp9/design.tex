@@ -1,13 +1,14 @@
 % Mostly Viewed -- Ausgabe Zero Point Nine: Designsystem 2 plus Ergaenzungen
 \input{zp5/design}
-\usepackage{fancyvrb}
+\usepackage{fancyvrb}\usepackage{needspace}
+\let\mvzwresetalt\zwischenreset\renewcommand{\zwischenreset}{\mvzwresetalt\foreach \i in {1,...,14}{\expandafter\global\expandafter\let\csname mvbild@\i\endcsname\undefined}}
 % Akzentfarbe der Ausgabe: Signalorange (statt Limette)
 \definecolor{mvlime}{HTML}{FF8A1F}
 % Promptkasten: woertlich gesetzter Prompt oder Dateiinhalt
 \newcommand{\mvpk}{\dimexpr\mvrand+\mvrandsep\relax}
-\newenvironment{promptkasten}[1]{\par\vspace{5mm}\noindent\hspace*{-\mvpk}{\color{mvink}\rule{\dimexpr\linewidth+\mvpk\relax}{1.6pt}}\par\vspace{2.2mm}%
+\newenvironment{promptkasten}[1]{\par\needspace{45mm}\vspace{5mm}\noindent\hspace*{-\mvpk}{\color{mvink}\rule{\dimexpr\linewidth+\mvpk\relax}{1.6pt}}\par\vspace{2.2mm}%
   {\noindent\hspace*{-\mvpk}\fontsize{6.6pt}{9pt}\selectfont\color{mvviolet}\mvlabel{#1}\par}\vspace{1.6mm}%
-  \VerbatimEnvironment\begin{Verbatim}[fontsize=\fontsize{8.8pt}{12.2pt}\selectfont,formatcom=\mvmono\color{mvink},xleftmargin=-\mvpk]}
+  \VerbatimEnvironment\begin{Verbatim}[fontsize=\fontsize{8.8pt}{12.2pt}\selectfont,formatcom=\mvmono\color{mvink},xleftmargin=\dimexpr-\mvpk+4mm\relax,frame=leftline,framerule=2.2pt,framesep=3.2mm,rulecolor=\color{mvlime}]}
   {\end{Verbatim}\vspace{-1mm}\noindent\hspace*{-\mvpk}{\color{mvline}\rule{\dimexpr\linewidth+\mvpk\relax}{0.4pt}}\par\vspace{6mm}}
 \newcommand{\gbranche}[2]{\par\vspace{4mm}\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvink}\rule{\linewidth}{3.2pt}}\par\vspace{3mm}%
@@ -19,8 +20,16 @@
   {\fontsize{12.4pt}{15.4pt}\mvdisplaybold\selectfont „#2“\par}\vspace{2.2mm}%
   \steck{Zielt auf}{#3}\end{minipage}\par\vspace{1.6mm}%
   {\noindent\mvservicetext #4\par}\vspace{8mm plus 2mm minus 1mm}}
-\newcommand{\spielbild}[2]{\par\noindent\hspace*{-\mvpk}\begin{minipage}{\dimexpr\linewidth+\mvpk\relax}\begin{minipage}[b]{0.66\linewidth}\includegraphics[width=\linewidth]{#1}\end{minipage}\hfill\begin{minipage}[b]{0.30\linewidth}{\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2mm}\bildunterschrift{#2}\end{minipage}\end{minipage}\par\vspace{7mm}}
+\newcommand{\spielbild}[2]{\par\noindent\hspace*{-\mvpk}\begin{minipage}{\dimexpr\linewidth+\mvpk\relax}\begin{minipage}[b]{0.66\linewidth}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1.2pt}\fcolorbox{mvink}{mvink}{\includegraphics[width=\dimexpr\linewidth-2.4pt\relax]{#1}}}\end{minipage}\hfill\begin{minipage}[b]{0.30\linewidth}{\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2mm}\bildunterschrift{#2}\end{minipage}\end{minipage}\par\vspace{7mm}}
 \newcommand{\kurz}[3]{\noindent{\color{mvlime}\rule{\textwidth}{2.2pt}}\par\vspace{2.5mm}\noindent{\fontsize{6.6pt}{8.4pt}\selectfont\color{mvrubrik}\mvlabel{Das Wichtigste in drei Sätzen}}\par\vspace{3mm}
   \noindent\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}\raggedright\fontsize{11.2pt}{15.4pt}\mvserifdisplay\selectfont{\mvdisplaybold\color{mvlime}1}\hspace{2mm}#1\par\end{minipage}\hfill
   \begin{minipage}[t]{0.31\textwidth}\vspace{0pt}\raggedright\fontsize{11.2pt}{15.4pt}\mvserifdisplay\selectfont{\mvdisplaybold\color{mvlime}2}\hspace{2mm}#2\par\end{minipage}\hfill
   \begin{minipage}[t]{0.31\textwidth}\vspace{0pt}\raggedright\fontsize{11.2pt}{15.4pt}\mvserifdisplay\selectfont{\mvdisplaybold\color{mvlime}3}\hspace{2mm}#3\par\end{minipage}\par\vspace{9mm}}
+\newsavebox{\mvkb}
+\newcommand{\block}[1]{\par\setbox\mvkb=\vbox{#1\par\vskip0pt}\penalty0\relax\dimen2=\dimexpr\pagegoal-\pagetotal\relax\typeout{BLOCK h=\the\dimexpr\ht\mvkb+\dp\mvkb\relax\space rest=\the\dimen2\space total=\the\pagetotal}
+  \ifdim\dimexpr\ht\mvkb+\dp\mvkb+8mm\relax>\dimen2 \clearpage\else\vspace{6mm}\fi\noindent\box\mvkb\par\penalty0\relax}
+\renewcommand{\restbild}[3][400mm]{\par\vspace{6mm}\penalty0\relax\dimen0=\dimexpr\pagegoal-\pagetotal-38mm\relax
+  \typeout{RESTBILD #2 goal=\the\pagegoal\space total=\the\pagetotal\space rest=\the\dimen0}%
+  \ifdim\dimen0>\dimexpr#1\relax\dimen0=\dimexpr#1\relax\fi
+  \ifdim\dimen0>40mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#2}\par\bildunterschrift{#3}\fi}
+\newcommand{\festbild}[3]{\par\vspace{6mm}\noindent\cropbild{\textwidth}{#1}{#2}\par\bildunterschrift{#3}}

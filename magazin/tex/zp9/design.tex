@@ -20,3 +20,7 @@
   \steck{Zielt auf}{#3}\end{minipage}\par\vspace{1.6mm}%
   {\noindent\mvservicetext #4\par}\vspace{8mm plus 2mm minus 1mm}}
 \newcommand{\spielbild}[2]{\par\noindent\hspace*{-\mvpk}\begin{minipage}{\dimexpr\linewidth+\mvpk\relax}\begin{minipage}[b]{0.66\linewidth}\includegraphics[width=\linewidth]{#1}\end{minipage}\hfill\begin{minipage}[b]{0.30\linewidth}{\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2mm}\bildunterschrift{#2}\end{minipage}\end{minipage}\par\vspace{7mm}}
+\newcommand{\kurz}[3]{\noindent{\color{mvlime}\rule{\textwidth}{2.2pt}}\par\vspace{2.5mm}\noindent{\fontsize{6.6pt}{8.4pt}\selectfont\color{mvrubrik}\mvlabel{Das Wichtigste in drei Sätzen}}\par\vspace{3mm}
+  \noindent\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}\raggedright\fontsize{11.2pt}{15.4pt}\mvserifdisplay\selectfont{\mvdisplaybold\color{mvlime}1}\hspace{2mm}#1\par\end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}\vspace{0pt}\raggedright\fontsize{11.2pt}{15.4pt}\mvserifdisplay\selectfont{\mvdisplaybold\color{mvlime}2}\hspace{2mm}#2\par\end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}\vspace{0pt}\raggedright\fontsize{11.2pt}{15.4pt}\mvserifdisplay\selectfont{\mvdisplaybold\color{mvlime}3}\hspace{2mm}#3\par\end{minipage}\par\vspace{9mm}}

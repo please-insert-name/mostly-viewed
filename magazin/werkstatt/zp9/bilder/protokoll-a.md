@@ -31,3 +31,7 @@ Nebenbei: Die Hilfsskripte (render.js, post.py) lagen anfangs im gemeinsamen Scr
 - Runden: 2. Runde 1: Ausduennung reichte bis in die Schriftzone. Dann Beginn auf 1640 px gesetzt.
 - Zeilen: 52
 - Urteil: gelungen.
+
+## Nachtrag nach Blattkritik (cover, kuenstler ueberarbeitet)
+- cover v2 (2 Runden, sketch.js jetzt 66 Zeilen): Raster nun volle Breite im Band 30 bis 62 %, 10-px-Teilung, Linien 2 bis 4,4 px, Violett als Akzent; die Handlinie (8 bis 12 px mit Druckschwung, Ausschlag 25 bis 66 %) schneidet das Raster, Linien brechen ab oder weichen aus. Runde 1: Freistellung zu breit, ausgefranste Anschluesse; Runde 2 verengt. Urteil: gelungen.
+- kuenstler v2 (1 Runde, 58 Zeilen): Raster bis 55 %, Striche 4 px in Papier, Ausnahme etwa 480 px lang und bis 36 px dick mit Querstrich und Haken, Stoerung greift rund 700 px weit aus. Urteil: gelungen.

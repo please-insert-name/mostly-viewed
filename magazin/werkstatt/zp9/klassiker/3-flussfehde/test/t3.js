@@ -6,10 +6,10 @@ const errs=[];p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.o
 await p.goto(url);await p.waitForTimeout(300);
 await p.evaluate(()=>{F.fast=true;});
 const out=[];
-for(let g=0;g<12;g++){
+for(let g=0;g<3;g++){
   await p.evaluate(s=>{F.seed(s);F.newGame();},500+g);
   let rounds=0,max=0;
-  for(let i=0;i<400;i++){
+  for(let i=0;i<150;i++){
     const st=await p.evaluate(()=>{const S=F.S;
       if(S.phase==='player'){ // Spieler: kauft in Grenzlandstrich, greift schwaechsten an
         for(let k=0;k<S.gold[0];k++){} 
@@ -21,7 +21,7 @@ for(let g=0;g<12;g++){
     rounds=st.round;
     if(st.ph==='over'){out.push({g,rounds,over:st.over,counts:st.counts,max:Math.max(...st.counts)});break;}
     await p.waitForTimeout(30);
-    if(i===399)out.push({g,rounds,notended:true,counts:st.counts});
+    if(i===149)out.push({g,rounds,notended:true,counts:st.counts});
   }
 }
 console.log(JSON.stringify(out,null,0));

@@ -84,7 +84,7 @@
     while (cur) { path.add(cur); cur = prev[cur]; }
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const px = p.x + pad + x * t, py = oy + y * t;
-      if (g[y][x] === 1) { ctx.fillStyle = PAPER; ctx.globalAlpha = 0.5; ctx.fillRect(px + 2, py + 2, t - 4, t - 4); }
+      if (g[y][x] === 1) { ctx.fillStyle = PAPER; ctx.globalAlpha = 0.4; ctx.fillRect(px + 2, py + 2, t - 4, t - 4); }
       else if (path.has(x + ',' + y)) { ctx.fillStyle = ORANGE; ctx.globalAlpha = 0.95; ctx.fillRect(px + t * 0.3, py + t * 0.3, t * 0.4, t * 0.4); }
       else { ctx.fillStyle = GREY; ctx.globalAlpha = 0.5; ctx.fillRect(px + t * 0.43, py + t * 0.43, t * 0.14, t * 0.14); }
     }
@@ -127,10 +127,10 @@
     const cx = p.x + p.w / 2, hz = p.y + p.h * 0.5;
     // Himmel: Sonnenscheibe aus feinen Horizontalen
     ctx.strokeStyle = VIOLET; ctx.lineWidth = 2.4;
-    for (let i = 0; i < 14; i++) { const yy = hz - 18 - i * 11, r = 130; const dy = hz - 18 - yy; if (dy > r) break; const hw = Math.sqrt(r * r - dy * dy); ctx.globalAlpha = 0.85 - i * 0.04; line(cx - 190 - hw * 0.0 - hw, yy, cx - 190 + hw, yy); }
+    for (let i = 0; i < 16; i++) { const yy = hz - 18 - i * 11, r = 150; const dy = hz - 18 - yy; if (dy > r) break; const hw = Math.sqrt(r * r - dy * dy); ctx.globalAlpha = 0.85 - i * 0.04; line(cx - 190 - hw, yy, cx - 190 + hw, yy); }
     // Terrain
     const NZ = 26, NX = 36;
-    const hgt = (x, z) => 38 * Math.sin(x * 0.7 + z * 0.35) * Math.cos(z * 0.5 - x * 0.2) + 22 * Math.sin(x * 1.7 + 1.3) * Math.sin(z * 0.9);
+    const hgt = (x, z) => 70 * Math.sin(x * 0.7 + z * 0.35) * Math.cos(z * 0.5 - x * 0.2) + 40 * Math.sin(x * 1.7 + 1.3) * Math.sin(z * 0.9);
     ctx.lineWidth = 2.2;
     for (let k = NZ; k >= 0; k--) {
       const z = 1 + k * 0.55;           // Tiefe
@@ -139,7 +139,7 @@
       for (let i = 0; i <= NX; i++) {
         const wx = (i - NX / 2) * 0.45 * 1.2;
         const hh = hgt(wx, k * 0.9) * (k < 3 ? 0.5 + k * 0.17 : 1);
-        pts.push([cx + wx * sc * 70, hz + sc * 34 - hh * sc * 0.55 * (1 / 1.0)]);
+        pts.push([cx + wx * sc * 70, hz + sc * 80 - hh * sc * 1.05]);
       }
       // Flaeche darunter dunkel fuellen
       ctx.fillStyle = PANEL; ctx.globalAlpha = 1;
@@ -151,9 +151,9 @@
     // Horizontlinie
     ctx.strokeStyle = GREY; ctx.globalAlpha = 0.6; ctx.lineWidth = 2; line(p.x, hz - 18, p.x + p.w, hz - 18);
     // Flugkoerper (Drahtgitter, Pfeilform), oben rechts
-    const fx = cx + 90, fy = p.y + 120;
+    const fx = cx + 110, fy = p.y + 130;
     const V = { n: [0, 0, 70], l: [-70, 0, -40], r: [70, 0, -40], b: [0, -12, -20], t: [0, 24, -34], tl: [-26, 0, -52], tr: [26, 0, -52] };
-    const prj = ([x, y, z]) => [fx + (x + z * 0.45) * 1.0, fy - (y + z * 0.28) * 1.0];
+    const prj = ([x, y, z]) => [fx + (x + z * 0.45) * 1.7, fy - (y + z * 0.28) * 1.7];
     const E = [['n', 'l'], ['n', 'r'], ['l', 'tl'], ['r', 'tr'], ['tl', 'tr'], ['n', 't'], ['t', 'l'], ['t', 'r'], ['n', 'b'], ['b', 'l'], ['b', 'r'], ['t', 'tl'], ['t', 'tr']];
     ctx.strokeStyle = ORANGE; ctx.lineWidth = 2.8; ctx.globalAlpha = 1;
     ctx.save(); ctx.shadowColor = ORANGE; ctx.shadowBlur = 12;
@@ -172,7 +172,7 @@
     const x0 = p.x + 60, x1 = p.x + p.w - 60;
     // Bahnlinien
     ctx.strokeStyle = PAPER; ctx.lineWidth = 2.2;
-    for (let i = 0; i <= L; i++) { ctx.globalAlpha = 0.5; line(x0 - 24, p.y + pad + i * lh, x1 + 24, p.y + pad + i * lh); }
+    for (let i = 0; i <= L; i++) { ctx.globalAlpha = 0.7; line(x0 - 24, p.y + pad + i * lh, x1 + 24, p.y + pad + i * lh); }
     // Startlinie (violett) und Ziellinie (Schachbrett aus Quadraten)
     ctx.fillStyle = VIOLET; ctx.globalAlpha = 0.9; ctx.fillRect(x0 - 2, p.y + pad, 5, L * lh);
     const q = 12;
@@ -189,7 +189,7 @@
       for (let k = 1; k < 10; k++) { ctx.fillStyle = col; ctx.globalAlpha = 0.7 * (1 - k / 10); ctx.fillRect(rx - k * 16 - 6, cy - 3, 6, 6); }
       ctx.globalAlpha = 1; ctx.fillStyle = col;
       if (i === 3) { ctx.save(); ctx.shadowColor = ORANGE; ctx.shadowBlur = 20; ctx.fillRect(rx - 10, cy - 10, 20, 20); ctx.restore(); }
-      ctx.fillRect(rx - 10, cy - 10, 20, 20);
+      ctx.fillRect(rx - 12, cy - 12, 24, 24);
     }
     ctx.globalAlpha = 1;
   })();

@@ -2,8 +2,9 @@
 
 - Beitrag: /home/user/mostly-viewed/magazin/tex/zp9/artikel/bildung.tex
 - Prüfdatum: 9. Dezember 2026 (alle Abrufe am selben Tag)
-- Geprüfte Stellen: 49 (Tabelle unten). Davon am Original (Primärseite des Urhebers) bestätigt oder widerlegt: 23. Die übrigen gegen Dossier, Belegliste und Zweitquellen.
-- Ergebnis: 3 x A, 13 x B, 33 x C.
+- Geprüfte Stellen: 49 (Tabelle unten). Davon an der Originalseite des Urhebers (Fortune, Crimson, NY Fed, Destatis, BMBFSFJ, KMK, idw, Bundestag hib, Asiae, ERR) gelesen: 31. Die Geldzahlen (Nr. 1 bis 14) liegen nur über Zweitberichte vor. Die übrigen gegen Dossier, Belegliste und Zweitquellen.
+- Ergebnis: 3 x A, 16 x B, 30 x C.
+- Zusatzfund außerhalb der Schwerpunkte: Grafik 3 beschriftet „mindestens wöchentlich“ mit 34,5 Prozent, laut CHE sind das nur die wöchentlich, aber nicht täglich Nutzenden (Nr. 45).
 - Hinweis zur Methode: WebFetch liefert eine maschinelle Zusammenfassung, keinen Volltext. Wörtliche Zitate sind nur dort als wörtlich vermerkt, wo die Zusammenfassung sie ausdrücklich in Anführungszeichen wiedergab.
 - Kernbefund Geld: Die Primärquelle (BMF-Antwort an Misbah Khan, Rheinische Post vom 8.11.2026) war nicht erreichbar. rp-online.de ist für unseren Abruf gesperrt, eine Bundestagsdrucksache oder Pressemitteilung der Abgeordneten oder der Fraktion fand ich nicht (Suchen in Web und nach dip/dserver ohne Treffer). Gelesen habe ich drei Berichte im Volltext-Abruf: news4teachers (9.11.), epd/evangelisch.de (8.11.), dts über finanznachrichten.de (8.11.). Achtung: Alle drei gehen auf dieselbe Rheinische-Post-Meldung zurück und sind keine unabhängigen Bestätigungen. Sie stimmen in Betrag, Stichtag, Zitat und Gründen überein.
 

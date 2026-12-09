@@ -79,12 +79,12 @@
   ctx.globalAlpha = 1;
 
   // orange Verbindungen
-  const NC = 9;
+  const NC = 14;
   const ys = [];
-  for (let i = 0; i < NC; i++) ys.push(TOP + 170 + (BOT - TOP - 340) * (i / (NC - 1)) + R(-25, 25));
+  for (let i = 0; i < NC; i++) ys.push(TOP + 130 + (BOT - TOP - 260) * (i / (NC - 1)) + R(-8, 8));
   const order = ys.map((_, i) => i);
   // einige Paare tauschen (Wechselrede)
-  [[1, 2], [4, 5], [6, 7]].forEach(([a, b]) => { const t = order[a]; order[a] = order[b]; order[b] = t; });
+  [[1, 2], [4, 5], [6, 7], [9, 10], [11, 12]].forEach(([a, b]) => { const t = order[a]; order[a] = order[b]; order[b] = t; });
   ctx.lineCap = 'round';
   ys.forEach((y, i) => {
     // naechstes linkes Zeilenende

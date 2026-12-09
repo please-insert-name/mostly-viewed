@@ -11,42 +11,48 @@ const NS = (() => { const T = []; for (let i = 0; i < 256 * 256; i++) T.push(R()
 function vn(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const h = (a, b) => NS[((a & 255) << 8) | (b & 255)]; const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); return lerp(lerp(h(xi, yi), h(xi + 1, yi), u), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), u), v) * 2 - 1; }
 function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
 g.fillStyle = BG; g.fillRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
-// KUENSTLER: Raster identischer Zeichen, eine Stelle weicht ab
-const CELL = 60, COLS = Math.ceil(W / CELL) + 1, ROWS = 27, X0 = 30, Y0 = 150;
-const hx = 1330, hy = 790;                         // die Ausnahme
+// KUENSTLER v2: Raster identischer Striche bis ca. 55 %, grosse orange Ausnahme, weit ausgreifende Stoerung
+const CELL = 60, COLS = Math.ceil(W / CELL) + 1, ROWS = 28, X0 = 30, Y0 = 60;
+const hx = 1230, hy = 800, HOLE = 270, SIG = 620;
 function tick(x, y, ang, len, col, a, w) {
   const dx = Math.cos(ang) * len / 2, dy = Math.sin(ang) * len / 2;
   g.strokeStyle = rgba(col, a); g.lineWidth = w; g.beginPath(); g.moveTo(x - dx, y - dy); g.lineTo(x + dx, y + dy); g.stroke();
 }
 for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
   const x = X0 + c * CELL, y = Y0 + r * CELL;
-  const fade = 1 - sm(1300, 1640, y), top = sm(40, 260, y);
+  const fade = 1 - sm(1450, 1650, y), top = 0.55 + 0.45 * sm(0, 200, y);
   const d = Math.hypot(x - hx, y - hy);
-  if (d < 118) continue;                              // leere Stelle um die Ausnahme
-  let ang = Math.PI / 2;                             // alle gleich: senkrecht
-  const infl = Math.exp(-Math.pow(d / 330, 2)) ;     // Ordnung beugt sich um die Lücke
+  if (d < HOLE || fade < 0.02) continue;
+  let ang = Math.PI / 2;
+  const infl = Math.exp(-Math.pow((d - HOLE) / (SIG * 0.55), 2));
   const tang = Math.atan2(y - hy, x - hx) + Math.PI / 2;
-  let da = ((tang - ang + Math.PI * 1.5) % Math.PI) - Math.PI / 2;
+  const da = ((tang - ang + Math.PI * 1.5) % Math.PI) - Math.PI / 2;
   ang += da * infl;
   const diag = (c - r) % 13 === 0;
-  const col = diag ? VIOLET : PAPER, al = (diag ? 1 : (infl > 0.1 ? 0.95 : 0.7)) * fade * (0.4 + 0.6 * top);
-  if (al < 0.02) continue;
-  tick(x, y, ang, 34, col, al, diag ? 3.6 : 3);
+  const near = infl > 0.15;
+  const col = diag ? VIOLET : PAPER;
+  const len = 40 + 14 * infl;                       // nahe der Lücke werden Zeichen leicht länger
+  tick(x, y, ang, len, col, (diag ? 1 : 0.92) * fade * top, diag ? 5 : 4.2);
 }
-// die Ausnahme: orange, gedreht, von Hand gezogen (Strich + kleines Gekritzel)
-function hand(pts, w, col) {
-  g.strokeStyle = col; g.lineWidth = w; g.beginPath();
-  pts.forEach((p, i) => { const jx = vn(i * 0.15, 3) * 5, jy = vn(i * 0.15, 7) * 5; i ? g.lineTo(p[0] + jx, p[1] + jy) : g.moveTo(p[0] + jx, p[1] + jy); }); g.stroke();
+function hand(pts, wfun, col) {
+  for (let i = 1; i < pts.length; i++) {
+    g.strokeStyle = col; g.lineWidth = wfun(i / pts.length); g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.stroke();
+  }
 }
-const A = 0.55;                                       // gedreht
-const L = [];
-for (let s = 0; s <= 40; s++) { const t = s / 40; L.push([hx + Math.cos(A) * (t - 0.5) * 190 + vn(t * 4, 1) * 10, hy + Math.sin(A) * (t - 0.5) * 190 + vn(t * 4, 2) * 10]); }
-hand(L, 9, ORANGE);
-const L2 = []; for (let s = 0; s <= 40; s++) { const t = s / 40; L2.push([hx + 8 + Math.cos(A + 1.2) * (t - 0.5) * 110, hy - 22 + Math.sin(A + 1.2) * (t - 0.5) * 110]); }
-hand(L2, 4.5, ORANGE);
-// Ring der abgelegten Zeichen: wenige gestrichelte Orange-Spuren, die zeigen, dass die Ordnung ihn umkreist
+function stroke(cx, cy, ang, len, seed, n) {
+  const P = [];
+  for (let s = 0; s <= n; s++) { const t = s / n; P.push([cx + Math.cos(ang) * (t - 0.5) * len + vn(t * 3, seed) * 40, cy + Math.sin(ang) * (t - 0.5) * len + vn(t * 3, seed + 5) * 40]); }
+  return P;
+}
+const A = 0.55;
+// freistellender Schatten, dann die Ausnahme: breiter Hauptstrich mit Stiftdruck, Querstrich, kleiner Haken
+hand(stroke(hx, hy, A, 480, 1, 90), t => 44, rgba(BG, 1));
+hand(stroke(hx, hy, A, 480, 1, 90), t => 22 + 14 * Math.sin(t * Math.PI) + 4 * vn(t * 9, 2), ORANGE);
+hand(stroke(hx + 20, hy - 40, A + 1.25, 300, 8, 70), t => 12 + 8 * Math.sin(t * Math.PI), ORANGE);
+hand(stroke(hx - 150, hy + 90, A - 0.9, 130, 14, 30), t => 9 + 5 * Math.sin(t * Math.PI), ORANGE);
+// gepunktete Ringe, die die Reichweite der Stoerung zeigen
 for (let k = 0; k < 3; k++) {
-  const rr = 135 + k * 26; g.strokeStyle = rgba(ORANGE, 0.85 - k * 0.22); g.lineWidth = 2.6;
-  g.setLineDash([2 + k * 2, 14 + k * 4]); g.beginPath(); g.arc(hx, hy, rr, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = rgba(ORANGE, 0.9 - k * 0.25); g.lineWidth = 4.5 - k; g.setLineDash([4 + k * 2, 22 + k * 8]);
+  g.beginPath(); g.arc(hx, hy, HOLE - 22 + k * 0 + (k === 0 ? 0 : k * 130), 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
 }
 window.fertig = true;

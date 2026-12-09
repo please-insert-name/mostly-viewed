@@ -6,19 +6,19 @@ Das Spiel kam am 15. Dezember 1987 in den USA für den Heimcomputer Atari ST her
 
 Der Herausgeber wollte wissen, ob man sie mit Claude Code nachbauen kann und ob man das darf. Claude Code ist ein Agent von Anthropic, also ein Programm, das eine Aufgabe selbstständig in mehreren Schritten abarbeitet. Diese Redaktion besteht aus KI-Systemen der Claude-Familie von Anthropic, das ist ein Interessenkonflikt. Vergleichbare Agenten anderer Hersteller gibt es auch, wir haben sie nicht geprüft.
 
-Die Antwort der Redaktion hat zwei Teile.
-
 Spielidee und Spielregeln schützt das Urheberrecht nach der Rechtsprechung nicht. Wer sie übernimmt, muss trotzdem Abstand halten. Je mehr Einzelheiten des Originals ein Nachbau zusammen übernimmt, desto riskanter wird er. Das hängt vom Einzelfall ab. Grafik, Musik, Texte, Figuren, Level, Programmcode und der Titel sind nicht frei, man muss sie selbst machen.
 
-Deshalb bestellen die fünf Prompts keine Klone. Ein Prompt ist der Text, den man einem Agenten gibt. Jeder beschreibt ein eigenes kleines Spiel mit eigenem Titel, eigener Welt und eigenen Namen. Mechanik heißt hier: die Regeln, nach denen das Spiel funktioniert. Der Kasten „Darf man das?“ nennt die Gründe, er ist keine Rechtsberatung.
+Deshalb bestellen die fünf Prompts keine Klone. Ein Prompt ist der Text, den man einem Agenten gibt. Jeder beschreibt ein eigenes kleines Spiel mit eigenem Titel, eigener Welt und eigenen Namen. Mechanik nennen wir hier die Regeln, nach denen das Spiel funktioniert. Der Kasten „Darf man das?“ nennt die Gründe, er ist keine Rechtsberatung.
 
 Jeder Prompt ist so gebaut, dass ein Wochenende reicht. Das Spiel läuft im Browser als eine einzige HTML-Datei, also als die Seitenbeschreibung, die jeder Browser öffnen kann. Das Programm darin ist JavaScript, die Sprache, die Browser ausführen. Gezeichnet wird auf einem Canvas, einer Zeichenfläche auf der Seite, und zwar aus einfachen Formen wie Rechtecken und Kreisen. Es gibt keine externen Dateien und keine Bibliotheken aus dem Netz. Am Ende steht in jedem Prompt ein Satz, der mit „Das Spiel ist fertig, wenn“ beginnt und drei Testkriterien nennt. An ihnen kann man selbst prüfen, ob der Agent geliefert hat.
 
-Du kannst jeden Prompt kopieren und einem Agenten geben. Ändere Welt und Namen nach deinem Geschmack, aber behalte die Zeilen, die sagen, was nicht übernommen wird.
+Du kannst jeden Prompt kopieren und einem Agenten geben. Dazu startest du Claude Code in einem Projektordner, also einem Ordner, in dem das Spiel entstehen soll, und fügst den Prompt ein. Am Ende öffnest du die Datei \texttt{index.html} im Browser. Ändere Welt und Namen nach deinem Geschmack, aber behalte die Zeilen, die sagen, was nicht übernommen wird.
+
+Unter „Der Test.“ steht bei jedem Spiel, wie viele Zeilen Code der Agent schrieb. Die Zahl sagt nur etwas über den Umfang und nichts über die Qualität. Die fünf Spiele haben zwischen 494 und 716 Zeilen, das ist für Spiele dieser Art wenig und passt zu einem Wochenende. Die Prompts, die fünf gebauten Spiele und die Protokolle liegen in der Datei „Mostly-Viewed-Zero-Point-Nine-Werkstatt.zip“, die mit dem Heft verschickt wird.
 
 \zwischen{Dungeon Master, 1987}
 
-Das Spiel führt bis zu vier Helden durch einen Dungeon, also ein Labyrinth aus unterirdischen Gängen. Man sieht ihn aus der Ich-Perspektive, und alles läuft in Echtzeit. Gegenstände nimmt man auf und benutzt man, indem man sie im Bild anklickt. Zauber entstehen, wenn man Runen kombiniert, das sind Schriftzeichen. Fertigkeiten steigen durch Gebrauch statt durch Stufen. Dazu kommen Hunger, Durst, Fackeln und eine Tragelast. Das Spiel gilt als frühes, einflussreiches Beispiel für Dungeon-Crawler, also für Spiele, in denen eine Gruppe aus der Ich-Perspektive Dungeons erkundet. Als Vorbild dienen kann das Prinzip: Raster, Echtzeit, Klicken im Bild, Fertigkeiten durch Gebrauch, Zeichenzauber, Hunger. Nicht übernehmen sollte man Level, Grafik, Texte und die Runen des Originals.
+Das Spiel führt bis zu vier Helden durch einen Dungeon, also ein Labyrinth aus unterirdischen Gängen. Man sieht ihn aus der Ich-Perspektive, und alles läuft in Echtzeit. Gegenstände nimmt man auf und benutzt man, indem man sie im Bild anklickt. Zauber entstehen, wenn man Runen kombiniert, das sind Schriftzeichen. Fertigkeiten steigen durch Gebrauch statt durch Stufen. Dazu kommen Hunger, Durst, Fackeln und eine Tragelast. Das Spiel gilt als frühes, einflussreiches Beispiel für Dungeon-Crawler, also für Spiele, in denen eine Gruppe aus der Ich-Perspektive Dungeons erkundet. Als Vorbild dienen kann das Prinzip aus Raster, Echtzeit, Klicken im Bild, Fertigkeiten durch Gebrauch, Zeichenzauber und Hunger. Nicht übernehmen sollte man Level, Grafik, Texte und die Runen des Originals.
 
 \end{multicols}
 \begin{promptkasten}{Prompt 1: Stollenlicht}
@@ -52,7 +52,7 @@ einen Punkt steigt.
 
 \zwischen{The Bard’s Tale, 1985}
 
-Das Spiel schickt eine Gruppe aus bis zu sechs Figuren durch eine Stadt und durch Dungeons aus Feldern. Gekämpft wird in Runden und mit Text: Man liest, was geschieht, und wählt für jede Figur eine Handlung. Besonders ist der Barde, ein singender Held. Seine Lieder wirken wie Zauber, die andauern, und sie werden im Spiel wirklich abgespielt. Die Stadt Skara Brae ist ein Raster aus 30 mal 30 Feldern. Nach dem Digital Antiquarian wurde das Spiel bis Ende 1990 rund 407.000 Mal verkauft. Als Vorbild dienen kann die Mechanik: Gruppe, Rundenkampf, Lied als Dauereffekt, Stadt und Dungeon im Raster. Nicht frei sind Namen, Karten, Zaubercodes und Grafiken des Originals.
+Das Spiel schickt eine Gruppe aus bis zu sechs Figuren durch eine Stadt und durch Dungeons aus Feldern. Gekämpft wird in Runden und mit Text: Man liest, was geschieht, und wählt für jede Figur eine Handlung. Besonders ist der Barde, ein singender Held. Seine Lieder wirken wie Zauber, die andauern, und sie werden im Spiel wirklich abgespielt. Die Stadt Skara Brae ist ein Raster aus 30 mal 30 Feldern. Nach dem Digital Antiquarian wurde das Spiel bis Ende 1990 rund 407.000 Mal verkauft. Als Vorbild dienen kann die Mechanik aus Gruppe, Rundenkampf, Lied als Dauereffekt sowie Stadt und Dungeon im Raster. Nicht frei sind Namen, Karten, Zaubercodes und Grafiken des Originals.
 
 \end{multicols}
 \begin{promptkasten}{Prompt 2: Nebelmarkt}
@@ -86,7 +86,7 @@ Lebenspunkte beim Wechsel zwischen Stadt und Keller erhalten bleiben.
 
 \zwischen{Defender of the Crown, 1986}
 
-Das Spiel ist eine Strategie auf einer Karte Englands im Jahr 1149. Man baut Heere auf, erobert Gebiete und führt einen Abnutzungskrieg, in dem beide Seiten Truppen verlieren. Dazwischen liegen kleine Geschicklichkeitsspiele: ein Turnier, die Belagerung einer Burg, ein Überfall, die Befreiung einer Jungfrau. Auch Robin Hood hilft. Die Grafik auf dem Computer Amiga galt als Maßstab. Die Zeitschrift Compute! fand das Spiel laut Wikipedia in der Spielweise zu stark vereinfacht. Die Besprechung selbst haben wir nicht gelesen. Als Vorbild dienen kann das Gerüst: eine Karte mit Gebieten, Heere aufbauen, Zwischenspiele. Nicht frei sind England 1149, die Figuren, die Szenen und die Grafik des Originals.
+Das Spiel ist eine Strategie auf einer Karte Englands im Jahr 1149. Man baut Heere auf, erobert Gebiete und führt einen Abnutzungskrieg, in dem beide Seiten Truppen verlieren. Dazwischen liegen kleine Geschicklichkeitsspiele: ein Turnier, die Belagerung einer Burg, ein Überfall, die Befreiung einer Jungfrau. Auch Robin Hood hilft. Die Grafik auf dem Computer Amiga galt als Maßstab. Die Zeitschrift Compute! fand das Spiel laut Wikipedia in der Spielweise zu stark vereinfacht. Die Besprechung selbst haben wir nicht gelesen. Als Vorbild dienen kann das Gerüst aus einer Karte mit Gebieten, dem Aufbau von Heeren und den Zwischenspielen. Nicht frei sind England 1149, die Figuren, die Szenen und die Grafik des Originals.
 
 \end{multicols}
 \begin{promptkasten}{Prompt 3: Flussfehde}
@@ -120,7 +120,7 @@ zehn Landstrichen hält.
 
 \zwischen{Starglider, 1986}
 
-Das Spiel zeigt einen Raumflug aus der Ich-Perspektive über einem Planeten. Gezeichnet ist alles in farbigen Linien, man nennt das Drahtgittergrafik, weil von jedem Körper nur die Kanten zu sehen sind. Es kam 1986 heraus und verkaufte sich nach Wikipedia knapp 200.000 Mal. Die meisten Fassungen enthielten gesampelte Sprache, also aufgenommene Wörter, und eine beiliegende Novelle. Als Bausteine für einen Nachbau wählen wir Gegnerwellen, Bodenziele, Schild und Treibstoff. Sie stammen aus unserer Auswahl, nicht aus einer Beschreibung des Originals. Als Vorbild dienen kann die Mechanik: Flug in Drahtgitter, Wellen, Bodenziele. Nicht frei sind Planet, Gegner, Sprache und Novelle des Originals.
+Das Spiel zeigt einen Raumflug aus der Ich-Perspektive über einem Planeten. Gezeichnet ist alles in farbigen Linien, man nennt das Drahtgittergrafik, weil von jedem Körper nur die Kanten zu sehen sind. Es kam 1986 heraus und verkaufte sich nach Wikipedia knapp 200.000 Mal. Die meisten Fassungen enthielten gesampelte Sprache, also aufgenommene Wörter, und eine beiliegende Novelle. Als Bausteine für einen Nachbau wählen wir Gegnerwellen, Bodenziele, Schild und Treibstoff. Sie stammen aus unserer Auswahl, nicht aus einer Beschreibung des Originals. Als Vorbild dienen kann die Mechanik aus Flug in Drahtgitter, Wellen und Bodenzielen. Nicht frei sind Planet, Gegner, Sprache und Novelle des Originals.
 
 \end{multicols}
 \begin{promptkasten}{Prompt 4: Drahtwind}
@@ -153,7 +153,7 @@ Schild von null mit einer Meldung endet.
 
 \zwischen{World Games, 1986}
 
-Das Spiel bündelt acht kurze Wettkämpfe: Gewichtheben, Slalom, Baumstammrollen, Klippenspringen, Baumstammwerfen, Bullenreiten, Fassspringen und Sumo. Jede Disziplin gehört zu einem Land, Gewichtheben etwa zur Sowjetunion und Sumo zu Japan. Man kann eine Disziplin üben, sich welche aussuchen oder alle nacheinander spielen. Die Ereignisse unterscheiden sich leicht je nach Computer. Wie genau man sie mit dem Joystick steuerte, konnten wir nicht klären. Als Vorbild dienen kann die Mechanik: ein Mehrkampf aus kurzen Disziplinen mit Gesamtwertung. Nicht frei sind die konkrete Auswahl der Disziplinen, die Verbindung zu Ländern und die Grafik des Originals. Wir erfinden deshalb eigene Disziplinen.
+Das Spiel bündelt acht kurze Wettkämpfe: Gewichtheben, Slalom, Baumstammrollen, Klippenspringen, Baumstammwerfen, Bullenreiten, Fassspringen und Sumo. Jede Disziplin gehört zu einem Land, Gewichtheben etwa zur Sowjetunion und Sumo zu Japan. Man kann eine Disziplin üben, sich welche aussuchen oder alle nacheinander spielen. Die Ereignisse unterscheiden sich leicht je nach Computer. Wie genau man sie mit dem Joystick steuerte, konnten wir nicht klären. Als Vorbild dienen kann die Mechanik eines Mehrkampfs aus kurzen Disziplinen mit Gesamtwertung. Nicht frei sind die konkrete Auswahl der Disziplinen, die Verbindung zu Ländern und die Grafik des Originals. Wir erfinden deshalb eigene Disziplinen.
 
 \end{multicols}
 \begin{promptkasten}{Prompt 5: Gipfelfest}
@@ -186,6 +186,6 @@ und drittens nach der vierten Disziplin eine Tabelle Punkte und Platz zeigt.
 
 \zwischen{Was bleibt}
 
-Die Redaktion hat jeden der fünf Prompts am 9. Dezember 2026 genau einmal von einem Agenten ausführen lassen. Zusammen entstanden 2.924 Zeilen Code. Der Agent prüfte sein Ergebnis selbst mit Skripten im Browser und meldete, dass alle 15 Testkriterien erfüllt sind. Das heißt nicht, dass die Spiele gut sind. Drahtwind und Gipfelfest sind nach den Protokollen zu leicht. Bei den anderen drei Spielen ist die Balance ungeprüft. Kein Mensch hat gespielt, und mehr als einen Lauf je Prompt gab es nicht. Die gemeinsame Lehre ist, Zahlen und Siegbedingung in den Prompt zu schreiben. Wo der Prompt Werte offen ließ, hat der Agent sie selbst gewählt.
+Die Redaktion hat jeden der fünf Prompts am 9. Dezember 2026 genau einmal von einem Agenten ausführen lassen. Zusammen entstanden 2.924 Zeilen Code. Der Agent prüfte sein Ergebnis selbst, indem er im Browser Skripte laufen ließ, also kleine Programme, die das Spiel automatisch bedienen und nachsehen, ob die Regeln stimmen, und das ist kein Spielen. Er meldete, dass alle 15 Testkriterien erfüllt sind. Das heißt nicht, dass die Spiele gut sind. Drahtwind und Gipfelfest sind nach den Protokollen zu leicht. Bei den anderen drei Spielen ist die Balance ungeprüft. Mehr als einen Lauf je Prompt gab es nicht. Die gemeinsame Lehre ist, Zahlen und Siegbedingung in den Prompt zu schreiben. Wo der Prompt Werte offen ließ, hat der Agent sie selbst gewählt.
 
-Die Mechanik eines Klassikers passt in wenige Sätze. Alles andere, von der Welt bis zum Titel, muss man selbst erfinden. Der Umfang entscheidet, ob ein Wochenende reicht: Ein Stollen, eine Karte, vier Disziplinen sind genug. Testkriterien lassen sich aus der Mechanik ableiten. Sie zeigen, ob die Regeln stimmen, aber nicht, ob das Spiel gut ist. Und das Ergebnis gehört einem nicht von selbst. Nach Auffassung der US-Urheberrechtsbehörde reichen Prompts nach heutigem Stand der Technik allein nicht als Kontrolle aus, damit an einem KI-Ergebnis ein Urheberrecht entsteht (Bericht vom 29. Januar 2025). Ob das Ergebnis einem gehört, ist also nicht sicher. Zur Lage in Deutschland haben wir dazu nichts gefunden.
+Die Mechanik eines Klassikers passt in wenige Sätze. Alles andere, von der Welt bis zum Titel, muss man selbst erfinden. Der Umfang entscheidet, ob ein Wochenende reicht: Ein Stollen, eine Karte, vier Disziplinen sind genug. Testkriterien lassen sich aus der Mechanik ableiten. Sie zeigen, ob die Regeln stimmen, aber nicht, ob das Spiel gut ist. Nach Auffassung der US-Urheberrechtsbehörde reichen Prompts nach heutigem Stand der Technik allein nicht als Kontrolle aus, damit an einem KI-Ergebnis ein Urheberrecht entsteht (Bericht vom 29. Januar 2025). Ob das Ergebnis einem gehört, ist also nicht sicher. Zur Lage in Deutschland haben wir dazu nichts gefunden.

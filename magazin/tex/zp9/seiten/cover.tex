@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------- Cover
+\thispagestyle{empty}\pagecolor{mvink}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0,anchor=center] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover.jpg}};
+  \fill[mvink,path fading=north,opacity=0.98] ($(current page.south west)+(0,44mm)$) rectangle ($(current page.south east)+(0,70mm)$);
+  \fill[mvink] (current page.south west) rectangle ($(current page.south east)+(0,44.2mm)$);
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(13mm,-11mm)$)
+    {\fontsize{6.9pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Magazin für digitale Kultur}};
+  \node[anchor=north east,inner sep=0] at ($(current page.north east)+(-13mm,-11mm)$)
+    {\fontsize{6.9pt}{9pt}\selectfont\color{mvpaper}\mvlabel{Ausgabe Zero Point Nine · Dezember 2026}};
+  \draw[mvpaper,line width=0.5pt] ($(current page.north west)+(13mm,-16mm)$) -- ($(current page.north east)+(-13mm,-16mm)$);
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(11.2mm,-19.5mm)$)
+    {\fontsize{118pt}{100pt}\mvdisplay\selectfont\color{mvpaper}MOSTLY};
+  \node[anchor=north west,inner sep=0] at ($(current page.north west)+(12mm,-52mm)$)
+    {\fontsize{122pt}{100pt}\mvserifdisplay\bfseries\itshape\selectfont\color{mvlime}Viewed};
+  \node[circle,fill=mvviolet,minimum size=38mm,inner sep=0,rotate=-9,align=center] at ($(current page.north east)+(-36mm,-112mm)$)
+    {\parbox{33mm}{\centering\color{mvpaper}{\fontsize{6.8pt}{8pt}\selectfont\mvlabel{Schwerpunkt}}\\[0.8mm]
+     {\fontsize{15pt}{14.4pt}\mvdisplay\selectfont KI und\\ Software}}};
+  \node[anchor=south west,inner sep=0] at ($(current page.south west)+(13mm,51mm)$) {%
+    \begin{minipage}{120mm}\raggedright\setlength{\parindent}{0pt}%
+    {\setlength{\fboxsep}{1.6mm}\colorbox{mvlime}{\fontsize{7pt}{7pt}\selectfont\color{mvink}\mvlabel{Titel · Essay}}}\par\vspace{3.5mm}%
+    {\fontsize{57pt}{52pt}\mvdisplay\selectfont\color{mvpaper}Bin ich\\ noch\\ Künstler?\par}\vspace{4mm}%
+    {\fontsize{14.5pt}{18.6pt}\mvserifdisplay\itshape\selectfont\color{mvpaper}Der Agent baut, du gibst ab. Was dann noch deins ist.\par}%
+    \end{minipage}};
+  \draw[mvpaper,line width=0.5pt] ($(current page.south west)+(13mm,45mm)$) -- ($(current page.south east)+(-13mm,45mm)$);
+  \node[anchor=north west,inner sep=0] at ($(current page.south west)+(13mm,40.5mm)$) {%
+    \begin{minipage}[t]{184mm}\setlength{\parindent}{0pt}\color{mvpaper}%
+    \newcommand{\teaser}[3]{\begin{minipage}[t]{41.5mm}\raggedright
+      {\fontsize{6.8pt}{8.6pt}\selectfont\color{mvlime}\mvlabel{#1}}\par\vspace{2mm}%
+      {\fontsize{14.5pt}{15.4pt}\mvdisplaybold\selectfont #2\par}\vspace{1.8mm}%
+      {\fontsize{9.6pt}{12.8pt}\sffamily\selectfont #3\par}\end{minipage}}%
+    \teaser{Report}{Regler in fremder Hand}{KI-Agenten in Blender, TouchDesigner, Ableton}\hfill
+    \teaser{Anleitung}{/extract-npcs}{Der eigene Schreibassistent, mit Testlauf}\hfill
+    \teaser{Report}{7,2 von 1.220 Millionen}{Wo das Bildungsgeld bleibt}\hfill
+    \teaser{Werkbank}{Fünf Klassiker, fünf Prompts}{Nachbauen, ohne zu kopieren}
+    \end{minipage}};
+\end{tikzpicture}
+\null\clearpage

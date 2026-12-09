@@ -1,0 +1,80 @@
+% Mostly Viewed -- Ausgabe Zero Point Nine (Dezember 2026), Schwerpunkt KI und Software
+\documentclass{mostlyviewed}
+\graphicspath{{../bilder/zp9/}{../bilder/}{/tmp/claude-0/-home-user-mostly-viewed/d0fe0885-228d-5787-a5cf-b77a50939842/scratchpad/platz/}}
+\renewcommand{\mvissue}{Ausgabe Zero Point Nine}
+\hypersetup{pdftitle={Mostly Viewed – Ausgabe Zero Point Nine},pdfauthor={Mostly Viewed},pdfsubject={Schwerpunkt: KI und Software}}
+\input{zp9/design}
+\newcommand{\mvtextzeile}{Text: KI-Redaktion Mostly Viewed · Bild: als Programm geschrieben, siehe Werkstatt}
+\begin{document}
+\input{zp9/seiten/cover}
+\input{zp9/seiten/editorial}
+\input{zp9/seiten/inhalt}
+
+% ============================================================ Report Kreativ
+\clearpage\rubrik{Report · Kreativprogramme}{mvlime}\ziel{kreativ}
+\aufmacher{kreativ.jpg}{Report · Kreativprogramme steuern}{Wenn die KI die Regler bedient}{Ein Musikvideo entstand aus Programmtext, ein Unreal-Test scheiterte an der Steuerung. Was KI-Agenten in Blender, TouchDesigner und Ableton heute leisten, wo sie versagen und was Einsteiger wagen können.}{\mvtextzeile}
+\hell\rubrik{Report · Kreativprogramme}{mvviolet}
+\zwischenreset
+\input{zp9/seiten/kreativ-rand}
+\begin{fliess}
+\input{zp9/artikel/kreativ}
+\end{fliess}
+\input{zp9/seiten/kreativ-werkzeuge}
+
+% ============================================================ Essay
+\clearpage\rubrik{Essay}{mvlime}\ziel{kuenstler}
+\aufmacher{kuenstler.jpg}{Titel · Essay}{Bin ich noch Künstler?}{Ein Agent baut das Bild, die Studentin gibt es ab. Was bleibt dann als eigener Anteil, wie zeigt man ihn, und was sollten Kunst- und Medienhochschulen dafür lehren?}{\mvtextzeile}
+\hell\rubrik{Titel · Essay}{mvviolet}
+\zwischenreset
+\begin{fliess}
+\input{zp9/artikel/kuenstler}
+\end{fliess}
+\input{zp9/seiten/interview}
+\input{zp9/seiten/zahlen}
+
+% ============================================================ Anleitung
+\clearpage\rubrik{Anleitung}{mvlime}\ziel{schreiben}
+\aufmacher{schreiben.jpg}{Anleitung · Selbst gebaut}{Der eigene Schreib\-assistent}{Ein Befehl wie /extract-npcs zieht die Figuren aus deiner Geschichte und legt Steckbriefe an. Die Anleitung zeigt zwei Wege: eine Textdatei oder ein eigenes Plugin für VS Code. Mit Testlauf.}{\mvtextzeile}
+\hell\rubrik{Anleitung · Schreibassistent}{mvviolet}
+\zwischenreset
+\begin{fliess}
+\input{zp9/artikel/schreibassistent}
+\end{fliess}
+
+% ============================================================ Bildung
+\clearpage\rubrik{Report · Bildung}{mvlime}\ziel{bildung}
+\aufmacher{bildung.jpg}{Report · Bildung}{Zwei Sätze, geprüft}{Für Bildung, Betreuung und Wissenschaft waren 1,22 Milliarden Euro vorgesehen, bis Ende Oktober waren 7,2 Millionen ausgezahlt. Und raten US-Tech-Größen wirklich zum Studienabbruch? Wir prüfen zwei oft gehörte Sätze.}{\mvtextzeile}
+\hell\rubrik{Report · Bildung}{mvviolet}
+\zwischenreset
+\input{zp9/seiten/bildung-rand}
+\begin{fliess}
+\input{zp9/artikel/bildung}
+\end{fliess}
+
+% ============================================================ Gespraech
+\clearpage\rubrik{Service · Bewerbung}{mvlime}\ziel{gespraech}
+\aufmacher{gespraech.jpg}{Service · Bewerbung}{KI im Vorstellungs\-gespräch}{Eine Firma erwartet KI im Gespräch und bewertet den Umgang damit, andere verbieten sie. Was Arbeitgeber erwarten, und 18 mögliche Fragen mit Musterantworten für sechs Branchen.}{\mvtextzeile}
+\hell\rubrik{Service · Bewerbung}{mvviolet}
+\zwischenreset
+\begin{fliess}
+\input{zp9/artikel/gespraech}
+\end{fliess}
+\clearpage
+\begin{multicols}{2}
+\input{zp9/artikel/gespraech-fragen}
+\end{multicols}
+
+% ============================================================ Klassiker
+\clearpage\rubrik{Werkbank · Klassiker}{mvlime}\ziel{klassiker}
+\aufmacher{klassiker.jpg}{Werkbank · Selbst gebaut}{Fünf Klassiker, fünf Prompts}{Fünf Prompts für Claude Code bauen eigene kleine Spiele im Geist von fünf Klassikern aus den 1980ern. Wir haben sie laufen lassen. Spielidee und Mechanik sind frei, Grafik, Musik, Texte, Code und Titel nicht.}{\mvtextzeile}
+\hell\rubrik{Werkbank · Klassiker}{mvviolet}
+\zwischenreset
+\begin{fliess}
+\input{zp9/artikel/klassiker}
+\end{fliess}
+\input{zp9/artikel/klassiker-recht}
+
+\input{zp9/seiten/werkstatt}
+\input{zp9/seiten/impressum}
+\input{zp9/seiten/rueckseite}
+\end{document}

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flussfehde</title>
+<style>
+html,body{margin:0;height:100%;background:#16232a;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,160vh);height:auto;aspect-ratio:1280/800;background:#274a57}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="800"></canvas>
+<script>
+(function(){
+'use strict';
+// ---------- Grundwerte ----------
+const W=1280,HT=800,MX=20,MY=80,MW=880,MH=700,CS=2,GW=MW/CS,GH=MH/CS;
+const dpr=Math.min(2,window.devicePixelRatio||1);
+const cv=document.getElementById('c');
+cv.width=W*dpr;cv.height=HT*dpr;
+const ctx=cv.getContext('2d');
+let rs=null;
+function rnd(){if(rs===null)return Math.random();rs=(Math.imul(rs,1664525)+1013904223)>>>0;return rs/4294967296;}
+const F=window.F={fast:false,seed(n){rs=n>>>0;}};
+
+const HOUSES=[
+ {name:'Salweide',color:'#2e9d8c',dark:'#145a50',human:true},
+ {name:'Erlenstein',color:'#c4553f',dark:'#6e241a'},
+ {name:'Kiebitz',color:'#d6a935',dark:'#7a5c0f'},
+ {name:'Rotfurt',color:'#8f66bd',dark:'#482a6b'},
+ {name:'Aschenbach',color:'#8892a0',dark:'#3d4552'}
+];
+const NAMES=['Nebelmoor','Kiesbank','Erlenhain','Schilfwerder','Mühlenfurt','Hohlwiese','Quellgrund','Dornfeld','Rohrdamm','Wehrbruch'];
+const SEEDS=[[120,150],[340,120],[570,150],[790,160],[200,370],[440,360],[700,380],[160,610],[430,600],[700,620]];
+const N=10, WIN_AT=6;
+
+// ---------- Karte erzeugen (Flächen aus verzerrten Voronoi-Zellen) ----------
+const idmap=new Int8Array(GW*GH).fill(-1);
+for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
+  const x=i*CS+1,y=j*CS+1;
+  const nx=(x-MW/2)/(MW/2),ny=(y-MH/2)/(MH/2);
+  const a=Math.atan2(ny,nx);
+  const th=1+0.07*Math.sin(5*a)+0.04*Math.sin(9*a+1);
+  if(Math.pow(Math.abs(nx),4)+Math.pow(Math.abs(ny),4)>th)continue;
+  const wx=x+22*Math.sin(y*0.021+1.3)+12*Math.sin(y*0.05);
+  const wy=y+22*Math.sin(x*0.019)+12*Math.sin(x*0.047+2);
+  let best=0,bd=1e12;
+  for(let k=0;k<N;k++){const dx=wx-SEEDS[k][0],dy=wy-SEEDS[k][1],d=dx*dx+dy*dy;if(d<bd){bd=d;best=k;}}
+  idmap[j*GW+i]=best;
+}
+const REG=[];for(let k=0;k<N;k++)REG.push({id:k,name:NAMES[k],cx:0,cy:0,n:0,nb:new Set(),edges:[],tufts:[]});
+for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
+  const r=idmap[j*GW+i];if(r<0)continue;
+  const g=REG[r];g.cx+=i*CS+1;g.cy+=j*CS+1;g.n++;
+  const sides=[[1,0,1],[-1,0,0],[0,1,3],[0,-1,2]];
+  for(const [dx,dy,code] of sides){
+    const ii=i+dx,jj=j+dy;
+    const o=(ii<0||jj<0||ii>=GW||jj>=GH)?-1:idmap[jj*GW+ii];
+    if(o!==r){g.edges.push(i*CS,j*CS,code);if(o>=0){g.nb.add(o);REG[o].nb.add(r);}}
+  }
+}
+for(const g of REG){g.cx/=g.n;g.cy/=g.n;}
+(function(){ // Dekor: Schilfbüschel, deterministisch
+  let s=12345;const r=()=>{s=(Math.imul(s,1103515245)+12345)>>>0;return s/4294967296;};
+  for(const g of REG){let c=0,tries=0;while(c<26&&tries<4000){tries++;const i=Math.floor(r()*GW),j=Math.floor(r()*GH);if(idmap[j*GW+i]===g.id){g.tufts.push(i*CS,j*CS,r());c++;}}}
+})();
+function adjacent(a,b){return a!==b&&REG[a].nb.has(b);}
+
+// ---------- Zustand ----------
+const S=F.S={phase:'title',round:0,owner:[],troops:[],ready:[],gold:[0,0,0,0,0],sel:null,hover:null,hoverBtn:null,
+  mode:'all',msg:'',log:[],events:[],duel:null,actor:0,over:null,dirty:true,mouse:[0,0]};
+function logf(t,h){S.log.push({t,h:h===undefined?-1:h});if(S.log.length>60)S.log.shift();}
+function count(h){let c=0;for(let i=0;i<N;i++)if(S.owner[i]===h)c++;return c;}
+function troopsOf(h){let c=0;for(let i=0;i<N;i++)if(S.owner[i]===h)c+=S.troops[i];return c;}
+function alive(h){return count(h)>0;}
+function later(fn,ms){setTimeout(fn,F.fast?0:ms);}
+
+function newGame(){
+  const ids=[...Array(N).keys()];
+  for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+  S.owner=Array(N).fill(0);S.troops=Array(N).fill(1);S.ready=Array(N).fill(1);
+  ids.forEach((r,i)=>{S.owner[r]=i%5;});
+  S.gold=[0,0,0,0,0];S.round=0;S.log=[];S.events=[];S.duel=null;S.over=null;S.sel=null;S.mode='all';
+  logf('Das Flusstal Brachwasser wird aufgeteilt.');
+  startRound();
+}
+function startRound(){
+  S.round++;S.events=[];
+  for(let h=0;h<5;h++)if(alive(h))S.gold[h]+=count(h);
+  for(let i=0;i<N;i++)S.ready[i]=S.troops[i];
+  S.phase='player';S.actor=0;S.sel=null;S.dirty=true;
+  S.msg='Runde '+S.round+': Dein Zug. Kaufe Trupps, wähle einen Landstrich, ziehe in einen Nachbarn.';
+  logf('Runde '+S.round+': Einnahmen eingetroffen.');
+}
+
+// ---------- Regeln ----------
+function moveTroops(from,to,n){ // einziger Weg, Trupps zu bewegen
+  if(!adjacent(from,to))return false;
+  if(n<1||n>S.ready[from])return false;
+  if(S.owner[from]!==S.owner[to])return false;
+  S.troops[from]-=n;S.ready[from]-=n;S.troops[to]+=n;S.dirty=true;return true;
+}
+function zoneHit(pos,z){return pos>=z.s&&pos<=z.s+z.w;}
+function duelBonus(pos,z){return zoneHit(pos,z)?2:0;}
+function resolveCombat(from,to,n,bonus,att){
+  const def=S.owner[to],d=S.troops[to],m=Math.min(n,d),aL=n-m,dL=d-m;
+  const attStr=n+bonus,defStr=d;let text;
+  if(attStr>defStr){
+    S.owner[to]=att;S.troops[to]=aL;S.ready[to]=0;
+    text=`${HOUSES[att].name} nimmt ${REG[to].name} von ${HOUSES[def].name} (${attStr} gegen ${defStr}, ${m} Trupps fallen je Seite).`;
+    S.events.push(text);
+  }else{
+    S.troops[to]=dL;S.ready[to]=Math.min(S.ready[to],dL);
+    text=`${HOUSES[def].name} hält ${REG[to].name} gegen ${HOUSES[att].name} (${attStr} gegen ${defStr}, ${m} Trupps fallen je Seite).`;
+  }
+  logf(text,att);S.dirty=true;return text;
+}
+function checkEnd(){
+  for(let h=0;h<5;h++)if(count(h)>=WIN_AT){
+    S.phase='over';S.duel=null;
+    S.over={house:h,text:h===0?'Haus Salweide hält sechs von zehn Landstrichen. Das Tal Brachwasser gehört dir!':`Haus ${HOUSES[h].name} hält sechs von zehn Landstrichen. Salweide unterliegt.`};
+    logf(S.over.text,h);return true;
+  }
+  if(!alive(0)){
+    S.phase='over';S.duel=null;
+    S.over={house:-1,text:'Haus Salweide hat alle Landstriche verloren. Die Fehde ist verloren.'};return true;
+  }
+  return false;
+}
+
+// ---------- Brückenduell ----------
+const TH=0.9;
+function tri(t){const p=(t/TH)%2;return p<1?p:2-p;}
+function startDuel(info,cb){
+  const w=0.16;
+  S.duel=Object.assign({phase:'run',t:0,pos:0,zone:{s:0.1+rnd()*(0.9-w-0.2),w},bonus:0,timer:0,cb,text:'',aiAt:0.7+rnd()*0.9,aiHit:rnd()<0.4},info);
+}
+function pressDuel(){
+  const d=S.duel;if(!d||d.phase!=='run')return null;
+  d.bonus=duelBonus(d.pos,d.zone);d.phase='show';d.timer=1.2;d.pressed=true;return d.bonus;
+}
+function finishDuelShow(){
+  const d=S.duel;
+  d.text=resolveCombat(d.from,d.to,d.n,d.bonus,d.att);
+  d.phase='result';d.timer=1.5;
+}
+function updateDuel(dt){
+  const d=S.duel;if(!d)return;
+  const k=F.fast?25:1;dt*=k;
+  if(d.phase==='run'){
+    d.t+=dt;d.pos=tri(d.t);
+    if(!d.human&&d.t>=d.aiAt){
+      const z=d.zone;let p;
+      if(d.aiHit)p=z.s+rnd()*z.w;else{do{p=rnd();}while(zoneHit(p,z));}
+      d.pos=p;d.t=p*TH;pressDuel();
+    }else if(d.t>TH*6){d.bonus=0;d.phase='show';d.timer=1.2;d.late=true;}
+  }else if(d.phase==='show'){d.timer-=dt;if(d.timer<=0)finishDuelShow();}
+  else if(d.phase==='result'){d.timer-=dt;if(d.timer<=0){const cb=d.cb;S.duel=null;cb();}}
+}
+function doAttack(from,to,n,att,cb){
+  if(!adjacent(from,to)||S.owner[from]!==att||S.owner[to]===att||n<1||n>S.ready[from]){cb();return;}
+  S.troops[from]-=n;S.ready[from]-=n;S.dirty=true;
+  const def=S.owner[to];
+  const after=()=>{S.sel=null;S.dirty=true;if(checkEnd())return;cb();};
+  if(att===0||def===0){
+    startDuel({att,def,from,to,n,human:att===0},after);
+  }else{
+    const z={s:0.1+rnd()*0.64,w:0.16};let p;
+    if(rnd()<0.4)p=z.s+rnd()*z.w;else{do{p=rnd();}while(zoneHit(p,z));}
+    resolveCombat(from,to,n,duelBonus(p,z),att);
+    after();
+  }
+}
+
+// ---------- Computer ----------
+function enemyNb(r){const o=S.owner[r];return [...REG[r].nb].filter(x=>S.owner[x]!==o);}
+function aiBuy(h){
+  while(S.gold[h]>0){
+    let best=null,bt=1e9;
+    for(let r=0;r<N;r++)if(S.owner[r]===h)for(const e of enemyNb(r)){const t=S.troops[e];if(t<bt){bt=t;best=r;}}
+    if(best===null){const own=[...Array(N).keys()].filter(r=>S.owner[r]===h);best=own[Math.floor(rnd()*own.length)];}
+    S.troops[best]++;S.ready[best]++;S.gold[h]--;
+  }
+  S.dirty=true;
+}
+function aiPick(h){
+  let best=null,bt=1e9,br=-1;
+  for(let r=0;r<N;r++)if(S.owner[r]===h&&S.ready[r]>0)for(const e of enemyNb(r)){
+    const t=S.troops[e];
+    if(t<bt||(t===bt&&S.ready[r]>br)){bt=t;br=S.ready[r];best={from:r,to:e};}
+  }
+  if(!best)return null;
+  const rd=S.ready[best.from],t=S.troops[best.to];
+  if(rd>t||(rd===t&&rnd()<0.4))return best;
+  return null;
+}
+function aiConsolidate(h){
+  for(let r=0;r<N;r++)if(S.owner[r]===h&&S.ready[r]>0&&enemyNb(r).length===0){
+    const opts=[...REG[r].nb].filter(x=>S.owner[x]===h);
+    opts.sort((a,b)=>enemyNb(b).length-enemyNb(a).length);
+    if(opts.length)moveTroops(r,opts[0],S.ready[r]);
+  }
+}
+function aiHouseTurn(h,done){
+  if(S.phase==='over')return;
+  S.actor=h;S.msg='Haus '+HOUSES[h].name+' ist am Zug.';
+  aiBuy(h);
+  let attacks=0;
+  const step=()=>{
+    if(S.phase==='over')return;
+    const p=aiPick(h);
+    if(p&&attacks<3){attacks++;doAttack(p.from,p.to,S.ready[p.from],h,()=>later(step,300));}
+    else{aiConsolidate(h);later(done,250);}
+  };
+  later(step,350);
+}
+function endPlayerTurn(){
+  if(S.phase!=='player'||S.duel)return;
+  S.sel=null;S.phase='ai';S.dirty=true;
+  const queue=[1,2,3,4].filter(alive);
+  const next=()=>{
+    if(S.phase==='over')return;
+    const h=queue.shift();
+    if(h===undefined){
+      S.phase='interlude';S.actor=0;S.msg='Zwischenspiel: Die Runde ist vorbei.';return;
+    }
+    if(!alive(h)){next();return;}
+    aiHouseTurn(h,next);
+  };
+  next();
+}
+
+// ---------- Spielereingaben ----------
+function buy(){
+  if(S.phase!=='player'||S.duel)return;
+  if(S.sel===null){S.msg='Wähle zuerst einen eigenen Landstrich, in dem der Trupp erscheinen soll.';return;}
+  if(S.gold[0]<1){S.msg='Kein Gold mehr.';return;}
+  S.gold[0]--;S.troops[S.sel]++;S.ready[S.sel]++;S.dirty=true;
+  S.msg='Ein Trupp wurde in '+REG[S.sel].name+' geworben.';
+}
+function clickRegion(id){
+  if(S.phase!=='player'||S.duel)return;
+  if(id===null||id===undefined||id<0)return;
+  if(S.sel===null){
+    if(S.owner[id]===0){S.sel=id;S.dirty=true;S.msg=REG[id].name+' gewählt.';}
+    else S.msg=REG[id].name+' gehört Haus '+HOUSES[S.owner[id]].name+'. Wähle zuerst einen eigenen Landstrich.';
+    return;
+  }
+  if(id===S.sel){S.sel=null;S.dirty=true;S.msg='Auswahl aufgehoben.';return;}
+  const from=S.sel;
+  if(!adjacent(from,id)){
+    if(S.owner[id]===0&&S.ready[from]===0){S.sel=id;S.dirty=true;S.msg=REG[id].name+' gewählt.';}
+    else S.msg='Trupps ziehen nur in Nachbarlandstriche.';
+    return;
+  }
+  if(S.ready[from]<1){
+    if(S.owner[id]===0){S.sel=id;S.dirty=true;S.msg=REG[id].name+' gewählt.';}
+    else S.msg='In '+REG[from].name+' ist kein Trupp mehr bewegungsbereit.';
+    return;
+  }
+  const n=S.mode==='all'?S.ready[from]:1;
+  if(S.owner[id]===0){
+    moveTroops(from,id,n);S.msg=n+' Trupp(s) ziehen nach '+REG[id].name+'.';
+    if(S.ready[from]===0&&false)S.sel=null;
+  }else{
+    S.msg='Angriff auf '+REG[id].name+'!';
+    doAttack(from,id,n,0,()=>{S.msg='Dein Zug geht weiter.';});
+  }
+}
+function buttons(){
+  const L=[];const bx=940,bw=304;
+  const pl=S.phase==='player'&&!S.duel;
+  L.push({id:'buy',x:bx,y:470,w:bw,h:44,label:'Trupp kaufen (1 Gold)',on:pl&&S.sel!==null&&S.gold[0]>0,fn:buy});
+  L.push({id:'mode',x:bx,y:522,w:bw,h:44,label:'Ziehen: '+(S.mode==='all'?'alle bereiten Trupps':'je ein Trupp'),on:pl,fn:()=>{S.mode=S.mode==='all'?'one':'all';}});
+  L.push({id:'end',x:bx,y:574,w:bw,h:44,label:'Zug beenden',on:pl,fn:endPlayerTurn});
+  if(S.phase==='title')L.push({id:'start',x:310,y:610,w:300,h:56,label:'Spiel beginnen',on:true,fn:newGame,big:true});
+  if(S.phase==='interlude')L.push({id:'next',x:310,y:560,w:300,h:52,label:'Nächste Runde',on:true,fn:startRound,big:true});
+  if(S.phase==='over')L.push({id:'again',x:310,y:520,w:300,h:52,label:'Neues Spiel',on:true,fn:newGame,big:true});
+  return L;
+}
+function toLogical(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*HT/r.height];}
+function regionAt(x,y){
+  const i=Math.floor((x-MX)/CS),j=Math.floor((y-MY)/CS);
+  if(i<0||j<0||i>=GW||j>=GH)return null;
+  const r=idmap[j*GW+i];return r<0?null:r;
+}
+cv.addEventListener('mousemove',e=>{
+  const [x,y]=toLogical(e);S.mouse=[x,y];
+  const b=buttons().find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
+  S.hoverBtn=b?b.id:null;
+  const modal=S.phase==='title'||S.phase==='interlude'||S.phase==='over'||S.duel;
+  const h=modal?null:regionAt(x,y);
+  if(h!==S.hover){S.hover=h;}
+  cv.style.cursor=(b&&b.on)||(h!==null&&S.phase==='player')?'pointer':'default';
+});
+cv.addEventListener('mousedown',e=>{
+  const [x,y]=toLogical(e);
+  const b=buttons().find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
+  if(b){if(b.on)b.fn();return;}
+  if(S.phase==='title'||S.phase==='interlude'||S.phase==='over'||S.duel)return;
+  clickRegion(regionAt(x,y));
+});
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();if(S.duel&&S.duel.human&&!e.repeat)pressDuel();}
+});
+
+// ---------- Zeichnen ----------
+const cache=document.createElement('canvas');cache.width=MW*dpr;cache.height=MH*dpr;
+const cx2=cache.getContext('2d');
+function edgeRects(c,g,T,color){
+  c.fillStyle=color;
+  const e=g.edges;
+  for(let k=0;k<e.length;k+=3){
+    const x=e[k],y=e[k+1],s=e[k+2];
+    if(s===1)c.fillRect(x+CS-T,y,T,CS);
+    else if(s===0)c.fillRect(x,y,T,CS);
+    else if(s===2)c.fillRect(x,y,CS,T);
+    else c.fillRect(x,y+CS-T,CS,T);
+  }
+}
+function redrawCache(){
+  const c=cx2;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,MW,MH);
+  for(let j=0;j<GH;j++){
+    let i=0;
+    while(i<GW){
+      const r=idmap[j*GW+i];
+      if(r<0){i++;continue;}
+      let k=i;while(k<GW&&idmap[j*GW+k]===r)k++;
+      c.fillStyle=HOUSES[S.owner[r]===undefined?0:S.owner[r]].color;
+      c.fillRect(i*CS,j*CS,(k-i)*CS,CS);
+      i=k;
+    }
+  }
+  // Textur: Schilfbüschel
+  c.strokeStyle='rgba(0,0,0,0.18)';c.lineWidth=1;
+  for(const g of REG){
+    const t=g.tufts;
+    for(let k=0;k<t.length;k+=3){const x=t[k],y=t[k+1],h=4+t[k+2]*5;c.beginPath();c.moveTo(x,y);c.lineTo(x-2,y-h);c.moveTo(x,y);c.lineTo(x+2,y-h);c.moveTo(x,y);c.lineTo(x,y-h-1);c.stroke();}
+  }
+  for(const g of REG)edgeRects(c,g,2,'#1d2a22');
+  // Auswahl und mögliche Ziele
+  if(S.sel!==null&&S.phase==='player'){
+    for(const nb of REG[S.sel].nb){
+      edgeRects(c,REG[nb],4,S.owner[nb]===0?'#bfffd9':'#ffd27a');
+    }
+    edgeRects(c,REG[S.sel],5,'#ffffff');
+  }
+  S.dirty=false;
+}
+function txt(s,x,y,size,color,align,weight,font){
+  ctx.font=(weight||'normal')+' '+size+'px '+(font||'"Segoe UI",system-ui,sans-serif');
+  ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);
+}
+function stxt(s,x,y,size,color,align,weight){
+  ctx.font=(weight||'bold')+' '+size+'px "Segoe UI",system-ui,sans-serif';ctx.textAlign=align||'center';ctx.textBaseline='alphabetic';
+  ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='rgba(10,20,15,0.85)';ctx.strokeText(s,x,y);ctx.fillStyle=color;ctx.fillText(s,x,y);
+}
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function pawn(x,y,color,alpha){
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle=color;ctx.strokeStyle='#101810';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(x-6,y+8);ctx.lineTo(x-3,y-2);ctx.lineTo(x+3,y-2);ctx.lineTo(x+6,y+8);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y-6,4.5,0,7);ctx.fill();ctx.stroke();
+  ctx.globalAlpha=1;
+}
+function drawSea(t){
+  const g=ctx.createLinearGradient(0,0,0,HT);g.addColorStop(0,'#2b5565');g.addColorStop(1,'#1d3d4a');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,HT);
+  ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=2;
+  for(let k=0;k<22;k++){const y=20+k*36;ctx.beginPath();for(let x=0;x<=W;x+=20){const yy=y+Math.sin(x*0.02+k+t*0.0006)*4;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();}
+}
+function drawMap(t){
+  if(S.dirty)redrawCache();
+  ctx.save();
+  ctx.shadowColor='rgba(0,0,0,0.45)';ctx.shadowBlur=14;ctx.shadowOffsetY=4;
+  ctx.drawImage(cache,MX,MY,MW,MH);
+  ctx.restore();
+  ctx.drawImage(cache,MX,MY,MW,MH);
+  ctx.save();ctx.translate(MX,MY);
+  if(S.hover!==null&&S.phase==='player'&&!S.duel)edgeRects(ctx,REG[S.hover],3,'rgba(255,255,255,0.7)');
+  ctx.restore();
+  for(const g of REG){
+    const o=S.owner[g.id];if(o===undefined)continue;
+    const x=MX+g.cx,y=MY+g.cy,tr=S.troops[g.id];
+    stxt(g.name,x,y-32,13,'#f4f0e0');
+    ctx.fillStyle='rgba(12,20,16,0.78)';ctx.beginPath();ctx.arc(x,y,19,0,7);ctx.fill();
+    ctx.lineWidth=3;ctx.strokeStyle=HOUSES[o].dark;ctx.stroke();
+    ctx.lineWidth=1.5;ctx.strokeStyle='#f1e6c0';ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.stroke();
+    txt(String(tr),x,y+7,20,'#fff','center','bold');
+    const show=Math.min(tr,7),w=15,x0=x-(show-1)*w/2;
+    for(let k=0;k<show;k++){
+      const rd=o===0?(k<S.ready[g.id]):true;
+      pawn(x0+k*w,y+36,HOUSES[o].dark==='#3d4552'?'#c9d1dc':HOUSES[o].dark,rd?1:0.45);
+    }
+    if(tr>7)txt('+'+(tr-7),x0+show*w-4,y+41,12,'#fff','left','bold');
+    if(o===0&&S.phase==='player'&&S.ready[g.id]>0)txt('bereit '+S.ready[g.id],x,y+58,11,'#eaffea','center','bold');
+  }
+}
+function drawPanel(){
+  const x=924,y=20,w=336,h=760;
+  ctx.fillStyle='rgba(20,30,28,0.92)';rrect(x,y,w,h,14);ctx.fill();
+  ctx.strokeStyle='#6b7f6c';ctx.lineWidth=2;ctx.stroke();
+  txt('Flussfehde',x+20,y+46,38,'#f1e6c0','left','bold','Georgia,serif');
+  txt('Tal Brachwasser · Runde '+S.round,x+20,y+70,14,'#9fb5a5');
+  txt('Haus',x+44,y+108,11,'#7f9585');txt('Land',x+200,y+108,11,'#7f9585','right');txt('Trupps',x+254,y+108,11,'#7f9585','right');txt('Gold',x+312,y+108,11,'#7f9585','right');
+  for(let hh=0;hh<5;hh++){
+    const yy=y+132+hh*40;const dead=!alive(hh)&&S.round>0;
+    if(S.actor===hh&&(S.phase==='player'||S.phase==='ai')){ctx.fillStyle='rgba(255,255,255,0.1)';rrect(x+8,yy-20,w-16,34,6);ctx.fill();}
+    ctx.fillStyle=HOUSES[hh].color;ctx.globalAlpha=dead?0.3:1;rrect(x+20,yy-12,16,18,4);ctx.fill();
+    txt(HOUSES[hh].name+(hh===0?' (du)':''),x+44,yy+3,16,'#f4f0e0','left',hh===0?'bold':'normal');
+    txt(String(count(hh)),x+200,yy+3,17,'#f4f0e0','right','bold');
+    txt(String(troopsOf(hh)),x+254,yy+3,17,'#f4f0e0','right');
+    txt(String(S.gold[hh]),x+312,yy+3,17,'#f1d98a','right');
+    ctx.globalAlpha=1;
+  }
+  ctx.strokeStyle='#44564a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+16,y+340);ctx.lineTo(x+w-16,y+340);ctx.stroke();
+  txt('Sieg: sechs von zehn Landstrichen',x+20,y+362,13,'#9fb5a5');
+  // Auswahl
+  if(S.sel!==null){
+    const g=REG[S.sel];
+    txt(g.name,x+20,y+396,18,'#f1e6c0','left','bold');
+    txt('Trupps '+S.troops[S.sel]+' · bereit '+S.ready[S.sel],x+20,y+416,14,'#d5e3d8');
+  }else{
+    txt('Kein Landstrich gewählt',x+20,y+396,16,'#9fb5a5');
+    txt('Klicke einen eigenen Landstrich an.',x+20,y+416,13,'#7f9585');
+  }
+  // Log
+  ctx.strokeStyle='#44564a';ctx.beginPath();ctx.moveTo(x+16,y+614);ctx.lineTo(x+w-16,y+614);ctx.stroke();
+  const lines=[];
+  for(const l of S.log.slice(-8))wrap(l.t,w-40,12).forEach((s,i)=>lines.push({s,h:l.h,first:i===0}));
+  const show=lines.slice(-7);
+  show.forEach((l,i)=>{txt(l.s,x+20,y+634+i*17,12,l.h>=0?HOUSES[l.h].color==='#2e9d8c'?'#7fe0cf':'#e8dfc4':'#a9bdae');});
+}
+function wrap(s,maxw,size){
+  ctx.font=size+'px "Segoe UI",system-ui,sans-serif';
+  const words=s.split(' '),out=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxw&&cur){out.push(cur);cur=w;}else cur=t;}
+  if(cur)out.push(cur);return out;
+}
+function drawButtons(){
+  for(const b of buttons()){
+    const hov=S.hoverBtn===b.id&&b.on;
+    ctx.fillStyle=!b.on?'#2e3a34':hov?'#4f8a64':'#3a6b4e';
+    rrect(b.x,b.y,b.w,b.h,8);ctx.fill();
+    ctx.strokeStyle=b.on?'#bfe3c8':'#4c5b52';ctx.lineWidth=2;ctx.stroke();
+    txt(b.label,b.x+b.w/2,b.y+b.h/2+(b.big?7:6),b.big?22:16,b.on?'#fff':'#78877e','center','bold');
+  }
+}
+function drawHeader(){
+  ctx.fillStyle='rgba(15,25,22,0.8)';rrect(20,18,880,48,10);ctx.fill();
+  const lines=wrap(S.msg,850,16);
+  txt(lines[0]||'',34,48,16,'#f1e6c0','left','bold');
+}
+function veil(){ctx.fillStyle='rgba(8,14,12,0.7)';ctx.fillRect(0,0,W,HT);}
+function drawTitle(){
+  veil();
+  const x=120,y=110,w=680,h=590;
+  ctx.fillStyle='#e8dfc4';rrect(x,y,w,h,18);ctx.fill();ctx.strokeStyle='#5a4a2a';ctx.lineWidth=4;ctx.stroke();
+  txt('Flussfehde',460,y+84,64,'#3b2f17','center','bold','Georgia,serif');
+  txt('Fünf Häuser, zehn Landstriche, ein Tal.',460,y+120,18,'#5a4a2a','center');
+  const L=['Du bist Haus Salweide (blaugrün). Vier Häuser steuert der Computer.',
+   'Jede Runde bringt jedes Haus 1 Gold je Landstrich. 1 Gold kauft 1 Trupp.',
+   'Wähle einen eigenen Landstrich, kaufe Trupps und ziehe in einen Nachbarn.',
+   'Beim Angriff verliert jede Seite so viele Trupps wie die schwächere Seite hat.',
+   'Die stärkere Seite hält den Landstrich; bei Gleichstand der Verteidiger.',
+   'Vor jedem Angriff läuft das Brückenduell: Leertaste im grünen Bereich',
+   'gibt dem Angreifer +2 Stärke.',
+   'Wer sechs von zehn Landstrichen hält, beendet das Spiel.'];
+  L.forEach((s,i)=>txt(s,460,y+176+i*34,18,'#2f2714','center'));
+  drawButtons();
+}
+function drawDuel(){
+  const d=S.duel;veil();
+  const x=130,y=250,w=660,h=330;
+  ctx.fillStyle='#e8dfc4';rrect(x,y,w,h,16);ctx.fill();ctx.strokeStyle=HOUSES[d.att].color;ctx.lineWidth=6;ctx.stroke();
+  txt('Brückenduell',x+w/2,y+48,34,'#3b2f17','center','bold','Georgia,serif');
+  const dd=S.troops[d.to];
+  txt(`Haus ${HOUSES[d.att].name} greift ${REG[d.to].name} an (Haus ${HOUSES[d.def].name})`,x+w/2,y+80,16,'#3b2f17','center');
+  txt(`Angreifer ${d.n} Trupp(s) gegen Verteidiger ${dd}`,x+w/2,y+104,15,'#5a4a2a','center');
+  const bx=x+40,bw=w-80,by=y+140,bh=44;
+  ctx.fillStyle='#6a5a3a';rrect(bx-4,by-4,bw+8,bh+8,8);ctx.fill();
+  ctx.fillStyle='#c9b98c';ctx.fillRect(bx,by,bw,bh);
+  ctx.fillStyle='#3fdc62';ctx.fillRect(bx+d.zone.s*bw,by,d.zone.w*bw,bh);
+  ctx.strokeStyle='rgba(0,0,0,0.5)';ctx.lineWidth=2;ctx.strokeRect(bx+d.zone.s*bw,by,d.zone.w*bw,bh);
+  const mx=bx+d.pos*bw;
+  ctx.fillStyle='#b3261e';ctx.beginPath();ctx.moveTo(mx,by+bh+4);ctx.lineTo(mx-11,by+bh+24);ctx.lineTo(mx+11,by+bh+24);ctx.closePath();ctx.fill();
+  ctx.fillRect(mx-2,by-8,4,bh+16);
+  if(d.phase==='run'){
+    txt(d.human?'Leertaste drücken, wenn der Marker im grünen Bereich ist!':'Haus '+HOUSES[d.att].name+' zielt …',x+w/2,y+250,20,'#3b2f17','center','bold');
+  }else if(d.phase==='show'){
+    txt(d.bonus>0?'Treffer! +2 Stärke für den Angreifer':(d.late?'Zu spät – kein Bonus':'Daneben – kein Bonus'),x+w/2,y+250,24,d.bonus>0?'#1a7a30':'#8a2a1a','center','bold');
+  }else{
+    txt(d.bonus>0?'+2 Stärke':'kein Bonus',x+w/2,y+246,20,d.bonus>0?'#1a7a30':'#8a2a1a','center','bold');
+    wrap(d.text,w-60,16).forEach((s,i)=>txt(s,x+w/2,y+276+i*22,16,'#3b2f17','center'));
+  }
+}
+const FLAVOR=['Nebel steigt vom Fluss auf.','Die Weiden am Ufer rascheln im Wind.','Boten reiten über die Furten.','Der Fluss führt Hochwasser.','Auf den Brücken wird Wache gehalten.'];
+function drawInterlude(){
+  veil();
+  const x=130,y=150,w=660,h=490;
+  ctx.fillStyle='#e8dfc4';rrect(x,y,w,h,16);ctx.fill();ctx.strokeStyle='#5a4a2a';ctx.lineWidth=4;ctx.stroke();
+  txt('Zwischenspiel',x+w/2,y+54,38,'#3b2f17','center','bold','Georgia,serif');
+  txt('Ende von Runde '+S.round+' · '+FLAVOR[(S.round-1)%FLAVOR.length],x+w/2,y+84,16,'#5a4a2a','center');
+  for(let hh=0;hh<5;hh++){
+    const yy=y+130+hh*42;
+    ctx.fillStyle=HOUSES[hh].color;rrect(x+30,yy-14,18,20,4);ctx.fill();
+    txt(HOUSES[hh].name,x+58,yy+2,17,'#2f2714','left',hh===0?'bold':'normal');
+    for(let k=0;k<N;k++){ctx.fillStyle=k<count(hh)?HOUSES[hh].color:'#c9b98c';ctx.strokeStyle='#5a4a2a';ctx.lineWidth=1;ctx.fillRect(x+190+k*22,yy-12,18,16);ctx.strokeRect(x+190.5+k*22,yy-11.5,18,16);}
+    txt(troopsOf(hh)+' Trupps',x+w-30,yy+2,16,'#2f2714','right');
+  }
+  txt('Einnahmen zu Rundenbeginn: +'+count(0)+' Gold für dich (Vorrat: '+S.gold[0]+')',x+w/2,y+352,16,'#3b2f17','center','bold');
+  const ev=S.events.slice(-3);
+  if(!ev.length)txt('In dieser Runde wechselte kein Landstrich den Besitzer.',x+w/2,y+384,14,'#5a4a2a','center');
+  ev.forEach((e,i)=>txt(wrap(e,w-50,13)[0]+(wrap(e,w-50,13).length>1?' …':''),x+w/2,y+384+i*20,13,'#5a4a2a','center'));
+  drawButtons();
+}
+function drawOver(){
+  veil();
+  const x=130,y=190,w=660,h=420;
+  ctx.fillStyle='#e8dfc4';rrect(x,y,w,h,16);ctx.fill();
+  ctx.strokeStyle=S.over.house>=0?HOUSES[S.over.house].color:'#8a2a1a';ctx.lineWidth=8;ctx.stroke();
+  txt(S.over.house===0?'Sieg!':'Das Spiel ist entschieden',x+w/2,y+84,48,'#3b2f17','center','bold','Georgia,serif');
+  wrap(S.over.text,w-80,24).forEach((s,i)=>txt(s,x+w/2,y+150+i*34,24,'#2f2714','center'));
+  txt('Nach Runde '+S.round+'. Landstriche: '+HOUSES.map((h,i)=>h.name+' '+count(i)).join(' · '),x+w/2,y+300,13,'#5a4a2a','center');
+  drawButtons();
+}
+function frame(t){
+  const dt=Math.min(0.1,((t-(frame.last||t))/1000));frame.last=t;
+  if(S.duel)updateDuel(dt);
+  drawSea(t);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(S.phase!=='title'){
+    drawMap(t);drawHeader();drawPanel();drawButtons();
+    if(S.duel)drawDuel();
+    else if(S.phase==='interlude')drawInterlude();
+    else if(S.phase==='over')drawOver();
+  }else{
+    drawMap(t);drawPanel();drawTitle();
+  }
+  requestAnimationFrame(frame);
+}
+// vor dem ersten Spiel: Karte mit Platzhalterbesitz
+S.owner=[0,1,2,3,4,0,1,2,3,4];S.troops=Array(N).fill(1);S.ready=Array(N).fill(1);
+S.msg='Flussfehde';
+requestAnimationFrame(function f0(t){ctx.setTransform(dpr,0,0,dpr,0,0);frame(t);});
+// Testzugriffe
+Object.assign(F,{newGame,startRound,moveTroops,adjacent,clickRegion,pressDuel,endPlayerTurn,resolveCombat,duelBonus,zoneHit,REG,count,buy,checkEnd,doAttack,buttons});
+})();
+</script>
+</body>
+</html>

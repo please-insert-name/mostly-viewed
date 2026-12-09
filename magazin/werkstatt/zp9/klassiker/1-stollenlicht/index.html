@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Stollenlicht</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#0b0907;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;background:#000;width:min(100vw,160vh);height:auto;aspect-ratio:1280/800}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="800"></canvas>
+<script>
+'use strict';
+// ---------------------------------------------------------------- Konstanten
+const W = 1280, H = 800, N = 12;
+const VX = 20, VY = 20, VW = 800, VH = 540;          // Ansichtsfenster
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];          // 0=N 1=O 2=S 3=W
+const DIRN = ['Norden', 'Osten', 'Süden', 'Westen'];
+const BIT = [1, 2, 4, 8], OPP = [2, 3, 0, 1];
+const COOLDOWN = 2.0;                                  // Abklingzeit in Sekunden
+const USES_PER_LEVEL = 10;                             // Anwendungen je Fertigkeitspunkt
+const FONT = '"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+const SERIF = 'Georgia,"Times New Roman",serif';
+const RUNES = ['Sal', 'Tor', 'Wim', 'Neb', 'Quar', 'Lut'];
+const GLYPHS = [
+  [[[.5, .1], [.5, .9]], [[.2, .38], [.5, .12], [.8, .38]]],
+  [[[.2, .2], [.8, .2]], [[.5, .2], [.5, .88]], [[.28, .62], [.5, .88], [.72, .62]]],
+  [[[.15, .85], [.33, .18], [.5, .62], [.67, .18], [.85, .85]]],
+  [[[.5, .08], [.88, .5], [.5, .92], [.12, .5], [.5, .08]], [[.5, .4], [.5, .6]]],
+  [[[.2, .15], [.8, .15], [.8, .5], [.2, .5], [.2, .85], [.8, .85]]],
+  [[[.25, .12], [.25, .88], [.78, .88]], [[.25, .5], [.68, .5]], [[.68, .3], [.68, .5]]]
+];
+const SPELLS = [
+  { a: 0, b: 3, name: 'Funkenschlag', desc: 'Schlägt den Gegner bis zu 2 Felder voraus' },
+  { a: 1, b: 4, name: 'Lichtkugel', desc: 'Füllt das Lampenöl auf' },
+  { a: 2, b: 5, name: 'Linderung', desc: 'Heilt alle, die noch stehen' }
+];
+const SKILLS = [['hau', 'Hauen'], ['run', 'Runenkunde'], ['heil', 'Heilkunde']];
+const ITEMS = {
+  brot: { name: 'Brotlaib' }, oel: { name: 'Ölflasche' }, kraut: { name: 'Bitterkraut' }
+};
+const MTYPES = {
+  schlurf: { name: 'Moderschlurf', hp: 12, move: 3.0, atk: 3.2, dmg: [2, 4] },
+  geist: { name: 'Tropfgeist', hp: 7, move: 1.8, atk: 2.1, dmg: [1, 3] }
+};
+const LEVEL = [1, .7, .45, .24];                       // drei Tiefenstufen + Nebel
+
+// ---------------------------------------------------------------- Leinwand
+const cv = document.getElementById('c');
+const SC = Math.max(1, Math.min(3, Math.ceil(window.devicePixelRatio || 1)));
+cv.width = W * SC; cv.height = H * SC;
+const ctx = cv.getContext('2d');
+
+// ---------------------------------------------------------------- Hilfen
+function rng(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hash(x, y, k) {
+  let h = (Math.imul(x + 11, 374761393) + Math.imul(y + 7, 668265263) + Math.imul(k + 3, 1274126177)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+}
+function colr(r, g, b, k, fl) {
+  k = Math.max(0, Math.min(1, k)); fl = fl || 0;
+  r = r * k; g = g * k; b = b * k;
+  r += (255 - r) * fl * 0.8; g += (255 - g) * fl * 0.8; b += (255 - b) * fl * 0.8;
+  return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
+}
+function poly(p, fill) {
+  ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+  for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+}
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function txt(s, x, y, size, color, align, weight, font) {
+  ctx.font = (weight || 'normal') + ' ' + size + 'px ' + (font || FONT);
+  ctx.fillStyle = color || '#e8dcc4'; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(s, x, y);
+}
+function panel(x, y, w, h) {
+  rr(x, y, w, h, 8); ctx.fillStyle = '#1d1813'; ctx.fill();
+  ctx.strokeStyle = '#4a3d2e'; ctx.lineWidth = 1.5; ctx.stroke();
+}
+function bar(x, y, w, h, frac, col, bg) {
+  frac = Math.max(0, Math.min(1, frac));
+  rr(x, y, w, h, h / 2); ctx.fillStyle = bg || '#0d0a08'; ctx.fill();
+  if (frac > 0) { rr(x, y, Math.max(h, w * frac), h, h / 2); ctx.fillStyle = col; ctx.fill(); }
+}
+function glyph(i, x, y, s, col, lw) {
+  ctx.strokeStyle = col; ctx.lineWidth = lw || 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const line of GLYPHS[i]) {
+    ctx.beginPath();
+    line.forEach((p, k) => { const px = x + p[0] * s, py = y + p[1] * s; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.stroke();
+  }
+}
+function addHit(x, y, w, h, fn) { game.hits.push({ x, y, w, h, fn }); }
+
+// ---------------------------------------------------------------- Welt
+let maze = [];
+function wallAt(x, y, d) {
+  const nx = x + DX[d], ny = y + DY[d];
+  if (nx < 0 || ny < 0 || nx >= N || ny >= N) return true;
+  return !!(maze[y * N + x] & BIT[d]);
+}
+function buildMaze(rand) {
+  const w = new Array(N * N).fill(15), vis = new Array(N * N).fill(false);
+  const st = [[0, 0]]; vis[0] = true;
+  while (st.length) {
+    const [x, y] = st[st.length - 1], opts = [];
+    for (let d = 0; d < 4; d++) {
+      const nx = x + DX[d], ny = y + DY[d];
+      if (nx >= 0 && ny >= 0 && nx < N && ny < N && !vis[ny * N + nx]) opts.push(d);
+    }
+    if (!opts.length) { st.pop(); continue; }
+    const d = opts[(rand() * opts.length) | 0], nx = x + DX[d], ny = y + DY[d];
+    w[y * N + x] &= ~BIT[d]; w[ny * N + nx] &= ~BIT[OPP[d]]; vis[ny * N + nx] = true; st.push([nx, ny]);
+  }
+  for (let k = 0; k < 18; k++) {                       // Querverbindungen
+    const x = (rand() * N) | 0, y = (rand() * N) | 0, d = (rand() * 4) | 0;
+    const nx = x + DX[d], ny = y + DY[d];
+    if (nx >= 0 && ny >= 0 && nx < N && ny < N) { w[y * N + x] &= ~BIT[d]; w[ny * N + nx] &= ~BIT[OPP[d]]; }
+  }
+  return w;
+}
+function bfs(sx, sy) {
+  const dist = new Array(N * N).fill(-1); dist[sy * N + sx] = 0; const q = [[sx, sy]];
+  for (let i = 0; i < q.length; i++) {
+    const [x, y] = q[i];
+    for (let d = 0; d < 4; d++) {
+      if (wallAt(x, y, d)) continue;
+      const nx = x + DX[d], ny = y + DY[d];
+      if (dist[ny * N + nx] < 0) { dist[ny * N + nx] = dist[y * N + x] + 1; q.push([nx, ny]); }
+    }
+  }
+  return dist;
+}
+
+let game = null;
+function newGame() {
+  maze = buildMaze(rng(20241));
+  let f = 1;
+  for (let d = 0; d < 4; d++) if (!wallAt(0, 0, d)) { f = d; break; }
+  const r = rng(77), dist = bfs(0, 0);
+  const free = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x || y) && !(x === N - 1 && y === N - 1)) free.push([x, y]);
+  function take(pred) {
+    for (let tries = 0; tries < 500; tries++) {
+      const i = (r() * free.length) | 0, c = free[i];
+      if (pred(c)) { free.splice(i, 1); return c; }
+    }
+    return free.pop();
+  }
+  const items = [];
+  [['brot', 5], ['oel', 6], ['kraut', 4]].forEach(([t, n]) => {
+    for (let i = 0; i < n; i++) { const c = take(() => true); items.push({ type: t, x: c[0], y: c[1] }); }
+  });
+  const mons = [];
+  ['schlurf', 'schlurf', 'schlurf', 'geist', 'geist'].forEach((t, i) => {
+    const c = take(c => dist[c[1] * N + c[0]] >= 7);
+    mons.push({ id: i, type: t, x: c[0], y: c[1], hp: MTYPES[t].hp, maxhp: MTYPES[t].hp, moveT: 2 + r() * 2, atkT: 1.5, flash: 0, sx: 0, sy: 0 });
+  });
+  const mk = (name, role, hp, hau, run, heil, col) => ({
+    name, role, hp, maxhp: hp, hunger: 100, cd: 0, alive: true, starveT: 0, col,
+    skills: { hau: { lvl: hau, uses: 0 }, run: { lvl: run, uses: 0 }, heil: { lvl: heil, uses: 0 } }
+  });
+  game = {
+    state: game ? 'play' : 'title',
+    x: 0, y: 0, f, oil: 100, time: 0, steps: 0, kills: 0,
+    chars: [mk('Hedda Karnitz', 'Siedemeisterin', 22, 2, 2, 1, '#b5473b'),
+            mk('Torvin Aldrup', 'Hauer', 28, 3, 1, 1, '#4f7ea8'),
+            mk('Lenke Marsch', 'Kräuterfrau', 18, 1, 1, 3, '#5c9a55')],
+    sel: 0, inv: [{ type: 'brot' }, { type: 'oel' }], items, mons, runes: [],
+    seen: new Array(N * N).fill(false), msgs: [], pops: [], hits: [], shake: 0, bob: 0, hurt: 0, endT: 0
+  };
+  game.seen[0] = true;
+  say('Ihr steht am Fuß der Leiter. Irgendwo im Südosten rauscht die Sole.');
+}
+function say(text) { game.msgs.push({ text, t: 0 }); if (game.msgs.length > 6) game.msgs.shift(); }
+function pop(text, x, y, color) { game.pops.push({ text, x, y, color: color || '#fff', t: 0 }); }
+
+// ---------------------------------------------------------------- Regeln
+function aliveChars() { return game.chars.filter(c => c.alive); }
+function monsterAt(x, y) { return game.mons.find(m => m.x === x && m.y === y); }
+function cardPos(ci) { return { x: 20 + ci * 273, y: 612, w: 254, h: 170 }; }
+
+function tryMove(back) {
+  const g = game, d = back ? OPP[g.f] : g.f;
+  if (wallAt(g.x, g.y, d)) { g.shake = 0.25; say('Fels. Hier geht es nicht weiter.'); return; }
+  const nx = g.x + DX[d], ny = g.y + DY[d];
+  if (monsterAt(nx, ny)) { g.shake = 0.2; say('Etwas versperrt euch den Weg.'); return; }
+  g.x = nx; g.y = ny; g.steps++; g.bob = 1; g.seen[ny * N + nx] = true;
+  if (nx === N - 1 && ny === N - 1) { g.state = 'won'; g.endT = 0; }
+}
+function turn(dir) { game.f = (game.f + (dir > 0 ? 1 : 3)) % 4; game.bob = 0.5; }
+
+function useSkill(c, key) {
+  const s = c.skills[key]; s.uses++;
+  if (s.uses >= USES_PER_LEVEL) {
+    s.uses = 0; s.lvl++;
+    say(c.name.split(' ')[0] + ' wird besser: ' + SKILLS.find(k => k[0] === key)[1] + ' ' + s.lvl + '.');
+  }
+}
+function monsterAhead(maxD) {
+  const g = game;
+  let x = g.x, y = g.y;
+  for (let d = 1; d <= maxD; d++) {
+    if (wallAt(x, y, g.f)) return null;
+    x += DX[g.f]; y += DY[g.f];
+    const m = monsterAt(x, y);
+    if (m) return { m, d };
+  }
+  return null;
+}
+function hurtMonster(m, dmg) {
+  m.hp -= dmg; m.flash = 0.25; pop('-' + dmg, m.sx, m.sy - 40, '#ffe27a');
+  if (m.hp <= 0) {
+    game.mons.splice(game.mons.indexOf(m), 1); game.kills++;
+    say(MTYPES[m.type].name + ' zerfällt zu Salzstaub.');
+  }
+}
+function doAttack(ci) {
+  const g = game, c = g.chars[ci];
+  if (g.state !== 'play') return false;
+  if (!c.alive) { say(c.name.split(' ')[0] + ' kann nicht mehr kämpfen.'); return false; }
+  if (c.cd > 0) { say(c.name.split(' ')[0] + ' braucht noch ' + c.cd.toFixed(1) + ' s Pause.'); return false; }
+  const tgt = monsterAhead(1);
+  if (!tgt) { say('Kein Gegner im Feld vor euch.'); return false; }
+  c.cd = COOLDOWN;
+  const dmg = 2 + c.skills.hau.lvl + ((Math.random() * 3) | 0);
+  say(c.name.split(' ')[0] + ' trifft den ' + MTYPES[tgt.m.type].name + ' (' + dmg + ').');
+  hurtMonster(tgt.m, dmg);
+  useSkill(c, 'hau');
+  return true;
+}
+function runeClick(i) {
+  const g = game;
+  if (g.runes.length >= 2) g.runes = [];
+  g.runes.push(i);
+  if (g.runes.length === 2) castSpell();
+}
+function castSpell() {
+  const g = game, c = g.chars[g.sel], [a, b] = g.runes.slice().sort((p, q) => p - q);
+  g.runes = [];
+  if (!c.alive) { say('Die Gewählte kann nichts mehr sprechen.'); return; }
+  if (c.cd > 0) { say(c.name.split(' ')[0] + ' braucht noch ' + c.cd.toFixed(1) + ' s Pause.'); return; }
+  const sp = SPELLS.find(s => s.a === a && s.b === b), who = c.name.split(' ')[0];
+  if (!sp) { c.cd = COOLDOWN; say('Die Zeichen ' + RUNES[a] + ' und ' + RUNES[b] + ' verglühen ohne Wirkung.'); return; }
+  const lvl = c.skills.run.lvl;
+  if (sp.name === 'Funkenschlag') {
+    const t = monsterAhead(2);
+    if (!t) { say('Kein Ziel in Reichweite. Die Funken bleiben im Stein.'); return; }
+    c.cd = COOLDOWN; const dmg = 4 + lvl + ((Math.random() * 3) | 0);
+    say(who + ' wirkt Funkenschlag (' + dmg + ').'); hurtMonster(t.m, dmg);
+  } else if (sp.name === 'Lichtkugel') {
+    if (g.oil > 90) { say('Die Lampe ist noch voll.'); return; }
+    c.cd = COOLDOWN; g.oil = Math.min(100, g.oil + 20 + 5 * lvl); say(who + ' lässt eine Lichtkugel in die Lampe sinken.');
+  } else {
+    if (aliveChars().every(x => x.hp >= x.maxhp)) { say('Niemand braucht Linderung.'); return; }
+    c.cd = COOLDOWN;
+    game.chars.forEach((x, i) => { if (x.alive) { const h = Math.min(x.maxhp - x.hp, 3 + lvl); x.hp += h; if (h) { const p = cardPos(i); pop('+' + h, p.x + 190, p.y + 30, '#8fe08a'); } } });
+    say(who + ' murmelt Linderung.');
+  }
+  useSkill(c, 'run');
+}
+function useItem(i) {
+  const g = game, it = g.inv[i], c = g.chars[g.sel];
+  if (!it) return;
+  if (!c.alive) { say('Die Gewählte kann den Gegenstand nicht mehr benutzen.'); return; }
+  const who = c.name.split(' ')[0];
+  if (it.type === 'brot') {
+    if (c.hunger > 85) { say(who + ' ist nicht hungrig.'); return; }
+    c.hunger = Math.min(100, c.hunger + 40); say(who + ' isst Brot.');
+  } else if (it.type === 'oel') {
+    if (g.oil > 85) { say('Die Lampe ist fast voll.'); return; }
+    g.oil = Math.min(100, g.oil + 35); say(who + ' füllt Öl nach.');
+  } else {
+    if (c.hp >= c.maxhp) { say(who + ' ist unverletzt.'); return; }
+    const h = Math.min(c.maxhp - c.hp, 6 + c.skills.heil.lvl * 2); c.hp += h; say(who + ' kaut Bitterkraut (+' + h + ' LP).');
+    useSkill(c, 'heil');
+  }
+  g.inv.splice(i, 1);
+}
+function clickMonster(m, d) {
+  if (d === 1) doAttack(game.sel); else say('Zu weit weg. Nur das Feld direkt vor euch ist in Reichweite.');
+}
+function clickItem(it, d) {
+  const g = game;
+  if (d > 1) { say('Zu weit weg zum Aufheben.'); return; }
+  if (g.inv.length >= 8) { say('Der Beutel ist voll.'); return; }
+  g.items.splice(g.items.indexOf(it), 1); g.inv.push({ type: it.type }); say(ITEMS[it.type].name + ' aufgenommen.');
+}
+function hurtChar(ci, dmg, why) {
+  const c = game.chars[ci]; if (!c.alive) return;
+  c.hp -= dmg; game.hurt = 0.35; const p = cardPos(ci); pop('-' + dmg, p.x + 190, p.y + 30, '#ff7a6a');
+  if (c.hp <= 0) { c.hp = 0; c.alive = false; say(c.name.split(' ')[0] + ' sinkt zu Boden (' + why + ').'); if (game.sel === ci) { const n = game.chars.findIndex(x => x.alive); if (n >= 0) game.sel = n; } }
+}
+function monsterAttack(m) {
+  const al = game.chars.map((c, i) => i).filter(i => game.chars[i].alive);
+  if (!al.length) return;
+  const ci = al[(Math.random() * al.length) | 0], T = MTYPES[m.type];
+  const dmg = T.dmg[0] + ((Math.random() * (T.dmg[1] - T.dmg[0] + 1)) | 0);
+  let dir = -1; for (let d = 0; d < 4; d++) if (game.x + DX[d] === m.x && game.y + DY[d] === m.y) dir = d;
+  const rel = ['von vorn', 'von rechts', 'von hinten', 'von links'][(dir - game.f + 4) % 4];
+  say(T.name + ' greift ' + rel + ' an: ' + game.chars[ci].name.split(' ')[0] + ' -' + dmg + '.');
+  hurtChar(ci, dmg, T.name);
+  if (m.type === 'geist') { game.oil = Math.max(0, game.oil - 4); }
+}
+
+function update(dt) {
+  const g = game;
+  if (g.state !== 'play') { g.endT += dt; return; }
+  g.time += dt; g.oil = Math.max(0, g.oil - 0.22 * dt);
+  if (g.oil <= 0 && !g.warnedOil0) { g.warnedOil0 = true; say('Die Lampe ist erloschen. Ihr seht kaum noch etwas.'); }
+  if (g.oil > 0) g.warnedOil0 = false;
+  if (g.oil < 25 && !g.warnedOil) { g.warnedOil = true; say('Das Lampenöl wird knapp.'); }
+  if (g.oil > 40) g.warnedOil = false;
+  g.chars.forEach((c, i) => {
+    c.cd = Math.max(0, c.cd - dt);
+    if (!c.alive) return;
+    c.hunger = Math.max(0, c.hunger - 0.3 * dt);
+    if (c.hunger < 20 && !c.warnedH) { c.warnedH = true; say(c.name.split(' ')[0] + ' hat Hunger.'); }
+    if (c.hunger > 40) c.warnedH = false;
+    if (c.hunger <= 0) { c.starveT += dt; if (c.starveT >= 4) { c.starveT = 0; hurtChar(i, 1, 'Hunger'); } }
+  });
+  const dm = bfs(g.x, g.y);
+  g.mons.forEach(m => {
+    const T = MTYPES[m.type];
+    m.moveT -= dt; m.atkT -= dt; m.flash = Math.max(0, m.flash - dt);
+    const dd = dm[m.y * N + m.x];
+    if (dd === 1) { if (m.atkT <= 0) { monsterAttack(m); m.atkT = T.atk; } return; }
+    if (m.moveT > 0) return;
+    m.moveT = T.move * (0.85 + Math.random() * 0.3);
+    const opts = [];
+    for (let d = 0; d < 4; d++) {
+      if (wallAt(m.x, m.y, d)) continue;
+      const nx = m.x + DX[d], ny = m.y + DY[d];
+      if ((nx === g.x && ny === g.y) || monsterAt(nx, ny)) continue;
+      opts.push({ nx, ny, dd: dm[ny * N + nx] });
+    }
+    if (!opts.length) return;
+    let pick;
+    if (dd > 0 && dd <= 8) { opts.sort((a, b) => a.dd - b.dd); pick = opts[0]; if (pick.dd >= dd) return; }
+    else { if (Math.random() < 0.5) return; pick = opts[(Math.random() * opts.length) | 0]; }
+    m.x = pick.nx; m.y = pick.ny;
+    if (pick.dd === 1) m.atkT = Math.max(m.atkT, 1.5);
+  });
+  g.shake = Math.max(0, g.shake - dt); g.bob = Math.max(0, g.bob - dt * 4); g.hurt = Math.max(0, g.hurt - dt);
+  g.pops.forEach(p => { p.t += dt; }); g.pops = g.pops.filter(p => p.t < 1.1);
+  g.msgs.forEach(m => { m.t += dt; });
+  if (!aliveChars().length) { g.state = 'lost'; g.endT = 0; }
+}
+
+// ---------------------------------------------------------------- Zeichnen: Ansicht
+function proj(z) { return 1 / (1 + 0.62 * z); }
+
+function drawItemIcon(type, x, y, s, k) {      // x Mitte, y Standlinie, s Höhe
+  ctx.save(); ctx.translate(x, y);
+  if (type === 'brot') {
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, s * .6, s * .1, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = colr(176, 122, 62, k); ctx.beginPath(); ctx.ellipse(0, -s * .3, s * .58, s * .3, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = colr(110, 70, 30, k); ctx.lineWidth = Math.max(1, s * .05); ctx.lineCap = 'round';
+    for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * s * .25 - s * .06, -s * .45); ctx.lineTo(i * s * .25 + s * .08, -s * .15); ctx.stroke(); }
+  } else if (type === 'oel') {
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, s * .4, s * .08, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = colr(210, 150, 40, k); ctx.beginPath(); ctx.arc(0, -s * .3, s * .3, 0, 7); ctx.fill();
+    ctx.fillStyle = colr(190, 190, 170, k); ctx.fillRect(-s * .09, -s * .78, s * .18, s * .26);
+    ctx.fillStyle = colr(120, 80, 40, k); ctx.fillRect(-s * .12, -s * .86, s * .24, s * .1);
+    ctx.fillStyle = 'rgba(255,255,255,' + (.35 * k) + ')'; ctx.beginPath(); ctx.ellipse(-s * .1, -s * .38, s * .06, s * .12, .4, 0, 7); ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, s * .45, s * .08, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = colr(80, 130, 60, k); ctx.lineWidth = Math.max(1, s * .06); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -s * .5); ctx.stroke();
+    ctx.fillStyle = colr(100, 170, 80, k);
+    [[-.28, -.55, -.5], [.28, -.55, .5], [0, -.8, 0]].forEach(l => {
+      ctx.save(); ctx.translate(l[0] * s, l[1] * s); ctx.rotate(l[2]); ctx.beginPath(); ctx.ellipse(0, 0, s * .12, s * .26, 0, 0, 7); ctx.fill(); ctx.restore();
+    });
+  }
+  ctx.restore();
+}
+
+function drawMonster(m, sx, fy, u, k, t) {
+  const fl = Math.min(1, m.flash * 4), bob = Math.sin(t * 3 + m.id) * 0.04 * u;
+  ctx.save(); ctx.translate(sx, fy);
+  if (m.type === 'schlurf') {
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(0, 0, u * .46, u * .07, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = colr(88, 120, 66, k, fl);
+    ctx.beginPath(); ctx.moveTo(-u * .46, 0); ctx.bezierCurveTo(-u * .55, -u * .85 + bob, u * .55, -u * .85 + bob, u * .46, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = colr(60, 88, 46, k, fl);
+    for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * u * .18, -u * .02, u * .08, u * .06 + (i & 1) * u * .03, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = colr(240, 225, 100, k, fl);
+    ctx.beginPath(); ctx.arc(-u * .15, -u * .42 + bob, u * .08, 0, 7); ctx.arc(u * .15, -u * .42 + bob, u * .08, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1a1208';
+    ctx.beginPath(); ctx.arc(-u * .14, -u * .41 + bob, u * .035, 0, 7); ctx.arc(u * .16, -u * .41 + bob, u * .035, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#1a1208'; ctx.lineWidth = Math.max(1.5, u * .03);
+    ctx.beginPath(); ctx.arc(0, -u * .22 + bob, u * .13, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  } else {
+    const fy2 = -u * .12 - Math.sin(t * 2.2 + m.id) * u * .05, h = u * .9;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(0, 0, u * .25, u * .05, 0, 0, 7); ctx.fill();
+    ctx.translate(0, fy2); ctx.globalAlpha = .88;
+    ctx.fillStyle = colr(170, 214, 238, k, fl);
+    ctx.beginPath(); ctx.moveTo(0, -h); ctx.bezierCurveTo(h * .15, -h * .55, h * .42, -h * .4, h * .36, -h * .16);
+    ctx.bezierCurveTo(h * .3, h * .08, -h * .3, h * .08, -h * .36, -h * .16); ctx.bezierCurveTo(-h * .42, -h * .4, -h * .15, -h * .55, 0, -h); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = colr(20, 40, 70, k);
+    ctx.beginPath(); ctx.ellipse(-h * .13, -h * .25, h * .05, h * .08, 0, 0, 7); ctx.ellipse(h * .13, -h * .25, h * .05, h * .08, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -h * .08, h * .06, h * .04, 0, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+  const top = fy - (m.type === 'schlurf' ? u * .85 : u * 1.05);
+  bar(sx - u * .3, top - 10, u * .6, 6, m.hp / m.maxhp, '#c9483a', 'rgba(0,0,0,.6)');
+}
+
+function drawView(t) {
+  const g = game, cx = VX + VW / 2, cy = VY + VH / 2;
+  ctx.save(); ctx.beginPath(); ctx.rect(VX, VY, VW, VH); ctx.clip();
+  const ox = g.shake > 0 ? Math.sin(t * 70) * 7 * g.shake * 4 : 0, oy = Math.sin(g.bob * Math.PI) * 5;
+  ctx.translate(ox, oy);
+  ctx.fillStyle = '#050403'; ctx.fillRect(VX - 30, VY - 30, VW + 60, VH + 60);
+  const maxD = g.oil > 40 ? 2 : g.oil > 15 ? 1 : 0;
+  const lamp = (g.oil > 0 ? 1 : 0.4) * (0.93 + 0.05 * Math.sin(t * 9) + 0.02 * Math.sin(t * 23));
+  const cells = [];
+  for (let d = 0; d <= maxD; d++) {
+    const x = g.x + DX[g.f] * d, y = g.y + DY[g.f] * d;
+    cells.push(d); g.seen[y * N + x] = true;
+    if (wallAt(x, y, g.f)) break;
+  }
+  const L = (g.f + 3) % 4, R = (g.f + 1) % 4;
+  g.visible = []; const sprites = [];
+  for (let ci = cells.length - 1; ci >= 0; ci--) {
+    const d = cells[ci], x = g.x + DX[g.f] * d, y = g.y + DY[g.f] * d;
+    const s0 = proj(d), s1 = proj(d + 1);
+    const xl0 = cx - VW / 2 * s0, xr0 = cx + VW / 2 * s0, xl1 = cx - VW / 2 * s1, xr1 = cx + VW / 2 * s1;
+    const yt0 = cy - VH / 2 * s0 * .98, yb0 = cy + VH / 2 * s0 * .98, yt1 = cy - VH / 2 * s1 * .98, yb1 = cy + VH / 2 * s1 * .98;
+    const k = LEVEL[d] * lamp, kf = LEVEL[d + 1] * lamp;
+    // Decke und Wasserboden
+    poly([xl0, yt0, xr0, yt0, xr1, yt1, xl1, yt1], colr(66, 56, 54, k));
+    poly([xl0, yb0, xr0, yb0, xr1, yb1, xl1, yb1], colr(40, 68, 80, k));
+    ctx.strokeStyle = 'rgba(170,215,235,' + (0.2 * k) + ')'; ctx.lineWidth = 1.5;
+    for (let q = 0; q < 2; q++) {
+      const zz = d + ((t * 0.12 + q * 0.5 + hash(x, y, q) * .3) % 1), sz = proj(zz), yy = cy + VH / 2 * .98 * sz;
+      const hw = VW / 2 * sz * (0.5 + 0.45 * hash(x, y, q + 5));
+      ctx.beginPath(); ctx.moveTo(cx - hw, yy); ctx.lineTo(cx - hw * .2, yy); ctx.moveTo(cx + hw * .3, yy); ctx.lineTo(cx + hw, yy); ctx.stroke();
+    }
+    // Seitenwände
+    [[L, xl0, xl1, -1, 'l'], [R, xr0, xr1, 1, 'r']].forEach(([dir, xa, xb, sg, nm]) => {
+      if (wallAt(x, y, dir)) {
+        poly([xa, yt0, xb, yt1, xb, yb1, xa, yb0], nm === 'l' ? colr(140, 112, 98, k) : colr(122, 98, 86, k));
+        ctx.strokeStyle = 'rgba(0,0,0,' + (0.28 * k) + ')'; ctx.lineWidth = 1.5;
+        [1 / 3, 2 / 3].forEach(fr => { ctx.beginPath(); ctx.moveTo(xa, yt0 + (yb0 - yt0) * fr); ctx.lineTo(xb, yt1 + (yb1 - yt1) * fr); ctx.stroke(); });
+        ctx.beginPath(); ctx.moveTo(xb, yt1); ctx.lineTo(xb, yb1); ctx.stroke();
+        for (let q = 0; q < 3; q++) {              // Salzkristalle
+          const fz = hash(x, y, (nm === 'l' ? 20 : 30) + q), fy = hash(x, y, (nm === 'l' ? 40 : 50) + q);
+          const px = xa + (xb - xa) * fz, ya = yt0 + (yt1 - yt0) * fz, yb = yb0 + (yb1 - yb0) * fz, py = ya + (yb - ya) * (0.15 + 0.7 * fy), r = 5 * proj(d + fz);
+          poly([px, py - r, px + r * .7, py, px, py + r * .8, px - r * .7, py], colr(240, 215, 205, k * 1.1));
+        }
+      } else {
+        poly([xa, yt0, xb, yt1, xb, yb1, xa, yb0], colr(14, 12, 14, k));
+        ctx.strokeStyle = 'rgba(255,230,200,' + (0.12 * k) + ')'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xb, yt1); ctx.lineTo(xb, yb1); ctx.stroke();
+      }
+    });
+    // Stirnwand
+    if (wallAt(x, y, g.f)) {
+      const w = xr1 - xl1, h = yb1 - yt1;
+      ctx.fillStyle = colr(156, 126, 108, kf); ctx.fillRect(xl1, yt1, w, h);
+      ctx.strokeStyle = 'rgba(0,0,0,' + (0.3 * kf) + ')'; ctx.lineWidth = 1.5;
+      for (let r2 = 1; r2 < 3; r2++) { ctx.beginPath(); ctx.moveTo(xl1, yt1 + h * r2 / 3); ctx.lineTo(xr1, yt1 + h * r2 / 3); ctx.stroke(); }
+      for (let r2 = 0; r2 < 3; r2++) for (let q = 1; q < 3; q++) {
+        const vx = xl1 + w * ((q + (r2 % 2) * .5 + hash(x, y, r2 + 60) * .2) / 3.2);
+        ctx.beginPath(); ctx.moveTo(vx, yt1 + h * r2 / 3); ctx.lineTo(vx, yt1 + h * (r2 + 1) / 3); ctx.stroke();
+      }
+      for (let q = 0; q < 5; q++) {
+        const px = xl1 + w * (0.08 + 0.84 * hash(x, y, 70 + q)), py = yt1 + h * (0.1 + 0.8 * hash(x, y, 80 + q)), r = 7 * proj(d + 1);
+        poly([px, py - r, px + r * .7, py, px, py + r * .9, px - r * .7, py], colr(246, 222, 212, kf * 1.1));
+      }
+    }
+    // Zielbecken
+    const zc = d === 0 ? 0.45 : d + 0.5, sc = proj(zc), fy = cy + VH / 2 * .98 * sc;
+    if (x === N - 1 && y === N - 1) {
+      const gl = ctx.createRadialGradient(cx, fy, 4, cx, fy, VW * .45 * sc);
+      gl.addColorStop(0, 'rgba(190,240,255,' + (0.85 * lamp) + ')'); gl.addColorStop(1, 'rgba(60,150,200,0)');
+      ctx.fillStyle = gl; ctx.fillRect(cx - VW * .5 * sc, fy - VH * .5 * sc, VW * sc, VH * .55 * sc);
+      ctx.strokeStyle = 'rgba(230,250,255,.7)'; ctx.lineWidth = 2;
+      for (let q = 0; q < 3; q++) { ctx.beginPath(); ctx.ellipse(cx, fy - 6 * sc, (60 + q * 45 + (t * 20 % 45)) * sc, (12 + q * 8) * sc, 0, 0, 7); ctx.stroke(); }
+    }
+    // Gegenstände
+    const its = g.items.filter(i => i.x === x && i.y === y), sz = VH * .26 * sc;
+    its.forEach((it, n) => {
+      const ix = cx + (n - (its.length - 1) / 2) * sz * 1.1;
+      sprites.push(() => drawItemIcon(it.type, ix, fy, sz, k));
+      const dd = d;
+      g.visible.push({ type: 'item', x: ix - sz * .6, y: fy - sz, w: sz * 1.2, h: sz, fn: () => clickItem(it, dd) });
+    });
+    // Gegner
+    const m = monsterAt(x, y);
+    if (m) {
+      const u = VH * .62 * sc;
+      m.sx = cx; m.sy = fy - u * .5; sprites.push(() => drawMonster(m, cx, fy, u, k * 1.05, t));
+      const dd = d;
+      g.visible.push({ type: 'mon', x: cx - u * .5, y: fy - u, w: u, h: u, fn: () => clickMonster(m, dd) });
+    }
+  }
+  // Tiefennebel hinter dem Sichtbereich
+  const dl = cells[cells.length - 1];
+  if (!wallAt(g.x + DX[g.f] * dl, g.y + DY[g.f] * dl, g.f)) {
+    const s1 = proj(dl + 1); ctx.fillStyle = '#030202';
+    ctx.fillRect(cx - VW / 2 * s1, cy - VH / 2 * s1 * .98, VW * s1, VH * s1 * .98);
+  }
+  sprites.forEach(f => f());
+  // Lampenschein und Rand
+  const gl = ctx.createRadialGradient(cx, cy + 20, 40, cx, cy + 20, VW * .62);
+  gl.addColorStop(0, 'rgba(255,190,90,' + (0.1 * lamp) + ')'); gl.addColorStop(1, 'rgba(0,0,0,0.65)');
+  ctx.fillStyle = gl; ctx.fillRect(VX - 30, VY - 30, VW + 60, VH + 60);
+  if (g.hurt > 0) { ctx.fillStyle = 'rgba(200,30,20,' + (g.hurt * 0.9) + ')'; ctx.fillRect(VX - 30, VY - 30, VW + 60, VH + 60); }
+  ctx.restore();
+  // Treffer-Rechtecke: nahe zuerst prüfen -> später eintragen
+  g.visible.forEach(h => { if (h.x < VX + VW && h.x + h.w > VX) addHit(h.x, h.y + oy, h.w, h.h, h.fn); });
+  g.visible.forEach(h => { if (h.type === 'mon') { /* Cursor-Hinweis durch Hit-Test */ } });
+  ctx.strokeStyle = '#4a3d2e'; ctx.lineWidth = 3; rr(VX, VY, VW, VH, 4); ctx.stroke();
+  txt('Blick nach ' + DIRN[g.f], VX + 14, VY + 26, 15, 'rgba(240,225,200,.8)');
+  if (g.oil <= 0) txt('Die Lampe ist erloschen.', cx, VY + VH - 24, 20, '#e9b36a', 'center', 'bold');
+}
+
+// ---------------------------------------------------------------- Zeichnen: Oberfläche
+function drawMinimap() {
+  const g = game, x0 = 840, y0 = 20, c = 16;
+  panel(x0 - 6, y0 - 6, 204, 204);
+  ctx.fillStyle = '#0b0907'; ctx.fillRect(x0, y0, N * c, N * c);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (!g.seen[y * N + x]) continue;
+    ctx.fillStyle = (x === N - 1 && y === N - 1) ? '#5aa9c9' : '#3a3026'; ctx.fillRect(x0 + x * c + 1, y0 + y * c + 1, c - 1, c - 1);
+    ctx.strokeStyle = '#d8c4a0'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let d = 0; d < 4; d++) if (wallAt(x, y, d)) {
+      const ax = x0 + x * c, ay = y0 + y * c;
+      if (d === 0) { ctx.moveTo(ax, ay); ctx.lineTo(ax + c, ay); }
+      if (d === 1) { ctx.moveTo(ax + c, ay); ctx.lineTo(ax + c, ay + c); }
+      if (d === 2) { ctx.moveTo(ax, ay + c); ctx.lineTo(ax + c, ay + c); }
+      if (d === 3) { ctx.moveTo(ax, ay); ctx.lineTo(ax, ay + c); }
+    }
+    ctx.stroke();
+  }
+  ctx.save(); ctx.translate(x0 + g.x * c + c / 2, y0 + g.y * c + c / 2); ctx.rotate(g.f * Math.PI / 2);
+  ctx.fillStyle = '#ffcf5a'; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(5, 5); ctx.lineTo(-5, 5); ctx.closePath(); ctx.fill(); ctx.restore();
+  txt('N', x0 + N * c / 2, y0 - 8, 11, '#8a7a62', 'center');
+}
+function drawStatus() {
+  const g = game, x = 1050;
+  panel(x - 6, 14, 222, 204);
+  txt('Stollen', x + 8, 40, 16, '#e0a83c', 'left', 'bold');
+  txt('Feld ' + (g.x + 1) + ' / ' + (g.y + 1) + ' von 12', x + 8, 62, 14, '#e8dcc4');
+  txt('Blick: ' + DIRN[g.f], x + 8, 82, 14, '#e8dcc4');
+  const s = g.time | 0; txt('Zeit ' + ('0' + ((s / 60) | 0)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2), x + 8, 102, 14, '#b8a98c');
+  txt('Lampenöl', x + 8, 132, 14, '#e8dcc4');
+  bar(x + 8, 140, 190, 14, g.oil / 100, g.oil < 25 ? '#d6502f' : '#e8b53a');
+  txt(Math.ceil(g.oil) + ' / 100', x + 8, 172, 12, '#b8a98c');
+  txt('Ziel: Sole-Quelle im', x + 8, 194, 12, '#8fb7cc'); txt('Südosten, Feld 12 / 12', x + 8, 208, 12, '#8fb7cc');
+}
+function drawCards(t) {
+  const g = game;
+  g.chars.forEach((c, i) => {
+    const p = cardPos(i), sel = g.sel === i;
+    panel(p.x, p.y, p.w, p.h);
+    if (sel) { rr(p.x, p.y, p.w, p.h, 8); ctx.strokeStyle = '#e0a83c'; ctx.lineWidth = 3; ctx.stroke(); }
+    addHit(p.x, p.y, p.w, p.h, () => { g.sel = i; });
+    ctx.fillStyle = c.alive ? c.col : '#444'; ctx.beginPath(); ctx.arc(p.x + p.w - 32, p.y + 36, 20, 0, 7); ctx.fill();
+    ctx.fillStyle = c.alive ? '#e9c9a4' : '#777'; ctx.beginPath(); ctx.arc(p.x + p.w - 32, p.y + 40, 13, 0, 7); ctx.fill();
+    ctx.fillStyle = c.alive ? '#f3c85a' : '#555'; ctx.fillRect(p.x + p.w - 40, p.y + 16, 16, 6);
+    txt(c.name, p.x + 12, p.y + 24, 16, c.alive ? '#f1e6cf' : '#7a7a7a', 'left', 'bold');
+    txt(c.alive ? c.role : 'bewusstlos', p.x + 12, p.y + 40, 12, '#a89a80');
+    bar(p.x + 12, p.y + 50, 150, 10, c.hp / c.maxhp, '#c0463a'); txt('LP ' + c.hp + '/' + c.maxhp, p.x + 170, p.y + 59, 11, '#d9c9ad');
+    bar(p.x + 12, p.y + 66, 150, 10, c.hunger / 100, '#c98a3a'); txt('Hunger', p.x + 170, p.y + 75, 11, '#d9c9ad');
+    SKILLS.forEach(([k, nm], j) => {
+      const yy = p.y + 98 + j * 17, s = c.skills[k];
+      txt(nm, p.x + 12, yy, 12, '#cdbd9f'); txt('St. ' + s.lvl, p.x + 92, yy, 12, '#f1e6cf', 'left', 'bold');
+      for (let q = 0; q < USES_PER_LEVEL; q++) { ctx.fillStyle = q < s.uses ? '#e0a83c' : '#3a3026'; ctx.fillRect(p.x + 134 + q * 11, yy - 9, 9, 9); }
+    });
+    bar(p.x + 12, p.y + 152, 120, 10, c.cd > 0 ? 1 - c.cd / COOLDOWN : 1, c.cd > 0 ? '#6a7d90' : '#6fae5a');
+    txt(c.cd > 0 ? c.cd.toFixed(1) + ' s' : 'bereit', p.x + 138, p.y + 161, 11, '#d9c9ad');
+    if (c.alive) {
+      const bx = p.x + 176, by = p.y + 142, bw = 66, bh = 22;
+      rr(bx, by, bw, bh, 5); ctx.fillStyle = c.cd > 0 ? '#2a2622' : '#6b3a2a'; ctx.fill(); ctx.strokeStyle = '#8a6a4a'; ctx.lineWidth = 1; ctx.stroke();
+      txt('Schlag', bx + bw / 2, by + 15, 12, '#f1e6cf', 'center');
+      addHit(bx, by, bw, bh, () => { g.sel = i; doAttack(i); });
+    }
+  });
+}
+function drawLog() {
+  const g = game;
+  ctx.fillStyle = '#14100c'; ctx.fillRect(20, 566, 800, 40);
+  const last = g.msgs.slice(-2);
+  last.forEach((m, i) => txt(m.text, 30, 583 + i * 17, 13, i === last.length - 1 ? '#f1e6cf' : '#8d806a'));
+}
+function drawInventory() {
+  const g = game;
+  txt('Beutel (anklicken = benutzen)', 840, 262, 14, '#e0a83c', 'left', 'bold');
+  for (let i = 0; i < 8; i++) {
+    const x = 840 + (i % 4) * 105, y = 272 + ((i / 4) | 0) * 52;
+    rr(x, y, 99, 46, 6); ctx.fillStyle = '#17120e'; ctx.fill(); ctx.strokeStyle = '#4a3d2e'; ctx.lineWidth = 1.5; ctx.stroke();
+    const it = g.inv[i];
+    if (it) {
+      drawItemIcon(it.type, x + 24, y + 38, 30, 1); txt(ITEMS[it.type].name, x + 42, y + 27, 12, '#f1e6cf');
+      addHit(x, y, 99, 46, () => useItem(i));
+    }
+  }
+}
+function drawRunes() {
+  const g = game;
+  txt('Zeichen (zwei hintereinander wählen)', 840, 392, 14, '#e0a83c', 'left', 'bold');
+  for (let i = 0; i < 6; i++) {
+    const x = 840 + i * 72, y = 402, on = g.runes.includes(i);
+    rr(x, y, 60, 64, 8); ctx.fillStyle = on ? '#3a2a1a' : '#17120e'; ctx.fill(); ctx.strokeStyle = on ? '#e0a83c' : '#4a3d2e'; ctx.lineWidth = 2; ctx.stroke();
+    glyph(i, x + 12, y + 8, 36, on ? '#ffd27a' : '#c9b48f', 3);
+    txt(RUNES[i], x + 30, y + 58, 11, '#a89a80', 'center');
+    addHit(x, y, 60, 64, () => runeClick(i));
+  }
+  txt('Wirkt: ' + g.chars[g.sel].name.split(' ')[0], 840, 494, 13, '#d9c9ad');
+  for (let i = 0; i < 2; i++) {
+    const x = 940 + i * 50; rr(x, 476, 42, 26, 5); ctx.fillStyle = '#0d0a08'; ctx.fill(); ctx.strokeStyle = '#4a3d2e'; ctx.lineWidth = 1; ctx.stroke();
+    if (g.runes[i] !== undefined) glyph(g.runes[i], x + 9, 479, 20, '#ffd27a', 2.5);
+  }
+  rr(1050, 476, 70, 26, 5); ctx.fillStyle = '#2a2622'; ctx.fill(); txt('Löschen', 1085, 494, 12, '#d9c9ad', 'center');
+  addHit(1050, 476, 70, 26, () => { g.runes = []; });
+  txt('Zauberbuch', 840, 530, 14, '#e0a83c', 'left', 'bold');
+  SPELLS.forEach((s, i) => {
+    const y = 540 + i * 62;
+    rr(840, y, 420, 54, 6); ctx.fillStyle = '#17120e'; ctx.fill(); ctx.strokeStyle = '#3a3026'; ctx.lineWidth = 1; ctx.stroke();
+    glyph(s.a, 850, y + 11, 30, '#c9b48f', 2.5); txt('+', 890, y + 33, 16, '#8a7a62', 'center'); glyph(s.b, 900, y + 11, 30, '#c9b48f', 2.5);
+    txt(s.name + '  (' + RUNES[s.a] + ' + ' + RUNES[s.b] + ')', 945, y + 22, 14, '#f1e6cf', 'left', 'bold'); txt(s.desc, 945, y + 42, 12, '#a89a80');
+  });
+}
+function drawFloaters() {
+  game.pops.forEach(p => {
+    ctx.globalAlpha = Math.max(0, 1 - p.t / 1.1); txt(p.text, p.x, p.y - p.t * 40, 22, p.color, 'center', 'bold'); ctx.globalAlpha = 1;
+  });
+}
+function overlay(title, lines, foot, col) {
+  ctx.fillStyle = 'rgba(8,6,4,.88)'; ctx.fillRect(0, 0, W, H);
+  txt(title, W / 2, 210, 72, col || '#f0c060', 'center', 'bold', SERIF);
+  lines.forEach((l, i) => txt(l, W / 2, 290 + i * 30, 19, '#e8dcc4', 'center'));
+  txt(foot, W / 2, 290 + lines.length * 30 + 50, 20, '#e0a83c', 'center', 'bold');
+}
+function render(t) {
+  ctx.setTransform(SC, 0, 0, SC, 0, 0);
+  ctx.fillStyle = '#120f0c'; ctx.fillRect(0, 0, W, H);
+  game.hits = [];
+  drawView(t); drawMinimap(); drawStatus(); drawLog(); drawCards(t); drawInventory(); drawRunes(); drawFloaters();
+  game.hits.reverse();                                  // später gezeichnet = zuerst geprüft
+  if (game.state === 'title') {
+    overlay('STOLLENLICHT', [
+      'Unter dem Dorf Quendelrode liegt der Hohlbrunn-Stollen, überflutet seit dem Frühjahr.',
+      'Drei Salzsieder steigen hinab und suchen die verschollene Sole-Quelle.',
+      '', 'Pfeil hoch / runter: ein Feld vor / zurück.  Pfeil links / rechts: um 90 Grad drehen.',
+      'Maus: Gegenstände im Bild aufheben, im Beutel benutzen, Gegner anklicken, Zeichen wählen.',
+      'Hunger und Lampenöl sinken ständig. Ohne Licht seht ihr kaum noch etwas.'],
+      'Klicken oder Eingabetaste: Abstieg beginnen');
+  } else if (game.state === 'won') {
+    const s = game.time | 0;
+    overlay('DIE QUELLE', ['Ihr habt die Sole-Quelle erreicht. Das Wasser leuchtet in der Lampe.',
+      'Zeit ' + ((s / 60) | 0) + ' min ' + (s % 60) + ' s,  ' + game.steps + ' Schritte,  ' + game.kills + ' Gegner besiegt,  ' + aliveChars().length + ' von 3 stehen noch.'],
+      game.endT > 1 ? 'Klicken: noch einmal hinabsteigen' : '', '#8fd8f0');
+  } else if (game.state === 'lost') {
+    overlay('FINSTERNIS', ['Alle drei liegen im Wasser. Der Stollen behält sein Geheimnis.',
+      game.steps + ' Schritte, ' + game.kills + ' Gegner besiegt.'], game.endT > 1 ? 'Klicken: neuer Versuch' : '', '#d46a5a');
+  }
+}
+
+// ---------------------------------------------------------------- Eingabe
+function begin() { game.state = 'play'; }
+window.addEventListener('keydown', e => {
+  const k = e.key;
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(k)) e.preventDefault();
+  if (e.repeat) return;                                 // ein Tastendruck = eine Aktion
+  if (game.state === 'title') { if (k === 'Enter' || k === ' ') begin(); return; }
+  if (game.state !== 'play') { if (k === 'Enter' && game.endT > 1) newGame(); return; }
+  if (k === 'ArrowUp') tryMove(false);
+  else if (k === 'ArrowDown') tryMove(true);
+  else if (k === 'ArrowLeft') turn(-1);
+  else if (k === 'ArrowRight') turn(1);
+});
+function toCanvas(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+function hitAt(p) { return game.hits.find(h => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h); }
+cv.addEventListener('click', e => {
+  if (game.state === 'title') { begin(); return; }
+  if (game.state !== 'play') { if (game.endT > 1) newGame(); return; }
+  const h = hitAt(toCanvas(e)); if (h) h.fn();
+});
+cv.addEventListener('mousemove', e => { cv.style.cursor = (game.state !== 'play' || hitAt(toCanvas(e))) ? 'pointer' : 'default'; });
+
+// ---------------------------------------------------------------- Schleife
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  update(dt); render(now / 1000);
+  requestAnimationFrame(frame);
+}
+newGame();
+
+Object.defineProperty(window, 'game', { get: () => game });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Drahtwind</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#03060a;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+(() => {
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let W = 0, H = 0, F = 600, DPR = 1;
+function resize() {
+  DPR = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  F = Math.min(H * 1.05, W * 0.8);           // Brennweite in Pixeln
+}
+addEventListener('resize', resize); resize();
+
+// ---------- Konstanten ----------
+const GLIDE = 20, MAXV = 130, BURN = 2.2;     // Gleitflug, Zusatzschub, Verbrauch pro Sekunde bei vollem Schub
+const RANGE = 2500, WORLD = 3000, NEAR = 0.5;
+const COL = { grid:'#1f9a6a', hud:'#6bffb0', drone:'#ff8a3d', mast:'#ff4f6e', mastOff:'#3fa89a', buoy:'#c4ff4a', bolt:'#ff5a2a', warn:'#ff5a4a' };
+const FONT = 'bold 15px ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace';
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---------- Zustand ----------
+const G = window.G = { mode: 'title', t: 0 };
+const K = {};
+
+function newGame() {
+  Object.assign(G, {
+    wave: 0, shield: 100, fuel: 100, throttle: 0, speed: GLIDE, yawRate: 0, pitchRate: 0,
+    drones: [], masts: [], buoys: [], bolts: [], debris: [],
+    cd: 0, tracer: 0, flash: 0, shake: 0, banner: '', bannerT: 0, waveClearT: 0,
+    shots: 0, hits: 0, kills: 0, mastsOff: 0, msg: '', msgT: 0, thrustOut: false, lastShot: null, endT: 0
+  });
+  G.cam = { x: 0, y: 40, z: 0, yaw: 0, pitch: -0.05 };
+  for (let i = 0; i < 3; i++) spawnBuoy(true, i);
+}
+function note(s) { G.msg = s; G.msgT = 1.8; }
+
+function spawnBuoy(initial, i) {
+  const c = G.cam, a = initial ? c.yaw + (i - 1) * 0.9 : rnd(0, Math.PI * 2), d = initial ? 350 + i * 120 : rnd(500, 1100);
+  const b = { x: clamp(c.x + Math.sin(a) * d, -WORLD, WORLD), y: rnd(8, 30), z: clamp(c.z + Math.cos(a) * d, -WORLD, WORLD), ph: rnd(0, 6) };
+  if (initial) G.buoys[i] = b; else return b;
+}
+
+function startWave(n) {
+  const c = G.cam;
+  G.wave = n; G.banner = 'WELLE ' + n + ' / 3'; G.bannerT = 2.6;
+  G.masts = []; G.drones = [];
+  let guard = 0;
+  while (G.masts.length < 3 && guard++ < 500) {
+    const a = rnd(0, Math.PI * 2), d = rnd(350, 1500);
+    const x = clamp(c.x + Math.sin(a) * d, -WORLD, WORLD), z = clamp(c.z + Math.cos(a) * d, -WORLD, WORLD);
+    if (G.masts.every(m => Math.hypot(m.x - x, m.z - z) > 300)) G.masts.push({ x, z, hp: 3, active: true, hit: 0 });
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = c.yaw + rnd(-1.2, 1.2), d = rnd(450, 700);
+    G.drones.push({
+      x: c.x + Math.sin(a) * d, y: rnd(25, 80), z: c.z + Math.cos(a) * d, vx: 0, vy: 0, vz: 0,
+      a: rnd(0, 6.28), w: rnd(0.25, 0.5) * (Math.random() < 0.5 ? -1 : 1), R: rnd(170, 300), h: rnd(25, 70),
+      ph: rnd(0, 6), spin: rnd(0, 6), cd: rnd(3, 5.5), vmax: 55 + n * 8
+    });
+  }
+}
+
+// ---------- Kamera ----------
+let cyw = 1, syw = 0, cpt = 1, spt = 0;
+function basis() {
+  const c = G.cam; cyw = Math.cos(c.yaw); syw = Math.sin(c.yaw); cpt = Math.cos(c.pitch); spt = Math.sin(c.pitch);
+}
+// Weltpunkt -> Kameraraum (x rechts, y oben, z vorwaerts)
+function toCam(px, py, pz) {
+  const c = G.cam, dx = px - c.x, dy = py - c.y, dz = pz - c.z;
+  const x1 = dx * cyw - dz * syw, z1 = dx * syw + dz * cyw;
+  return [x1, dy * cpt - z1 * spt, dy * spt + z1 * cpt];
+}
+// Bildposition = Weltposition * Brennweite / Tiefe
+function proj(p) { return [W / 2 + F * p[0] / p[2], H / 2 - F * p[1] / p[2]]; }
+function fwd() { const c = G.cam; return [Math.sin(c.yaw) * Math.cos(c.pitch), Math.sin(c.pitch), Math.cos(c.yaw) * Math.cos(c.pitch)]; }
+
+// Linie im Kameraraum an der Nahebene kappen und in eine Liste legen
+function L(a, b, arr) {
+  let ax = a[0], ay = a[1], az = a[2], bx = b[0], by = b[1], bz = b[2];
+  if (az < NEAR && bz < NEAR) return;
+  if (az < NEAR) { const t = (NEAR - az) / (bz - az); ax += (bx - ax) * t; ay += (by - ay) * t; az = NEAR; }
+  else if (bz < NEAR) { const t = (NEAR - az) / (bz - az); bx = a[0] + (b[0] - a[0]) * t; by = a[1] + (b[1] - a[1]) * t; bz = NEAR; }
+  arr.push(W / 2 + F * ax / az, H / 2 - F * ay / az, W / 2 + F * bx / bz, H / 2 - F * by / bz);
+}
+function stroke(arr, col, alpha, width, glow) {
+  if (!arr.length) return;
+  ctx.strokeStyle = col; ctx.lineCap = 'round';
+  const pass = (al, w) => {
+    ctx.globalAlpha = al; ctx.lineWidth = w; ctx.beginPath();
+    for (let i = 0; i < arr.length; i += 4) { ctx.moveTo(arr[i], arr[i + 1]); ctx.lineTo(arr[i + 2], arr[i + 3]); }
+    ctx.stroke();
+  };
+  if (glow) pass(alpha * 0.25, width * 3.2);
+  pass(alpha, width);
+  ctx.globalAlpha = 1; arr.length = 0;
+}
+
+// ---------- Modelle (nur Kanten) ----------
+const DR = 6;
+const droneV = [[DR,0,0],[-DR,0,0],[0,DR*.5,0],[0,-DR*.5,0],[0,0,DR*1.3],[0,0,-DR*1.3],[DR*2,DR*.2,-DR*.9],[-DR*2,DR*.2,-DR*.9]];
+const droneE = [];
+[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5],[0,6],[6,5],[1,7],[7,5]].forEach(e => droneE.push(e));
+const ringV = []; for (let i = 0; i < 8; i++) ringV.push([Math.cos(i * Math.PI / 4) * DR * 1.25, 0, Math.sin(i * Math.PI / 4) * DR * 1.25]);
+const buoyV = [[0,9,0],[0,-9,0],[7,0,0],[-7,0,0],[0,0,7],[0,0,-7]];
+const buoyE = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
+const MH = 70, mastLv = [0, 23, 46, 70], mastHW = [7, 5.3, 3.8, 2.5];
+function mastEdges(x, z) {      // Weltkoordinaten der Mastkanten
+  const lv = mastLv.map((y, i) => { const w = mastHW[i]; return [[x-w,y,z-w],[x+w,y,z-w],[x+w,y,z+w],[x-w,y,z+w]]; });
+  const out = [];
+  for (let i = 0; i < 4; i++) {
+    for (let k = 0; k < 4; k++) {
+      out.push([lv[i][k], lv[i][(k + 1) % 4]]);
+      if (i < 3) { out.push([lv[i][k], lv[i + 1][k]]); out.push([lv[i][k], lv[i + 1][(k + 1) % 4]]); }
+    }
+  }
+  out.push([[x, MH, z], [x, MH + 16, z]]);
+  return out;
+}
+function circleEdges(cx, cy, cz, r, n, tilt) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.2832, b = (i + 1) / n * 6.2832;
+    out.push([[cx + Math.cos(a) * r, cy + (tilt ? Math.sin(a) * r * tilt : 0), cz + Math.sin(a) * r], [cx + Math.cos(b) * r, cy + (tilt ? Math.sin(b) * r * tilt : 0), cz + Math.sin(b) * r]]);
+  }
+  return out;
+}
+function drawWorldEdges(edges, col, alpha, width, glow) {
+  const arr = [];
+  for (const [p, q] of edges) L(toCam(p[0], p[1], p[2]), toCam(q[0], q[1], q[2]), arr);
+  stroke(arr, col, alpha, width, glow);
+}
+function rotV(v, yaw, x, y, z, s) {
+  const c = Math.cos(yaw), sn = Math.sin(yaw);
+  return toCam(x + (v[0] * c + v[2] * sn) * s, y + v[1] * s, z + (-v[0] * sn + v[2] * c) * s);
+}
+function drawModel(V, E, x, y, z, yaw, s, col, alpha, width, glow) {
+  const cv_ = V.map(v => rotV(v, yaw, x, y, z, s)), arr = [];
+  for (const [i, j] of E) L(cv_[i], cv_[j], arr);
+  stroke(arr, col, alpha, width, glow);
+}
+function distAlpha(d) { return clamp(1.25 - d / 2600, 0.3, 1); }
+
+// ---------- Zielerfassung: Strahl entlang der Nase ----------
+function raySeg(o, d, a, b, tmax) {
+  const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [o[0] - a[0], o[1] - a[1], o[2] - a[2]];
+  const B = d[0]*v[0] + d[1]*v[1] + d[2]*v[2], C = v[0]*v[0] + v[1]*v[1] + v[2]*v[2], D = d[0]*w[0] + d[1]*w[1] + d[2]*w[2], E = v[0]*w[0] + v[1]*w[1] + v[2]*w[2];
+  let s = C > 1e-9 && C - B * B > 1e-9 ? (E - B * D) / (C - B * B) : 0;
+  s = clamp(s, 0, 1);
+  let t = s * B - D; t = clamp(t, 0, tmax);
+  if (C > 1e-9) s = clamp((E + t * B) / C, 0, 1);
+  const px = o[0] + d[0]*t - (a[0] + v[0]*s), py = o[1] + d[1]*t - (a[1] + v[1]*s), pz = o[2] + d[2]*t - (a[2] + v[2]*s);
+  return { t, dist: Math.hypot(px, py, pz) };
+}
+const R_DRONE = 9, R_MAST = 6;
+// liefert das vom Fadenkreuz getroffene Ziel (nahestes) oder null; gleiche Funktion fuer Schuss und Anzeige
+function aim() {
+  const c = G.cam, o = [c.x, c.y, c.z], d = fwd();
+  let best = null;
+  for (const dr of G.drones) {
+    const r = raySeg(o, d, [dr.x, dr.y, dr.z], [dr.x, dr.y, dr.z], RANGE);
+    if (r.dist < R_DRONE && r.t > 1 && (!best || r.t < best.t)) best = { kind: 'drone', obj: dr, t: r.t };
+  }
+  for (const m of G.masts) {
+    if (!m.active) continue;
+    const r = raySeg(o, d, [m.x, 0, m.z], [m.x, MH + 10, m.z], RANGE);
+    if (r.dist < R_MAST && r.t > 1 && (!best || r.t < best.t)) best = { kind: 'mast', obj: m, t: r.t };
+  }
+  return best;
+}
+
+// ---------- Effekte ----------
+function debris(x, y, z, col, n, sp) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, 6.28), e = rnd(-1, 1), s = rnd(0.4, 1) * sp;
+    G.debris.push({ x, y, z, vx: Math.cos(a) * s, vy: e * s + sp * 0.2, vz: Math.sin(a) * s, l: rnd(3, 9), life: rnd(0.6, 1.4), max: 1.4, col });
+  }
+}
+let ac = null;
+function beep(f0, f1, d, type, vol) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+
+function hurt(n) {
+  if (G.mode !== 'play') return;
+  G.shield = Math.max(0, G.shield - n); G.flash = 1; G.shake = 0.35; beep(160, 50, 0.25, 'sawtooth', 0.12);
+  if (G.shield <= 0) { G.mode = 'over'; G.endT = 0.8; G.bolts.length = 0; beep(300, 30, 1, 'sawtooth', 0.15); }
+}
+
+function fire() {
+  if (G.mode !== 'play' || G.cd > 0) return null;
+  G.cd = 0.16; G.tracer = 0.09; G.shots++;
+  beep(900, 300, 0.1, 'square', 0.05);
+  const r = aim();
+  G.lastShot = { t: G.t, hit: !!r, kind: r ? r.kind : null };
+  if (!r) return G.lastShot;
+  G.hits++;
+  if (r.kind === 'drone') {
+    const d = r.obj; G.drones.splice(G.drones.indexOf(d), 1); G.kills++;
+    debris(d.x, d.y, d.z, COL.drone, 14, 60); note('ROSTDROHNE ZERSTÖRT'); beep(400, 60, 0.3, 'sawtooth', 0.1);
+  } else {
+    const m = r.obj; m.hp--; m.hit = 0.2; debris(m.x, MH + 5, m.z, '#ffffff', 5, 30);
+    if (m.hp <= 0) { m.active = false; G.mastsOff++; debris(m.x, MH, m.z, COL.mastOff, 24, 50); note('FUNKMAST ABGESCHALTET (' + G.mastsOff + ' / 9)'); beep(200, 800, 0.5, 'triangle', 0.1); }
+    else note('MAST ' + (3 - m.hp) + ' / 3 GESTÖRT');
+  }
+  return G.lastShot;
+}
+
+// ---------- Update ----------
+function update(dt) {
+  G.t += dt;
+  const c = G.cam;
+  if (G.msgT > 0) G.msgT -= dt;
+  G.flash = Math.max(0, G.flash - dt * 2.5); G.shake = Math.max(0, G.shake - dt);
+  for (let i = G.debris.length - 1; i >= 0; i--) {
+    const p = G.debris[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vy -= 25 * dt; p.life -= dt;
+    if (p.life <= 0 || p.y < 0) G.debris.splice(i, 1);
+  }
+  if (G.mode === 'title') { c.yaw += dt * 0.12; return; }
+  if (G.mode !== 'play') { G.endT = Math.max(0, G.endT - dt); return; }
+
+  G.cd = Math.max(0, G.cd - dt); G.tracer = Math.max(0, G.tracer - dt); G.bannerT = Math.max(0, G.bannerT - dt);
+  // Lenken (Pfeiltasten)
+  const ty = (K.ArrowRight ? 1 : 0) - (K.ArrowLeft ? 1 : 0), tp = (K.ArrowUp ? 1 : 0) - (K.ArrowDown ? 1 : 0);
+  G.yawRate += (ty * 1.5 - G.yawRate) * Math.min(1, 7 * dt); G.pitchRate += (tp * 1.0 - G.pitchRate) * Math.min(1, 7 * dt);
+  c.yaw += G.yawRate * dt; c.pitch = clamp(c.pitch + G.pitchRate * dt, -1.1, 1.1);
+  if (c.yaw > 6.2832) c.yaw -= 6.2832; if (c.yaw < 0) c.yaw += 6.2832;
+  // Schub (W/S) und Treibstoff: Verbrauch nur wenn Schub > 0
+  if (K.KeyW && G.fuel > 0) G.throttle = Math.min(1, G.throttle + 0.5 * dt);
+  if (K.KeyS) G.throttle = Math.max(0, G.throttle - 0.7 * dt);
+  if (G.throttle > 0) G.fuel = Math.max(0, G.fuel - G.throttle * BURN * dt);
+  if (G.fuel <= 0) { G.fuel = 0; if (!G.thrustOut) { G.thrustOut = true; beep(500, 90, 0.6, 'sawtooth', 0.1); } G.throttle = 0; }
+  else G.thrustOut = false;
+  const target = GLIDE + G.throttle * MAXV;
+  G.speed += clamp(target - G.speed, -50 * dt, 70 * dt);
+  const f = fwd();
+  c.x = clamp(c.x + f[0] * G.speed * dt, -WORLD, WORLD); c.z = clamp(c.z + f[2] * G.speed * dt, -WORLD, WORLD);
+  c.y = clamp(c.y + f[1] * G.speed * dt, 2.5, 260);
+  if (K.Space) fire();
+
+  // Tankbojen
+  for (let i = 0; i < G.buoys.length; i++) {
+    const b = G.buoys[i];
+    if (Math.hypot(b.x - c.x, b.y - c.y, b.z - c.z) < 16) {
+      G.fuel = Math.min(100, G.fuel + 40); G.buoys[i] = spawnBuoy(false); note('TANKBOJE: +40 TREIBSTOFF'); beep(500, 1200, 0.25, 'triangle', 0.1);
+    }
+  }
+  // Masten
+  for (const m of G.masts) m.hit = Math.max(0, m.hit - dt);
+  // Drohnen
+  for (let i = G.drones.length - 1; i >= 0; i--) {
+    const d = G.drones[i];
+    d.a += d.w * dt; d.spin += dt * 2;
+    const tx = c.x + Math.cos(d.a) * d.R, tz = c.z + Math.sin(d.a) * d.R, ty2 = d.h + Math.sin(G.t * 0.7 + d.ph) * 10;
+    let ex = tx - d.x, ey = ty2 - d.y, ez = tz - d.z; const el = Math.hypot(ex, ey, ez) || 1;
+    const sp = Math.min(d.vmax, el * 0.8);
+    d.vx += (ex / el * sp - d.vx) * Math.min(1, 1.6 * dt); d.vy += (ey / el * sp - d.vy) * Math.min(1, 1.6 * dt); d.vz += (ez / el * sp - d.vz) * Math.min(1, 1.6 * dt);
+    d.x += d.vx * dt; d.y = Math.max(6, d.y + d.vy * dt); d.z += d.vz * dt;
+    const dist = Math.hypot(c.x - d.x, c.y - d.y, c.z - d.z);
+    d.cd -= dt;
+    if (d.cd <= 0 && dist < 650 && dist > 40) {
+      const bs = 140, lead = dist / bs * 0.6, px = c.x + f[0] * G.speed * lead + rnd(-9, 9), py = c.y + f[1] * G.speed * lead + rnd(-6, 6), pz = c.z + f[2] * G.speed * lead + rnd(-9, 9);
+      const dx = px - d.x, dy = py - d.y, dz = pz - d.z, dl = Math.hypot(dx, dy, dz);
+      G.bolts.push({ x: d.x, y: d.y, z: d.z, vx: dx / dl * bs, vy: dy / dl * bs, vz: dz / dl * bs, life: 5 });
+      d.cd = (3.4 - G.wave * 0.4) * rnd(0.75, 1.3);
+    }
+    if (dist < 9) { G.drones.splice(i, 1); G.kills++; debris(d.x, d.y, d.z, COL.drone, 14, 60); hurt(15); note('ZUSAMMENSTOSS'); }
+  }
+  // Geschosse der Drohnen
+  for (let i = G.bolts.length - 1; i >= 0; i--) {
+    const b = G.bolts[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; b.life -= dt;
+    if (Math.hypot(b.x - c.x, b.y - c.y, b.z - c.z) < 7) { G.bolts.splice(i, 1); hurt(7); continue; }
+    if (b.life <= 0 || b.y < 0) G.bolts.splice(i, 1);
+  }
+  if (G.mode !== 'play') return;
+  // Wellenende
+  if (G.waveClearT > 0) {
+    G.waveClearT -= dt; if (G.waveClearT <= 0) { G.waveClearT = 0; startWave(G.wave + 1); }
+  } else if (G.drones.length === 0 && G.masts.every(m => !m.active)) {
+    if (G.wave >= 3) { G.mode = 'won'; G.endT = 0.8; beep(400, 1600, 1, 'triangle', 0.12); }
+    else { G.waveClearT = 3.5; G.banner = 'WELLE ' + G.wave + ' GESCHAFFT'; G.bannerT = 3.4; }
+  }
+}
+
+// ---------- Zeichnen ----------
+const ridge = []; for (let i = 0; i < 90; i++) ridge.push(70 + 90 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11 + 1)) + 40 * Math.abs(Math.sin(i * 1.3)));
+function drawWorld() {
+  const c = G.cam;
+  // Horizont
+  const hy = H / 2 + F * Math.tan(c.pitch);
+  const sky = ctx.createLinearGradient(0, Math.max(0, hy - 380), 0, hy);
+  sky.addColorStop(0, '#02050b'); sky.addColorStop(1, '#0a2420');
+  ctx.fillStyle = '#02050b'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, clamp(hy, 0, H));
+  ctx.fillStyle = '#020a0a'; if (hy < H) ctx.fillRect(0, Math.max(0, hy), W, H - Math.max(0, hy));
+  // Gasriese am Himmel (Drahtkugel)
+  const pe = [], px = c.x + 3200, py = 1500, pz = c.z + 5200, PR = 900;
+  for (let k = -3; k <= 3; k++) { const yy = k * PR / 3.6, r = Math.sqrt(PR * PR - yy * yy); pe.push(...circleEdges(px, py + yy, pz, r, 28, 0)); }
+  pe.push(...circleEdges(px, py, pz, PR * 1.6, 36, 0.25));
+  drawWorldEdges(pe, '#2d6b86', 0.7, 1, false);
+  // Bergkamm
+  const re = [], RR = 3800;
+  for (let i = 0; i < 90; i++) { const a = i / 90 * 6.2832, b = (i + 1) % 90 / 90 * 6.2832;
+    re.push([[c.x + Math.sin(a) * RR, ridge[i], c.z + Math.cos(a) * RR], [c.x + Math.sin(b) * RR, ridge[(i + 1) % 90], c.z + Math.cos(b) * RR]]);
+    if (i % 3 === 0) re.push([[c.x + Math.sin(a) * RR, ridge[i], c.z + Math.cos(a) * RR], [c.x + Math.sin(a) * RR, 0, c.z + Math.cos(a) * RR]]); }
+  drawWorldEdges(re, '#1a5a55', 0.6, 1, false);
+  // Bodengitter
+  const S = 100, N = 14, gx = Math.floor(c.x / S) * S, gz = Math.floor(c.z / S) * S, n = 2 * N + 1;
+  const node = [], dd = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const wx = gx + (i - N) * S, wz = gz + (j - N) * S; node.push(toCam(wx, 0, wz)); dd.push(Math.hypot(wx - c.x, wz - c.z));
+  }
+  const buckets = [[], [], [], []];
+  const bi = d => Math.min(3, Math.floor(d / 380));
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const k = i * n + j;
+    if (j + 1 < n) L(node[k], node[k + 1], buckets[bi((dd[k] + dd[k + 1]) / 2)]);
+    if (i + 1 < n) L(node[k], node[k + n], buckets[bi((dd[k] + dd[k + n]) / 2)]);
+  }
+  const ga = [0.9, 0.6, 0.35, 0.16];
+  for (let b = 0; b < 4; b++) stroke(buckets[b], COL.grid, ga[b], 1, false);
+
+  // Masten
+  for (const m of G.masts) {
+    const d = Math.hypot(m.x - c.x, m.z - c.z);
+    const col = m.hit > 0 ? '#ffffff' : (m.active ? COL.mast : COL.mastOff), al = (m.active ? 1 : 0.55) * distAlpha(d);
+    drawWorldEdges(mastEdges(m.x, m.z), col, al, 1.4, m.active);
+    drawWorldEdges(circleEdges(m.x, MH + 4, m.z, 9, 10, 0.5), col, al, 1.2, false);
+    if (m.active) {   // Stoerimpuls laeuft den Mast hinauf
+      const ph = (G.t * 0.9 + m.x * 0.01) % 1;
+      drawWorldEdges(circleEdges(m.x, MH + 16, m.z, 6 + ph * 30, 14, 0), COL.mast, (1 - ph) * 0.8 * distAlpha(d), 1.2, false);
+    }
+  }
+  // Tankbojen
+  for (const b of G.buoys) {
+    const d = Math.hypot(b.x - c.x, b.z - c.z), s = 1 + Math.sin(G.t * 3 + b.ph) * 0.1;
+    drawModel(buoyV, buoyE, b.x, b.y + Math.sin(G.t * 1.5 + b.ph) * 2, b.z, G.t * 1.2, 1.5 * s, COL.buoy, distAlpha(d), 1.5, true);
+    drawWorldEdges(circleEdges(b.x, b.y, b.z, 16, 16, 0), COL.buoy, 0.5 * distAlpha(d), 1, false);
+  }
+  // Drohnen
+  for (const d of G.drones) {
+    const dist = Math.hypot(d.x - c.x, d.y - c.y, d.z - c.z), yaw = Math.atan2(d.vx, d.vz);
+    drawModel(droneV, droneE, d.x, d.y, d.z, yaw, 1, COL.drone, distAlpha(dist), 1.6, true);
+    drawModel(ringV, ringV.map((_, i) => [i, (i + 1) % 8]), d.x, d.y, d.z, d.spin, 1, '#ff5a2a', distAlpha(dist) * 0.9, 1.2, false);
+  }
+  // Geschosse
+  const ba = [];
+  for (const b of G.bolts) { const l = Math.hypot(b.vx, b.vy, b.vz); L(toCam(b.x, b.y, b.z), toCam(b.x - b.vx / l * 9, b.y - b.vy / l * 9, b.z - b.vz / l * 9), ba); }
+  stroke(ba, COL.bolt, 1, 2, true);
+  // Truemmer
+  const byCol = {};
+  for (const p of G.debris) { const l = Math.hypot(p.vx, p.vy, p.vz) || 1; (byCol[p.col] = byCol[p.col] || []); L(toCam(p.x, p.y, p.z), toCam(p.x + p.vx / l * p.l, p.y + p.vy / l * p.l, p.z + p.vz / l * p.l), byCol[p.col]); }
+  for (const k in byCol) stroke(byCol[k], k, 0.9, 1.4, true);
+}
+
+function text(s, x, y, col, size, align, alpha) {
+  ctx.font = size ? FONT.replace('15px', size + 'px') : FONT; ctx.fillStyle = col || COL.hud; ctx.textAlign = align || 'left'; ctx.globalAlpha = alpha == null ? 1 : alpha;
+  ctx.fillText(s, x, y); ctx.globalAlpha = 1;
+}
+function bar(x, y, w, frac, col, label, val) {
+  text(label, x, y - 6, COL.hud, 13);
+  const segs = 24, sw = w / segs;
+  for (let i = 0; i < segs; i++) {
+    const on = (i + 0.5) / segs <= frac;
+    ctx.fillStyle = on ? col : 'rgba(107,255,176,0.12)'; ctx.fillRect(x + i * sw, y, sw - 2, 12);
+  }
+  text(val, x + w + 8, y + 11, col, 13);
+}
+
+function drawHud() {
+  const cx = W / 2, cy = H / 2, c = G.cam;
+  const aimT = G.mode === 'play' ? aim() : null;
+  // Fadenkreuz
+  const col = aimT ? '#ff5a4a' : COL.hud;
+  ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.95;
+  ctx.beginPath(); ctx.arc(cx, cy, 13, 0, 6.2832); ctx.stroke();
+  ctx.beginPath();
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(cx + dx * 20, cy + dy * 20); ctx.lineTo(cx + dx * 34, cy + dy * 34); }
+  ctx.moveTo(cx - 1.5, cy); ctx.lineTo(cx + 1.5, cy); ctx.stroke(); ctx.globalAlpha = 1;
+  if (aimT) {
+    ctx.beginPath(); const q = 44;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ctx.moveTo(cx + sx * q, cy + sy * (q - 12)); ctx.lineTo(cx + sx * q, cy + sy * q); ctx.lineTo(cx + sx * (q - 12), cy + sy * q); }
+    ctx.stroke();
+    const lab = aimT.kind === 'drone' ? 'ROSTDROHNE' : 'FUNKMAST ' + (4 - aimT.obj.hp) + '/3 ';
+    text(lab + '  ' + Math.round(aimT.t) + ' m', cx, cy + 66, col, 14, 'center');
+  }
+  // Muendungsstrahl
+  if (G.tracer > 0) {
+    ctx.strokeStyle = '#ffe9a0'; ctx.globalAlpha = G.tracer / 0.09; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W * 0.2, H); ctx.lineTo(cx, cy); ctx.moveTo(W * 0.8, H); ctx.lineTo(cx, cy); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  // Schaden
+  if (G.flash > 0) {
+    const g = ctx.createRadialGradient(cx, cy, H * 0.3, cx, cy, H * 0.9); g.addColorStop(0, 'rgba(255,40,30,0)'); g.addColorStop(1, 'rgba(255,40,30,' + (0.55 * G.flash) + ')');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  // Kopfzeile
+  const left = G.drones.length, mastsLeft = G.masts.filter(m => m.active).length;
+  text('WELLE ' + Math.max(1, G.wave) + ' / 3', 24, 34, COL.hud, 20);
+  text('ROSTDROHNEN  ' + left, 24, 58, COL.drone, 15); text('FUNKMASTEN AKTIV  ' + mastsLeft, 24, 80, COL.mast, 15);
+  text('HÖHE ' + Math.round(c.y) + ' m   TEMPO ' + Math.round(G.speed), 24, 104, COL.hud, 13, 'left', 0.8);
+  // Balken
+  const shCol = G.shield < 30 ? COL.warn : COL.hud, fuCol = G.fuel < 20 ? COL.warn : '#ffd24a';
+  bar(24, H - 120, 260, G.shield / 100, shCol, 'SCHILD', Math.round(G.shield) + '%');
+  bar(24, H - 78, 260, G.fuel / 100, fuCol, 'TREIBSTOFF', Math.round(G.fuel) + '%');
+  bar(24, H - 36, 260, G.throttle, '#6bd0ff', 'SCHUB  (W / S)', Math.round(G.throttle * 100) + '%');
+  // Warnungen
+  const blink = Math.floor(G.t * 3) % 2 === 0;
+  let wy = H * 0.28;
+  if (G.mode === 'play' && G.thrustOut) { if (blink) text('SCHUB AUSGEFALLEN – TANKBOJE ANFLIEGEN', cx, wy, COL.warn, 22, 'center'); wy += 30; }
+  else if (G.mode === 'play' && G.fuel < 20 && blink) { text('TREIBSTOFF NIEDRIG', cx, wy, '#ffd24a', 20, 'center'); wy += 30; }
+  if (G.mode === 'play' && G.shield < 30 && blink) text('SCHILD KRITISCH', cx, wy, COL.warn, 20, 'center');
+  if (G.msgT > 0 && G.mode === 'play') text(G.msg, cx, H * 0.72, COL.hud, 16, 'center', Math.min(1, G.msgT));
+  if (G.bannerT > 0 && G.mode === 'play') text(G.banner, cx, H * 0.2, COL.hud, 34, 'center', Math.min(1, G.bannerT));
+  // Radar (Ansicht von oben, Nase oben)
+  const RX = W - 118, RY = H - 118, RR = 90, RG = 1500;
+  ctx.strokeStyle = COL.hud; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(RX, RY, RR, 0, 6.2832); ctx.moveTo(RX - RR, RY); ctx.lineTo(RX + RR, RY); ctx.moveTo(RX, RY - RR); ctx.lineTo(RX, RY + RR);
+  ctx.moveTo(RX + 45, RY); ctx.arc(RX, RY, 45, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1;
+  const blip = (x, z, col, sq) => {
+    const dx = x - c.x, dz = z - c.z, rx = dx * cyw - dz * syw, rz = dx * syw + dz * cyw;
+    let px = rx / RG * RR, py = -rz / RG * RR; const l = Math.hypot(px, py), edge = l > RR - 4;
+    if (edge) { px *= (RR - 4) / l; py *= (RR - 4) / l; }
+    ctx.fillStyle = col; ctx.globalAlpha = edge ? 0.45 : 1;
+    if (sq) ctx.fillRect(RX + px - 3, RY + py - 3, 6, 6); else { ctx.beginPath(); ctx.arc(RX + px, RY + py, 3, 0, 6.2832); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  };
+  for (const m of G.masts) blip(m.x, m.z, m.active ? COL.mast : COL.mastOff, true);
+  for (const b of G.buoys) blip(b.x, b.z, COL.buoy, false);
+  for (const d of G.drones) blip(d.x, d.z, COL.drone, false);
+  ctx.fillStyle = COL.hud; ctx.beginPath(); ctx.moveTo(RX, RY - 6); ctx.lineTo(RX - 4, RY + 4); ctx.lineTo(RX + 4, RY + 4); ctx.closePath(); ctx.fill();
+  text('RADAR', RX, RY - RR - 8, COL.hud, 12, 'center', 0.7);
+  text('● Drohne  ■ Mast  ● Boje', RX, RY + RR + 18, COL.hud, 11, 'center', 0.6);
+  // Zeiger zum naechsten Ziel ausserhalb des Bildes
+  if (G.mode === 'play') {
+    let nearest = null, nd = 1e9;
+    const cand = G.drones.map(d => [d.x, d.y, d.z, COL.drone]).concat(G.masts.filter(m => m.active).map(m => [m.x, 40, m.z, COL.mast]));
+    for (const p of cand) { const d = Math.hypot(p[0] - c.x, p[2] - c.z); if (d < nd) { nd = d; nearest = p; } }
+    if (nearest) {
+      const p = toCam(nearest[0], nearest[1], nearest[2]); let sx, sy;
+      if (p[2] > 1) { sx = W / 2 + F * p[0] / p[2]; sy = H / 2 - F * p[1] / p[2]; }
+      if (!(p[2] > 1 && sx > 40 && sx < W - 40 && sy > 40 && sy < H - 40)) {
+        let vx = p[0], vy = -p[1]; const l = Math.hypot(vx, vy) || 1; vx /= l; vy /= l;
+        const ex = W / 2 + vx * (W / 2 - 50) * 0.85, ey = H / 2 + vy * (H / 2 - 50) * 0.85, an = Math.atan2(vy, vx);
+        ctx.fillStyle = nearest[3]; ctx.globalAlpha = 0.85; ctx.beginPath();
+        ctx.moveTo(ex + Math.cos(an) * 16, ey + Math.sin(an) * 16); ctx.lineTo(ex + Math.cos(an + 2.5) * 14, ey + Math.sin(an + 2.5) * 14); ctx.lineTo(ex + Math.cos(an - 2.5) * 14, ey + Math.sin(an - 2.5) * 14); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      }
+    }
+  }
+  // Titel / Ende
+  if (G.mode === 'title') panel('DRAHTWIND', ['Wartungsgleiter über dem Wüstenmond Orrin.', 'Rostschwärme haben die Funkmasten besetzt – schalte sie ab.', '', 'Pfeiltasten  Nase lenken   (hoch = Nase hoch)', 'W / S        Schub erhöhen / senken', 'Leertaste    Feuer', '', 'Schild bei 0 = Einsatz verloren.  Tankbojen füllen Treibstoff.', 'Drei Wellen: je 4 Drohnen, 3 Masten.', '', 'Enter oder Klick: Einsatz beginnen'], 36);
+  else if (G.mode === 'over') panel('SCHILD BEI NULL', ['Der Wartungsgleiter ist verloren.', 'Einsatz gescheitert in Welle ' + G.wave + ' von 3.', 'Masten abgeschaltet: ' + G.mastsOff + ' / 9     Drohnen zerstört: ' + G.kills, 'Treffer: ' + G.hits + ' von ' + G.shots + ' Schüssen', '', 'Enter: neuer Einsatz'], 40, COL.warn);
+  else if (G.mode === 'won') panel('SIEG – ORRIN IST STILL', ['Alle neun Funkmasten sind abgeschaltet.', 'Drohnen zerstört: ' + G.kills + '     Schild: ' + Math.round(G.shield) + '%     Treibstoff: ' + Math.round(G.fuel) + '%', 'Treffer: ' + G.hits + ' von ' + G.shots + ' Schüssen', '', 'Enter: noch einmal fliegen'], 40);
+}
+function panel(title, lines, ts, col) {
+  const pw = Math.min(W - 40, 640), ph = 90 + lines.length * 26, x = W / 2 - pw / 2, y = H / 2 - ph / 2 - 20;
+  ctx.fillStyle = 'rgba(2,8,10,0.78)'; ctx.fillRect(x, y, pw, ph);
+  ctx.strokeStyle = col || COL.hud; ctx.lineWidth = 1.5; ctx.strokeRect(x + 0.5, y + 0.5, pw, ph);
+  text(title, W / 2, y + 52, col || COL.hud, ts, 'center');
+  lines.forEach((s, i) => text(s, W / 2, y + 90 + i * 26, '#bfeedd', 15, 'center'));
+}
+
+function render() {
+  basis();
+  ctx.save();
+  if (G.shake > 0) ctx.translate(rnd(-1, 1) * G.shake * 12, rnd(-1, 1) * G.shake * 12);
+  drawWorld();
+  ctx.restore();
+  drawHud();
+}
+
+// ---------- Eingabe ----------
+const BLOCK = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'];
+function begin() { newGame(); startWave(1); G.mode = 'play'; }
+addEventListener('keydown', e => {
+  if (BLOCK.includes(e.code)) e.preventDefault();
+  K[e.code] = true;
+  if ((e.code === 'Enter' || (e.code === 'Space' && G.mode === 'title')) && G.mode !== 'play' && G.endT <= 0) begin();
+});
+addEventListener('keyup', e => { K[e.code] = false; });
+addEventListener('blur', () => { for (const k in K) K[k] = false; });
+cv.addEventListener('mousedown', () => { if (G.mode === 'title') begin(); });
+
+G.K = K; G.update = update; G.fire = fire; G.aim = aim; G.hurt = hurt; G.startWave = startWave; G.begin = begin; G.render = render;
+
+newGame(); startWave(1); G.banner = ''; G.bannerT = 0;
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  update(dt); render(); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

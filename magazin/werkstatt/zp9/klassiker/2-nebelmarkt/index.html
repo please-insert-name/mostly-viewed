@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebelmarkt</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0e12}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{width:min(100vw,calc(100vh*1000/700));height:auto;aspect-ratio:1000/700;background:#000;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1000" height="700"></canvas>
+<script>
+'use strict';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1000, H = 700, T = 48, OX = 24, OY = 24;
+
+// ---------- Karten (12 x 12) ----------
+const TOWN = [
+  "WWWWWWWWWWWW",
+  "W..##..##..W",
+  "W..##..##..W",
+  "W..........W",
+  "W.##..N.##.W",
+  "W.##....##.W",
+  "W....M.....W",
+  "W.I........W",
+  "W..###..##.W",
+  "W..###..##.W",
+  "W....S.....W",
+  "WWWWWWWWWWWW"];
+const CELL = [
+  "############",
+  "#U...#.....#",
+  "#.##.#.###.#",
+  "#.#..#...#.#",
+  "#.#.####.#.#",
+  "#.#......#.#",
+  "#.####.###.#",
+  "#......#...#",
+  "#.####.#.###",
+  "#......#...#",
+  "#.######.B.#",
+  "############"];
+const MAPS = { town: TOWN, cell: CELL };
+
+// ---------- Daten ----------
+const rnd = () => Math.random();
+const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+const SONG = ['kein Lied', 'Marschlied', 'Wiegenlied', 'Weckruf'];
+
+function mk(id, name, cls, hp, atk, col, acts) {
+  return { id, name, cls, hp, max: hp, atk, col, acts, guard: false };
+}
+// acts: [Name, Art, Ziel] ; Ziel: 'e' Gegner, 'a' Freund, '' keins
+const party = [
+  mk('mara', 'Mara', 'Kriegerin', 60, 9, '#c8553d',
+    [['Hieb', 'hit', 'e'], ['Wache', 'guard', ''], ['Wuchtschlag', 'heavy', 'e'], ['Warten', 'wait', '']]),
+  mk('linde', 'Linde', 'Sängerin', 40, 4, '#d9b44a',
+    [['Stimmstich', 'hit', 'e'], ['Marschlied', 's1', ''], ['Wiegenlied', 's2', ''], ['Weckruf', 's3', '']]),
+  mk('tobin', 'Tobin', 'Schütze', 44, 8, '#4f9d69',
+    [['Pfeil', 'hit', 'e'], ['Wache', 'guard', ''], ['Doppelschuss', 'dbl', ''], ['Warten', 'wait', '']]),
+  mk('oswin', 'Oswin', 'Heiler', 46, 5, '#6a8fd8',
+    [['Stabhieb', 'hit', 'e'], ['Wache', 'guard', ''], ['Heilen', 'heal', 'a'], ['Lichtblitz', 'bolt', 'e']])
+];
+const song = { id: 0, rounds: 0 };
+
+const ET = {
+  ratte:  { n: 'Ratte',      a: 'Die', hp: 14,  atk: 5,  v: 'beißt' },
+  pilz:   { n: 'Moderpilz',  a: 'Der', hp: 22,  atk: 6,  v: 'bestäubt' },
+  knecht: { n: 'Rostknecht', a: 'Der', hp: 34,  atk: 9,  v: 'schlägt' },
+  boss:   { n: 'Aschenbart', a: 'Der', hp: 130, atk: 12, v: 'drischt auf' }
+};
+
+// ---------- Zustand ----------
+let mode = 'title';       // title | explore | battle | over | win
+let map = 'town', px = 5, py = 10;
+let msg = 'Nebel liegt über dem Hafen. Geht mit den Pfeiltasten.';
+let steps = 0, bossDead = false, B = null, uidc = 0;
+const hist = [];          // Rundenprotokoll aller Kämpfe (für Prüfung)
+
+function reset() {
+  party.forEach(p => { p.hp = p.max; p.guard = false; });
+  song.id = 0; song.rounds = 0;
+  map = 'town'; px = 5; py = 10; steps = 0; bossDead = false; B = null; hist.length = 0;
+  msg = 'Nebel liegt über dem Hafen. Geht mit den Pfeiltasten.';
+  mode = 'explore';
+}
+
+const alive = () => party.filter(p => p.hp > 0);
+const tileAt = (x, y) => MAPS[map][y][x];
+
+// ---------- Erkunden ----------
+function tryMove(dx, dy) {
+  const nx = px + dx, ny = py + dy;
+  if (nx < 0 || ny < 0 || nx > 11 || ny > 11) return;
+  const t = tileAt(nx, ny);
+  if (t === '#' || t === 'W') { msg = map === 'town' ? 'Dort ist kein Durchkommen.' : 'Kalter Stein.'; return; }
+  if (t === 'N') { msg = 'Hafenmeisterin: „Der Schlegel? Im Keller unter dem Markt. Die Luke steht in der Mitte.“'; return; }
+  px = nx; py = ny; steps++;
+  if (t === 'I') {
+    party.forEach(p => { p.hp = p.max; });
+    msg = 'Herberge „Zum nassen Anker“: Alle schlafen sich gesund.';
+    return;
+  }
+  if (t === 'M') { changeMap('cell', 1, 2, 'Ihr steigt durch die Luke in den Keller.'); return; }
+  if (t === 'U') { changeMap('town', 5, 7, 'Ihr klettert zurück auf den nebligen Markt.'); return; }
+  if (t === 'B' && !bossDead) { msg = 'Der Aschenbart steht auf dem Schlegel!'; startBattle(['boss'], true); return; }
+  if (t === 'B' && bossDead) { msg = 'Hier lag der Glockenschlegel.'; return; }
+  msg = map === 'town' ? 'Nebel wallt zwischen den Häusern.' : 'Tropfen fallen von der Decke.';
+  if (map === 'cell' && steps % 1 === 0) {
+    enc = (enc || 0) + 1;
+    if (enc >= 4 && rnd() < 0.16) {
+      enc = 0;
+      const n = ri(1, 3), pool = ['ratte', 'ratte', 'pilz', 'knecht'];
+      startBattle(Array.from({ length: n }, () => pool[ri(0, pool.length - 1)]), false);
+    }
+  }
+}
+let enc = 0;
+
+function changeMap(m, x, y, text) { map = m; px = x; py = y; msg = text; enc = 0; }
+
+// ---------- Kampf ----------
+function startBattle(types, boss) {
+  const cnt = {}; types.forEach(t => cnt[t] = (cnt[t] || 0) + 1);
+  const seen = {};
+  const enemies = types.map(t => {
+    seen[t] = (seen[t] || 0) + 1;
+    const d = ET[t];
+    const label = cnt[t] > 1 ? d.n + ' ' + String.fromCharCode(64 + seen[t]) : d.n;
+    return { uid: 'e' + (++uidc), type: t, d, label, hp: d.hp, max: d.hp, atk: d.atk, boss: !!boss, flash: 0 };
+  });
+  B = { enemies, round: 0, phase: 'choose', order: [], ci: 0, choices: {}, pend: null, queue: [], log: [], boss: !!boss, result: null, rec: null, timer: 0 };
+  B.log.push(boss ? 'Der Aschenbart erhebt sich aus dem Nebel!' : 'Ein Kampf beginnt: ' + enemies.map(e => e.d.a.toLowerCase() === 'die' ? 'die ' + e.label : 'der ' + e.label).join(', ') + '.');
+  mode = 'battle';
+  beginChoose();
+}
+function aliveE() { return B.enemies.filter(e => e.hp > 0); }
+function eName(e) { return e.d.a + ' ' + e.label; }
+function eNameL(e) { return (e.d.a === 'Der' ? 'den' : 'die') + ' ' + e.label; }
+
+function beginChoose() {
+  B.round++;
+  party.forEach(p => p.guard = false);
+  B.order = party.map((p, i) => i).filter(i => party[i].hp > 0);
+  B.ci = 0; B.choices = {}; B.pend = null; B.phase = 'choose';
+  B.log.push('— Runde ' + B.round + ' —');
+}
+const curMember = () => party[B.order[B.ci]];
+
+function battleKey(k) {
+  if (B.phase === 'end') {
+    if (k === 'Enter' || k === ' ') {
+      if (B.result === 'win') {
+        if (B.boss) { bossDead = true; mode = 'win'; }
+        else { mode = 'explore'; msg = 'Der Weg ist frei. Weiter durch den Keller.'; }
+      }
+    }
+    return;
+  }
+  if (B.phase === 'resolve') { if (k === 'Enter' || k === ' ') step(); return; }
+  if (k === 'Backspace' || k === 'Escape') {
+    if (B.phase === 'target') { B.phase = 'choose'; B.pend = null; }
+    else if (B.ci > 0) { B.ci--; delete B.choices[B.order[B.ci]]; }
+    return;
+  }
+  if (!/^[1-4]$/.test(k)) return;
+  const d = +k - 1;
+  if (B.phase === 'choose') {
+    const m = curMember(), a = m.acts[d];
+    if (a[2] === 'e') {
+      const el = aliveE();
+      if (el.length === 1) commit(d, el[0].uid); else { B.pend = d; B.phase = 'target'; }
+    } else if (a[2] === 'a') { B.pend = d; B.phase = 'target'; }
+    else commit(d, null);
+  } else if (B.phase === 'target') {
+    const m = curMember(), a = m.acts[B.pend];
+    if (a[2] === 'e') {
+      const el = aliveE(); if (d < el.length) commit(B.pend, el[d].uid);
+    } else if (party[d].hp > 0) commit(B.pend, party[d].id);
+  }
+}
+function commit(d, target) {
+  B.choices[B.order[B.ci]] = { d, target };
+  B.ci++; B.pend = null; B.phase = 'choose';
+  if (B.ci >= B.order.length) startResolve();
+}
+
+function startResolve() {
+  const q = [];
+  const linde = party[1];
+  const order = B.order.slice();
+  const singerIn = order.includes(1);
+  if (singerIn) { q.push({ k: 'p', i: 1 }); q.push({ k: 'tick' }); }
+  order.filter(i => i !== 1).forEach(i => q.push({ k: 'p', i }));
+  aliveE().forEach(e => q.push({ k: 'e', e }));
+  B.queue = q; B.phase = 'resolve'; B.timer = 0;
+  B.rec = { round: B.round, battle: B.id, startParty: order.map(i => party[i].id), startEnemies: aliveE().map(e => e.uid), turns: [], ticks: [] };
+  hist.push(B.rec);
+}
+
+function dmgTo(m, mult) {
+  let v = m.atk * (0.85 + rnd() * 0.3) * mult;
+  if (song.id === 1 && party[1].hp > 0) v *= 1.5;
+  return Math.max(1, Math.round(v));
+}
+function hurtEnemy(m, e, mult, verb) {
+  const v = dmgTo(m, mult);
+  e.hp = Math.max(0, e.hp - v); e.flash = 0.25;
+  B.log.push(m.name + ' ' + verb + ' ' + eNameL(e) + ' (-' + v + ')' + (song.id === 1 && party[1].hp > 0 ? ' *' : ''));
+  if (e.hp <= 0) B.log.push(eName(e) + ' fällt.');
+}
+function pickEnemy(uid) {
+  let e = B.enemies.find(x => x.uid === uid && x.hp > 0);
+  if (!e) e = aliveE()[0];
+  return e;
+}
+function hurtParty(e, p, v, verb) {
+  if (p.guard) v = Math.ceil(v / 2);
+  p.hp = Math.max(0, p.hp - v);
+  B.log.push(eName(e) + ' ' + verb + ' ' + p.name + ' (-' + v + ')' + (p.guard ? ' [Wache]' : ''));
+  if (p.hp <= 0) {
+    B.log.push(p.name + ' fällt aus.');
+    if (p.id === 'linde' && song.id) { song.id = 0; song.rounds = 0; B.log.push('Das Lied verstummt.'); }
+  }
+}
+
+function step() {
+  if (B.phase !== 'resolve') return;
+  const it = B.queue.shift();
+  if (it) {
+    if (it.k === 'tick') doTick();
+    else if (it.k === 'p') partyTurn(it.i);
+    else enemyTurn(it.e);
+  }
+  // Ende prüfen
+  if (aliveE().length === 0) {
+    B.phase = 'end'; B.result = 'win'; B.queue = [];
+    B.log.push(B.boss ? 'Der Aschenbart sinkt zusammen. Der Glockenschlegel gehört euch!' : 'Sieg! Die Gruppe sammelt sich.');
+    party.forEach(p => { if (p.hp <= 0) { p.hp = Math.ceil(p.max * 0.25); B.log.push(p.name + ' rafft sich auf.'); } });
+    return;
+  }
+  if (alive().length === 0) { B.phase = 'end'; B.result = 'lose'; mode = 'over'; return; }
+  if (B.queue.length === 0) { B.rec.complete = true; beginChoose(); }
+}
+function flush() { let n = 0; while (mode === 'battle' && B.phase === 'resolve' && n++ < 200) step(); }
+
+function doTick() {
+  if (song.id === 0 || party[1].hp <= 0) return;
+  song.rounds++;
+  B.rec.ticks.push(song.id);
+  if (song.id === 1) B.log.push('Das Marschlied wirkt weiter: mehr Schaden (Takt ' + song.rounds + ').');
+  else if (song.id === 2) B.log.push('Das Wiegenlied wirkt weiter: Gegner werden schläfrig (Takt ' + song.rounds + ').');
+  else {
+    const parts = [];
+    alive().forEach(p => { const h = Math.min(p.max - p.hp, 6); p.hp += h; parts.push(p.name + ' +' + h); });
+    B.log.push('Der Weckruf wirkt weiter (Takt ' + song.rounds + '): ' + parts.join(', '));
+  }
+}
+
+function partyTurn(i) {
+  const m = party[i];
+  const rec = { id: m.id, aliveAtTurn: m.hp > 0, acted: false };
+  B.rec.turns.push(rec);
+  if (m.hp <= 0) return;
+  rec.acted = true;
+  const ch = B.choices[i], a = m.acts[ch.d], kind = a[1];
+  if (kind === 'hit') hurtEnemy(m, pickEnemy(ch.target), 1, 'trifft');
+  else if (kind === 'heavy') {
+    const e = pickEnemy(ch.target);
+    if (rnd() < 0.25) B.log.push(m.name + ' holt zum Wuchtschlag aus und verfehlt ' + eNameL(e) + '.');
+    else hurtEnemy(m, e, 1.9, 'zerschmettert');
+  }
+  else if (kind === 'dbl') { for (let k = 0; k < 2; k++) { const l = aliveE(); if (l.length) hurtEnemy(m, l[ri(0, l.length - 1)], 0.8, 'durchbohrt'); } }
+  else if (kind === 'bolt') hurtEnemy(m, pickEnemy(ch.target), 2.3, 'blitzt');
+  else if (kind === 'heal') {
+    const p = party.find(x => x.id === ch.target);
+    if (p && p.hp > 0) { const h = Math.min(p.max - p.hp, 14 + ri(0, 4)); p.hp += h; B.log.push(m.name + ' heilt ' + p.name + ' (+' + h + ')'); }
+    else B.log.push(m.name + ' heilt ins Leere.');
+  }
+  else if (kind === 'guard') { m.guard = true; B.log.push(m.name + ' geht in Deckung.'); }
+  else if (kind === 'wait') B.log.push(m.name + ' wartet ab.');
+  else if (kind[0] === 's') {
+    const id = +kind[1];
+    if (song.id === id) B.log.push('Linde hält das ' + SONG[id] + ' aufrecht.');
+    else { song.id = id; song.rounds = 0; B.log.push('Linde beginnt das ' + SONG[id] + '.'); }
+  }
+}
+
+function enemyTurn(e) {
+  const rec = { id: e.uid, aliveAtTurn: e.hp > 0, acted: false };
+  B.rec.turns.push(rec);
+  if (e.hp <= 0) return;
+  rec.acted = true;
+  if (song.id === 2 && party[1].hp > 0 && rnd() < (e.boss ? 0.3 : 0.5)) {
+    B.log.push(eName(e) + ' setzt aus (Wiegenlied).'); return;
+  }
+  const targets = alive();
+  if (e.boss && rnd() < 0.3) {
+    B.log.push('Der Aschenbart hüllt alle in Nebel und schlägt zu!');
+    targets.forEach(p => hurtParty(e, p, Math.round(e.atk * 0.5 * (0.8 + rnd() * 0.4)), 'trifft'));
+    return;
+  }
+  const p = targets[ri(0, targets.length - 1)];
+  hurtParty(e, p, Math.max(1, Math.round(e.atk * (0.8 + rnd() * 0.4))), e.d.v);
+}
+
+// ---------- Eingabe ----------
+window.addEventListener('keydown', ev => {
+  const k = ev.key;
+  if (k.startsWith('Arrow') || k === ' ') ev.preventDefault();
+  if (mode === 'title') { if (k === 'Enter' || k === ' ') reset(); return; }
+  if (mode === 'over' || mode === 'win') { if (k === 'r' || k === 'R' || k === 'Enter') reset(); return; }
+  if (mode === 'explore') {
+    if (k === 'ArrowUp') tryMove(0, -1);
+    else if (k === 'ArrowDown') tryMove(0, 1);
+    else if (k === 'ArrowLeft') tryMove(-1, 0);
+    else if (k === 'ArrowRight') tryMove(1, 0);
+    return;
+  }
+  if (mode === 'battle') battleKey(k);
+});
+
+// ---------- Zeichnen: Hilfen ----------
+function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+function txt(s, x, y, size, c, align, font) {
+  g.font = (size || 16) + 'px ' + (font || 'Georgia, serif'); g.fillStyle = c || '#e8e4da'; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  g.fillText(s, x, y);
+}
+function mono(s, x, y, size, c, align) { txt(s, x, y, size, c, align, '"DejaVu Sans Mono", Consolas, monospace'); }
+function bar(x, y, w, h, v, max, col) {
+  rect(x, y, w, h, '#1a1d22'); rect(x, y, Math.max(0, w * v / max), h, col);
+  g.strokeStyle = '#000'; g.lineWidth = 1; g.strokeRect(x + .5, y + .5, w - 1, h - 1);
+}
+function panel(x, y, w, h) {
+  rect(x, y, w, h, 'rgba(16,20,26,.92)'); g.strokeStyle = '#6c7480'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, w - 2, h - 2);
+}
+function ellipse(x, y, rx, ry, c) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); }
+function poly(pts, c) { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+
+// ---------- Zeichnen: Karte ----------
+function drawTile(ch, x, y, t) {
+  const X = OX + x * T, Y = OY + y * T;
+  if (map === 'town') {
+    if (ch === 'W') {
+      rect(X, Y, T, T, '#264a5e');
+      g.strokeStyle = '#3d6c85'; g.lineWidth = 2;
+      for (let k = 0; k < 3; k++) { g.beginPath(); const yy = Y + 10 + k * 14; for (let s = 0; s <= T; s += 4) g.lineTo(X + s, yy + Math.sin((s + t * 40 + x * 7 + k * 13) / 6) * 2.5); g.stroke(); }
+      return;
+    }
+    rect(X, Y, T, T, '#5d5a52');
+    g.strokeStyle = '#4a4841'; g.lineWidth = 1; g.strokeRect(X + .5, Y + .5, T - 1, T - 1);
+    rect(X + 6, Y + 8, 10, 6, '#68655c'); rect(X + 28, Y + 30, 12, 7, '#68655c'); rect(X + 22, Y + 10, 8, 5, '#524f47');
+    if (ch === '#') {
+      rect(X, Y, T, T, '#7a5a44'); rect(X, Y, T, 14, '#8b3a2e');
+      for (let k = 0; k < T; k += 12) rect(X + k, Y + 12, 6, 3, '#6b2b22');
+      rect(X + 8, Y + 22, 12, 12, '#d9b44a'); rect(X + 28, Y + 22, 12, 12, '#2d2f35');
+      g.strokeStyle = '#3a2a20'; g.lineWidth = 2; g.strokeRect(X + 8, Y + 22, 12, 12);
+    } else if (ch === 'I') {
+      rect(X + 3, Y + 6, T - 6, T - 8, '#6e4f3a'); poly([[X, Y + 8], [X + T / 2, Y - 2], [X + T, Y + 8]], '#3f5f48');
+      rect(X + 16, Y + 22, 16, 22, '#2a1d14'); ellipse(X + 39, Y + 24, 4, 5, '#f2c75c');
+      rect(X + 6, Y + 14, 14, 4, '#d9b44a');
+    } else if (ch === 'N') {
+      ellipse(X + 24, Y + 40, 12, 4, 'rgba(0,0,0,.35)');
+      poly([[X + 24, Y + 18], [X + 36, Y + 42], [X + 12, Y + 42]], '#3d5a8c'); ellipse(X + 24, Y + 14, 7, 7, '#e0b895');
+      rect(X + 17, Y + 4, 14, 5, '#cfd5dc');
+    } else if (ch === 'M') {
+      rect(X + 4, Y + 4, T - 8, T - 8, '#4a3626'); g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.strokeRect(X + 4, Y + 4, T - 8, T - 8);
+      g.strokeStyle = '#d9b44a'; g.lineWidth = 4; g.beginPath(); g.arc(X + 24, Y + 24, 8, 0, 7); g.stroke();
+      rect(X + 22, Y + 8, 4, 8, '#8f6a1e');
+    }
+  } else {
+    if (ch === '#') {
+      rect(X, Y, T, T, '#2a2c33');
+      g.strokeStyle = '#1a1b20'; g.lineWidth = 2;
+      g.strokeRect(X + 1, Y + 1, T - 2, 23); g.strokeRect(X + 1, Y + 24, T - 2, 23);
+      g.beginPath(); g.moveTo(X + 16, Y + 1); g.lineTo(X + 16, Y + 24); g.moveTo(X + 34, Y + 24); g.lineTo(X + 34, Y + 47); g.stroke();
+    } else {
+      rect(X, Y, T, T, '#3c3a38'); g.strokeStyle = '#2f2d2b'; g.lineWidth = 1; g.strokeRect(X + .5, Y + .5, T - 1, T - 1);
+      rect(X + 10, Y + 12, 8, 5, '#46433f'); rect(X + 30, Y + 32, 9, 5, '#46433f');
+      if (ch === 'U') {
+        for (let k = 0; k < 4; k++) rect(X + 6 + k * 3, Y + 6 + k * 10, T - 12 - k * 6, 8, k % 2 ? '#8a8579' : '#a39d8f');
+        txt('↑', X + 24, Y + 34, 20, '#1d1d20', 'center');
+      } else if (ch === 'B') {
+        if (!bossDead) {
+          g.strokeStyle = '#8a2f2f'; g.lineWidth = 3; g.beginPath(); g.arc(X + 24, Y + 24, 16, 0, 7); g.stroke();
+          g.beginPath(); for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * 4 * Math.PI / 5; g.lineTo(X + 24 + Math.cos(a) * 16, Y + 24 + Math.sin(a) * 16); } g.closePath(); g.stroke();
+        } else {
+          rect(X + 22, Y + 8, 5, 22, '#8f6a1e'); ellipse(X + 24, Y + 34, 9, 7, '#d9b44a');
+        }
+      }
+    }
+  }
+}
+
+function drawParty(t) {
+  const X = OX + px * T, Y = OY + py * T;
+  ellipse(X + 24, Y + 40, 16, 5, 'rgba(0,0,0,.4)');
+  const off = [[-8, -6], [8, -6], [-8, 8], [8, 8]];
+  party.forEach((p, i) => {
+    const bob = Math.sin(t * 4 + i) * 1.2;
+    const c = p.hp > 0 ? p.col : '#555';
+    ellipse(X + 24 + off[i][0], Y + 26 + off[i][1] + bob, 7, 9, c);
+    ellipse(X + 24 + off[i][0], Y + 17 + off[i][1] + bob, 4.5, 4.5, p.hp > 0 ? '#ecd2b4' : '#777');
+  });
+}
+
+function drawFog(t) {
+  const town = map === 'town';
+  for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) {
+    const d = Math.hypot(x - px, y - py);
+    const a = Math.min(1, Math.max(0, (d - 1.8) / 3.2)) * (town ? 0.82 : 0.93);
+    if (a > 0) { g.fillStyle = town ? 'rgba(205,214,222,' + a + ')' : 'rgba(4,4,8,' + a + ')'; g.fillRect(OX + x * T, OY + y * T, T, T); }
+  }
+  if (town) {
+    for (let k = 0; k < 14; k++) {
+      const cx = OX + ((k * 97 + t * (8 + k % 4 * 3)) % 700) - 60, cy = OY + (k * 53 % 560) + 20;
+      const d = Math.hypot((cx - OX) / T - 0.5 - px, (cy - OY) / T - 0.5 - py);
+      if (d < 2.2) continue;
+      const gr = g.createRadialGradient(cx, cy, 4, cx, cy, 70);
+      gr.addColorStop(0, 'rgba(225,230,235,.30)'); gr.addColorStop(1, 'rgba(225,230,235,0)');
+      g.save(); g.beginPath(); g.rect(OX, OY, 12 * T, 12 * T); g.clip(); g.fillStyle = gr; g.fillRect(cx - 70, cy - 70, 140, 140); g.restore();
+    }
+  }
+}
+
+function drawPartyPanel(x, y, w, hl) {
+  party.forEach((p, i) => {
+    const Y = y + i * 74;
+    panel(x, Y, w, 66);
+    ellipse(x + 24, Y + 33, 11, 13, p.hp > 0 ? p.col : '#555');
+    txt(p.name, x + 46, Y + 24, 18, p.hp > 0 ? '#f0ece0' : '#8a8a8a');
+    txt(p.cls, x + 46, Y + 42, 13, '#9aa3ad');
+    bar(x + 46, Y + 48, w - 62, 10, p.hp, p.max, p.hp / p.max > .5 ? '#5aa469' : p.hp / p.max > .25 ? '#d0a53d' : '#c4493d');
+    mono(p.hp + '/' + p.max, x + w - 12, Y + 24, 14, '#f0ece0', 'right');
+    if (p.hp <= 0) txt('ausgefallen', x + w - 12, Y + 42, 13, '#c4493d', 'right');
+  });
+}
+
+function drawExplore(t) {
+  rect(0, 0, W, H, '#10141a');
+  const m = MAPS[map];
+  for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) drawTile(m[y][x], x, y, t);
+  drawParty(t);
+  drawFog(t);
+  g.strokeStyle = '#6c7480'; g.lineWidth = 3; g.strokeRect(OX - 1.5, OY - 1.5, 12 * T + 3, 12 * T + 3);
+  // Seitenleiste
+  txt(map === 'town' ? 'Nebelhafen' : 'Keller unter dem Markt', 640, 44, 26, '#e8e4da');
+  txt('Suche: der gestohlene Glockenschlegel', 640, 68, 14, '#9aa3ad');
+  drawPartyPanel(640, 90, 336);
+  panel(640, 396, 336, 60);
+  txt('Lied der Sängerin', 654, 418, 13, '#9aa3ad');
+  txt(song.id ? SONG[song.id] + ' (Takt ' + song.rounds + ')' : 'keines gesungen', 654, 444, 19, song.id ? '#f2c75c' : '#8a8a8a');
+  panel(640, 470, 336, 130);
+  const ls = wrap(msg, 36);
+  ls.slice(0, 5).forEach((l, i) => txt(l, 654, 498 + i * 22, 16, '#e8e4da'));
+  txt('Pfeiltasten: gehen', 640, 630, 14, '#9aa3ad');
+  txt(map === 'town' ? 'Herberge heilt, Luke führt in den Keller' : 'Kämpfe warten im Dunkeln. Boss im Südosten.', 640, 652, 14, '#9aa3ad');
+}
+function wrap(s, n) {
+  const out = []; let l = '';
+  s.split(' ').forEach(w => { if ((l + ' ' + w).trim().length > n) { out.push(l); l = w; } else l = (l + ' ' + w).trim(); });
+  if (l) out.push(l); return out;
+}
+
+// ---------- Zeichnen: Gegner ----------
+function drawEnemy(e, cx, cy, s, t, flashing) {
+  const bob = Math.sin(t * 2 + cx) * 3, y = cy + bob;
+  const dead = e.hp <= 0;
+  g.save();
+  if (dead) g.globalAlpha = 0.18;
+  const f = flashing ? '#ffffff' : null;
+  ellipse(cx, cy + 62 * s, 54 * s, 9 * s, 'rgba(0,0,0,.4)');
+  if (e.type === 'ratte') {
+    g.strokeStyle = f || '#c79a8e'; g.lineWidth = 4 * s; g.beginPath(); g.moveTo(cx - 44 * s, y + 30 * s); g.quadraticCurveTo(cx - 80 * s, y + 10 * s, cx - 70 * s, y + 55 * s); g.stroke();
+    ellipse(cx, y + 35 * s, 46 * s, 27 * s, f || '#7a746d');
+    poly([[cx + 28 * s, y + 20 * s], [cx + 78 * s, y + 38 * s], [cx + 28 * s, y + 55 * s]], f || '#8b847c');
+    ellipse(cx + 24 * s, y + 14 * s, 9 * s, 9 * s, f || '#a39a90'); ellipse(cx + 8 * s, y + 12 * s, 8 * s, 8 * s, f || '#a39a90');
+    ellipse(cx + 48 * s, y + 34 * s, 4 * s, 4 * s, '#d83a3a');
+    ellipse(cx + 78 * s, y + 38 * s, 4 * s, 4 * s, '#2a1d14');
+    rect(cx - 16 * s, y + 56 * s, 7 * s, 8 * s, f || '#5a554f'); rect(cx + 16 * s, y + 56 * s, 7 * s, 8 * s, f || '#5a554f');
+  } else if (e.type === 'pilz') {
+    rect(cx - 16 * s, y + 20 * s, 32 * s, 44 * s, f || '#c9c2a6');
+    g.fillStyle = f || '#5f7f3c'; g.beginPath(); g.ellipse(cx, y + 18 * s, 62 * s, 46 * s, 0, Math.PI, 0); g.fill();
+    ellipse(cx - 24 * s, y - 6 * s, 9 * s, 7 * s, '#a8c070'); ellipse(cx + 20 * s, y - 14 * s, 7 * s, 6 * s, '#a8c070'); ellipse(cx + 36 * s, y + 4 * s, 6 * s, 5 * s, '#a8c070');
+    ellipse(cx - 7 * s, y + 36 * s, 3.5 * s, 4 * s, '#2a1d14'); ellipse(cx + 7 * s, y + 36 * s, 3.5 * s, 4 * s, '#2a1d14');
+    for (let k = 0; k < 5; k++) ellipse(cx - 40 * s + k * 20 * s + Math.sin(t * 3 + k) * 4, y - 40 * s - (k % 2) * 14 * s - ((t * 12 + k * 9) % 18), 3 * s, 3 * s, 'rgba(180,210,120,.6)');
+  } else if (e.type === 'knecht') {
+    rect(cx - 30 * s, y + 6 * s, 60 * s, 56 * s, f || '#8c5a3c');
+    rect(cx - 22 * s, y + 14 * s, 44 * s, 12 * s, f || '#a8714a'); rect(cx - 22 * s, y + 34 * s, 44 * s, 10 * s, f || '#7a4a30');
+    ellipse(cx, y - 10 * s, 20 * s, 22 * s, f || '#9a9a9f'); rect(cx - 14 * s, y - 10 * s, 28 * s, 6 * s, '#15161a');
+    rect(cx - 2 * s, y - 36 * s, 4 * s, 12 * s, f || '#b04a2a');
+    rect(cx + 34 * s, y - 6 * s, 8 * s, 70 * s, f || '#6a6a70'); poly([[cx + 30 * s, y - 6 * s], [cx + 46 * s, y - 6 * s], [cx + 38 * s, y - 28 * s]], f || '#b8b8bd');
+    rect(cx - 52 * s, y + 10 * s, 20 * s, 30 * s, f || '#7a4a30');
+    for (let k = 0; k < 4; k++) ellipse(cx - 20 * s + k * 14 * s, y + 52 * s, 3 * s, 3 * s, '#b0502a');
+  } else {
+    // Aschenbart (Endgegner)
+    poly([[cx, y - 70 * s], [cx + 80 * s, y + 66 * s], [cx - 80 * s, y + 66 * s]], f || '#2b2833');
+    poly([[cx, y - 55 * s], [cx + 54 * s, y + 66 * s], [cx - 54 * s, y + 66 * s]], f || '#3a3644');
+    ellipse(cx, y - 40 * s, 30 * s, 32 * s, f || '#cfc7b8');
+    poly([[cx - 34 * s, y - 36 * s], [cx + 34 * s, y - 36 * s], [cx + 10 * s, y + 36 * s], [cx, y + 52 * s], [cx - 10 * s, y + 36 * s]], f || '#b6b0a6');
+    poly([[cx - 32 * s, y - 62 * s], [cx, y - 96 * s], [cx + 32 * s, y - 62 * s]], f || '#1d1b24');
+    ellipse(cx - 11 * s, y - 42 * s, 5 * s, 5 * s, '#e8523a'); ellipse(cx + 11 * s, y - 42 * s, 5 * s, 5 * s, '#e8523a');
+    rect(cx + 66 * s, y - 30 * s, 8 * s, 96 * s, f || '#6a4a2c'); ellipse(cx + 70 * s, y - 36 * s, 22 * s, 16 * s, f || '#d9b44a');
+    for (let k = 0; k < 6; k++) ellipse(cx - 90 * s + k * 36 * s, y + 66 * s - ((t * 20 + k * 11) % 40), 5 * s, 5 * s, 'rgba(160,160,170,.35)');
+  }
+  g.restore();
+}
+
+function drawBattle(t) {
+  // Hintergrund
+  const gr = g.createLinearGradient(0, 0, 0, 290);
+  gr.addColorStop(0, map === 'cell' ? '#17151c' : '#2a3038'); gr.addColorStop(1, map === 'cell' ? '#2a2724' : '#454a50');
+  rect(0, 0, W, 290, gr);
+  rect(0, 270, W, 20, '#1f1d1b');
+  for (let k = 0; k < 8; k++) { const cx = ((k * 160 + t * 12) % 1160) - 80; const f = g.createRadialGradient(cx, 230, 4, cx, 230, 120); f.addColorStop(0, 'rgba(210,218,226,.18)'); f.addColorStop(1, 'rgba(210,218,226,0)'); g.fillStyle = f; g.fillRect(cx - 120, 110, 240, 240); }
+  // Gegner
+  const n = B.enemies.length, big = B.boss;
+  B.enemies.forEach((e, i) => {
+    const cx = big ? 500 : (W / 2 + (i - (n - 1) / 2) * 270), cy = big ? 150 : 135, s = big ? 1.25 : 1;
+    drawEnemy(e, cx, cy, s, t, e.flash > 0);
+    const w = 150, x = cx - w / 2, yy = big ? 250 : 238;
+    if (e.hp > 0) {
+      txt(e.label, cx, yy - 4, 15, '#f0ece0', 'center');
+      bar(x, yy + 2, w, 9, e.hp, e.max, '#c4493d');
+      mono(e.hp + '/' + e.max, cx, yy + 25, 12, '#c8ccd2', 'center');
+    }
+    if (B.phase === 'target' && curMember().acts[B.pend][2] === 'e' && e.hp > 0) {
+      const idx = aliveE().indexOf(e) + 1;
+      ellipse(cx, cy - 78 * s - 6, 15, 15, '#f2c75c'); txt(String(idx), cx, cy - 78 * s, 20, '#1a1a1a', 'center');
+    }
+    e.flash = Math.max(0, e.flash - 0.016);
+  });
+  // Log
+  panel(24, 296, 952, 190);
+  const lines = B.log.slice(-7);
+  lines.forEach((l, i) => mono(l, 42, 326 + i * 25, 17, i === lines.length - 1 ? '#ffffff' : '#a9b0b8'));
+  // Menü
+  panel(24, 494, 952, 64);
+  if (B.phase === 'choose' || B.phase === 'target') {
+    const m = curMember();
+    if (B.phase === 'choose') {
+      txt(m.name + ' (' + m.cls + '):', 42, 520, 18, m.col);
+      m.acts.forEach((a, i) => mono('[' + (i + 1) + '] ' + a[0], 42 + i * 232, 546, 16, '#f0ece0'));
+      mono('Rücktaste: zurück', 960, 520, 12, '#8d96a0', 'right');
+    } else {
+      const a = m.acts[B.pend];
+      txt(m.name + ' — ' + a[0] + ': Ziel wählen', 42, 520, 18, m.col);
+      if (a[2] === 'e') aliveE().forEach((e, i) => mono('[' + (i + 1) + '] ' + e.label, 42 + i * 232, 546, 16, '#f0ece0'));
+      else party.forEach((p, i) => mono('[' + (i + 1) + '] ' + p.name, 42 + i * 232, 546, 16, p.hp > 0 ? '#f0ece0' : '#666'));
+      mono('Rücktaste: zurück', 960, 520, 12, '#8d96a0', 'right');
+    }
+  } else if (B.phase === 'resolve') {
+    txt('Die Runde läuft …', 42, 520, 18, '#f2c75c'); mono('Enter oder Leertaste: schneller', 42, 546, 15, '#a9b0b8');
+  } else if (B.phase === 'end') {
+    txt(B.result === 'win' ? 'Gewonnen!' : 'Niedergeschlagen …', 42, 520, 18, '#f2c75c');
+    mono(B.result === 'win' ? 'Enter: weiter' : '', 42, 546, 15, '#a9b0b8');
+  }
+  // Gruppe
+  party.forEach((p, i) => {
+    const x = 24 + i * 242, y = 566, w = 230;
+    const active = B.phase !== 'resolve' && B.phase !== 'end' && B.order[B.ci] === i;
+    panel(x, y, w, 124);
+    if (active) { g.strokeStyle = '#f2c75c'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, 121); }
+    ellipse(x + 26, y + 34, 12, 15, p.hp > 0 ? p.col : '#555');
+    ellipse(x + 26, y + 18, 7, 7, p.hp > 0 ? '#ecd2b4' : '#777');
+    txt(p.name, x + 48, y + 28, 19, p.hp > 0 ? '#f0ece0' : '#8a8a8a');
+    txt(p.cls, x + 48, y + 46, 13, '#9aa3ad');
+    bar(x + 12, y + 58, w - 24, 11, p.hp, p.max, p.hp / p.max > .5 ? '#5aa469' : p.hp / p.max > .25 ? '#d0a53d' : '#c4493d');
+    mono(p.hp + '/' + p.max, x + w - 12, y + 28, 14, '#f0ece0', 'right');
+    if (p.hp <= 0) txt('ausgefallen', x + w - 12, y + 46, 13, '#c4493d', 'right');
+    else if (p.guard) txt('Wache', x + w - 12, y + 46, 13, '#6a8fd8', 'right');
+    const ci = B.order.indexOf(i);
+    let plan = '';
+    if (B.phase === 'choose' || B.phase === 'target') { if (B.choices[i]) plan = '→ ' + p.acts[B.choices[i].d][0]; else if (active) plan = '…'; }
+    mono(plan, x + 12, y + 88, 14, '#f2c75c');
+    if (p.id === 'linde') mono(song.id ? '♪ ' + SONG[song.id] + ' (' + song.rounds + ')' : '♪ kein Lied', x + 12, y + 112, 14, song.id ? '#f2c75c' : '#777');
+    else if (p.hp > 0 && song.id === 1) mono('Marsch: +50%', x + 12, y + 112, 12, '#8d96a0');
+  });
+}
+
+// ---------- Titel / Ende ----------
+function drawTitle(t) {
+  rect(0, 0, W, H, '#10161d');
+  for (let k = 0; k < 18; k++) { const cx = ((k * 130 + t * (10 + k % 5 * 4)) % 1200) - 100, cy = 80 + (k * 71 % 560); const f = g.createRadialGradient(cx, cy, 5, cx, cy, 130); f.addColorStop(0, 'rgba(210,220,230,.22)'); f.addColorStop(1, 'rgba(210,220,230,0)'); g.fillStyle = f; g.fillRect(cx - 130, cy - 130, 260, 260); }
+  // Glocke
+  g.strokeStyle = '#8f6a1e'; g.lineWidth = 6; g.beginPath(); g.moveTo(500, 40); g.lineTo(500, 90); g.stroke();
+  g.fillStyle = '#d9b44a'; g.beginPath(); g.moveTo(450, 200); g.quadraticCurveTo(460, 100, 500, 90); g.quadraticCurveTo(540, 100, 550, 200); g.closePath(); g.fill();
+  rect(444, 196, 112, 12, '#b8922f'); ellipse(500, 222, 10, 10, '#2a1d14');
+  txt('Nebelmarkt', 500, 300, 64, '#f0ece0', 'center');
+  txt('Vier Wandernde, ein Keller, ein gestohlener Glockenschlegel.', 500, 346, 20, '#b9c2cc', 'center');
+  panel(220, 380, 560, 190);
+  mono('Pfeiltasten  gehen', 250, 416, 17, '#e8e4da');
+  mono('Ziffern 1-4  Handlung und Ziel wählen', 250, 444, 17, '#e8e4da');
+  mono('Rücktaste    Wahl zurücknehmen', 250, 472, 17, '#e8e4da');
+  mono('Enter        Kampftext schneller', 250, 500, 17, '#e8e4da');
+  mono('Linde singt: Lieder wirken bis zum nächsten Lied.', 250, 536, 15, '#f2c75c');
+  if (Math.floor(t * 1.6) % 2 === 0) txt('Enter drücken zum Start', 500, 625, 24, '#f2c75c', 'center');
+}
+function drawEnd(t) {
+  rect(0, 0, W, H, mode === 'win' ? '#14181a' : '#1a1012');
+  if (mode === 'win') {
+    ellipse(500, 250, 120, 14, 'rgba(0,0,0,.4)');
+    rect(494, 120, 12, 120, '#8f6a1e'); ellipse(500, 250, 30, 24, '#d9b44a'); ellipse(500, 250, 12, 9, '#f2dd8a');
+    txt('Der Schlegel ist wieder da', 500, 360, 44, '#f0ece0', 'center');
+    txt('Die Glocke von Nebelhafen kann wieder schlagen.', 500, 404, 20, '#b9c2cc', 'center');
+  } else {
+    txt('Der Nebel schluckt die Gruppe', 500, 300, 44, '#e8c4c0', 'center');
+    txt('Alle vier sind gefallen.', 500, 344, 20, '#b9c2cc', 'center');
+  }
+  txt('R oder Enter: noch einmal von vorn', 500, 500, 22, '#f2c75c', 'center');
+}
+
+// ---------- Hauptschleife ----------
+let last = 0;
+function frame(ms) {
+  const t = ms / 1000, dt = Math.min(0.1, t - last); last = t;
+  if (mode === 'battle' && B.phase === 'resolve') { B.timer += dt; if (B.timer > 0.55) { B.timer = 0; step(); } }
+  g.clearRect(0, 0, W, H);
+  if (mode === 'title') drawTitle(t);
+  else if (mode === 'explore') drawExplore(t);
+  else if (mode === 'battle' || (mode === 'over' && B)) drawBattle(t);
+  else drawEnd(t);
+  if (mode === 'over' && B && B.phase === 'end') {
+    // Game-over-Hinweis über dem Kampfbild
+    panel(250, 300, 500, 90); txt('Alle sind gefallen.', 500, 340, 26, '#e8c4c0', 'center'); txt('R oder Enter: von vorn', 500, 372, 18, '#f2c75c', 'center');
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Prüfzugang (nur lesend/Hilfen, ändert die Regeln nicht)
+window.NM = {
+  get mode() { return mode; }, get map() { return map; }, get pos() { return [px, py]; },
+  get B() { return B; }, party, song, hist, flush, step, startBattle, MAPS,
+  get bossDead() { return bossDead; }, setPos(m, x, y) { map = m; px = x; py = y; }
+};
+</script>
+</body>
+</html>

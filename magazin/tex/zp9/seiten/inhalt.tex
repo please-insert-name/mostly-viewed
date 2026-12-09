@@ -1,0 +1,43 @@
+% ---------------------------------------------------------------- Inhalt
+\dunkel\rubrik{Inhalt}{mvlime}
+\newcommand{\inhaltpunkt}[4]{\noindent\begin{minipage}[t]{15mm}\vspace{0pt}\hyperref[#1]{\fontsize{24pt}{24pt}\mvdisplay\selectfont\color{mvlime}\pageref*{#1}}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-15mm\relax}\vspace{0pt}\raggedright
+  {\fontsize{6.4pt}{8.4pt}\selectfont\color{mvline}\mvlabel{#2}}\par\vspace{1mm}
+  {\fontsize{14.5pt}{16pt}\mvdisplaybold\selectfont\color{mvpaper}\hyperref[#1]{#3}\par}\vspace{1.2mm}
+  {\fontsize{9.6pt}{13.2pt}\sffamily\selectfont\color{mvpaper}\hyperref[#1]{#4}\par}\end{minipage}\par\vspace{3.6mm}}
+\newcommand{\wort}[2]{\noindent\begin{minipage}[t]{\linewidth}\raggedright{\fontsize{9.6pt}{11.6pt}\mvdisplaybold\selectfont\color{mvlime}#1}\par\vspace{0.8mm}{\fontsize{8.6pt}{11.6pt}\sffamily\selectfont #2\par}\end{minipage}\par\vspace{2.6mm}}
+{\noindent\fontsize{44pt}{42pt}\mvdisplay\selectfont Inhalt\par}\vspace{1mm}
+{\noindent\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{Ausgabe Zero Point Nine · Schwerpunkt KI und Software · Seitenzahlen sind anklickbar}}\par\vspace{5mm}
+\noindent\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\inhaltpunkt{kreativ}{Report}{Wenn die KI die Regler bedient}{Blender, TouchDesigner, Ableton, p5.js: was Agenten in Kreativprogrammen leisten und wo sie scheitern. Mit acht Steckbriefen}
+\inhaltpunkt{kuenstler}{Titel · Essay}{Bin ich noch Künstler?}{Der Agent baut, die Studentin gibt ab. Was bleibt, wie man es zeigt und was Hochschulen lehren sollten}
+\inhaltpunkt{interview}{Titel · Nachgefragt}{Acht Fragen an den Herausgeber}{Was davon ist noch deins?}
+\inhaltpunkt{zahlen}{Zahlen des Monats}{Acht Zahlen, ein Arbeitsplatz}{Von 7,2 Millionen bis null von neun}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\inhaltpunkt{schreiben}{Anleitung}{Der eigene Schreibassistent}{Ein Befehl zieht die Figuren aus der Geschichte. Zwei Wege, ein Testlauf, ein Hund}
+\inhaltpunkt{bildung}{Report}{Zwei Sätze, geprüft}{1,22 Milliarden vorgesehen, 7,2 Millionen ausgezahlt. Und wer rät wirklich zum Studienabbruch?}
+\inhaltpunkt{gespraech}{Service}{KI im Vorstellungsgespräch}{18 mögliche Fragen für sechs Branchen, mit Musterantworten}
+\inhaltpunkt{klassiker}{Werkbank}{Fünf Klassiker, fünf Prompts}{Eigene Spiele im Geist der 1980er, gebaut und ausprobiert. Und was man dabei darf}
+\inhaltpunkt{werkstatt}{Werkstatt}{So entstand dieses Heft}{Der Prozess, offengelegt. Dazu Quellen und Impressum}
+\end{minipage}
+\par\vspace{2mm}
+{\noindent\color{mvlime}\rule{\textwidth}{2.2pt}}\par\vspace{3mm}
+{\noindent\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{Kleines Wörterbuch für dieses Heft}}\par\vspace{3.5mm}
+\noindent \begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
+\wort{Agent}{Ein KI-Programm, das nicht nur antwortet, sondern selbstständig Dateien schreibt und Befehle ausführt.}
+\wort{Claude Code}{Ein solcher Agent der Firma Anthropic. Er arbeitet im Ordner eines Projekts.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
+\wort{Prompt}{Der Auftrag an eine KI, in ganzen Sätzen geschrieben.}
+\wort{MCP}{Eine offene Regel dafür, wie ein Agent ein fremdes Programm bedient. Die Anbindung heißt MCP-Server.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
+\wort{Skill}{Eine Textdatei mit einer Arbeitsanweisung. Der Agent führt sie aus, wenn man ihren Namen als Befehl tippt.}
+\wort{Repository}{Ein öffentlicher Projektordner, meist auf der Plattform GitHub.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\vspace{0pt}
+\wort{VS Code}{Ein kostenloses Schreibprogramm für Programmtext. Man kann es mit Plugins erweitern.}
+\wort{Preprint}{Eine wissenschaftliche Arbeit, die noch niemand unabhängig geprüft hat.}
+\end{minipage}
+\clearpage

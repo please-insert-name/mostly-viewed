@@ -277,6 +277,7 @@ D[2]={dur:30,
     }
     hud('Kürbiswurf',Math.max(0,this.dur-el),'↑ ↓ Winkel   –   Leertaste halten lädt die Kraft, loslassen wirft');
     // Anzeigen
+    rr(12,56,160,50,10,'rgba(20,30,45,.6)');rr(W-250,56,238,216,10,'rgba(20,30,45,.6)');
     T('Winkel: '+Math.round(this.angle)+'°',24,80,22,'#fff');
     rr(24,96,28,200,6,'rgba(20,30,45,.7)');
     const ph=this.charging||this.mode!=='aim'?this.power:0;
@@ -338,11 +339,12 @@ D[3]={dur:30,
     ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-30,0);ctx.lineTo(34,0);ctx.moveTo(0,-26);ctx.lineTo(0,26);ctx.stroke();
     ctx.restore();
     hud('Drachenflug',Math.max(0,this.dur-el),'↑ ↓ steuern den Drachen durch die fünf Ringe');
+    rr(12,56,260,66,10,'rgba(20,30,45,.55)');
     const passed=this.rings.filter(r=>r.res).length;
-    T('Ringe: '+this.rings.filter(r=>r.res&&r.res.hit).length+' von '+passed+' / 5',24,80,22,'#223');
-    T('Punkte: '+this.score(),24,108,20,'#223');
+    T('Ringe getroffen: '+this.rings.filter(r=>r.res&&r.res.hit).length+' von '+passed,24,82,20,'#fff');
+    T('Punkte: '+this.score(),24,108,20,'#ffe36a');
     // Fortschrittsleiste
-    rr(W-224,66,200,10,5,'rgba(20,30,45,.35)');rr(W-224,66,200*clamp(this.wx/this.endX,0,1),10,5,'#e8662b');
+    rr(W-224,66,200,10,5,'rgba(20,30,45,.6)');rr(W-224,66,200*clamp(this.wx/this.endX,0,1),10,5,'#e8662b');
   }
 };
 
@@ -443,7 +445,7 @@ function drawFinal(){
   ctx.fillStyle='rgba(20,30,45,.88)';rr(70,40,820,520,20,'rgba(20,30,45,.88)');
   const pl=totals();
   T('Gesamtwertung',W/2,100,44,'#ffe36a','center');
-  const cx=[110,170,420,520,620,720,830];
+  const cx=[110,170,400,495,590,685,775];
   ['Platz','Dorf','Rudern','Glocke','Kürbis','Drache','Summe'].forEach((s,i)=>T(s,cx[i]+(i>=2?35:0),150,17,'#9fb4cc',i===1?'left':'center'));
   const order=[0,1,2,3].sort((a,b)=>pl[a]-pl[b]||a-b);
   order.forEach((k,r)=>{

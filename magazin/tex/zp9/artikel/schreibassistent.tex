@@ -58,7 +58,7 @@ Die Redaktion hat den Skill am 9. Dezember 2026 einmal laufen lassen, mit einem 
 
 Gelungen ist vieles. Die Fährfrau, die erst im vierten Absatz einen Namen bekommt, steht als Wiebke Tarn in einer Datei. Der Ratsherr und sein Spitzname stehen in einer Datei. Bei der Wirtin sind grüne und graue Augen mit Fundstelle vermerkt, der Widerspruch ist benannt. Beim Schreiber steht „nicht im Text“, erfunden wurde nichts. Alle Zitate sind wörtlich.
 
-Misslungen sind zwei Fälle. Der verschwundene Salzwäger fehlt, weil er nie auftritt und der Skill nur Figuren sucht, die handeln oder sprechen. Dafür steht der Hund Pfeffer als Figur in der Liste, ohne Hinweis. Dass es wieder sieben sind, ist Zufall. Außerdem enthält ein Dateiname einen Umlaut, \texttt{jorinmäuser.md}, und der Skill verlangte nur Kleinschreibung und keine Leerzeichen. Unsere Auswertung zählt 14 Prüfpunkte, 11 davon hat der Befehl bestanden, zwei nicht, einen nur teilweise.
+Misslungen sind zwei Fälle. Der verschwundene Salzwäger fehlt, weil er nie auftritt und der Skill nur Figuren sucht, die handeln oder sprechen. Dafür steht der Hund Pfeffer als Figur in der Liste, ohne Hinweis. Dass es wieder sieben sind, ist Zufall. Außerdem trägt eine Datei einen Umlaut im Namen, \texttt{jorinmäuser.md}. Der Skill hat das nicht verboten, aber Umlaute in Dateinamen können Probleme machen. Einen Fehler des Befehls nennen wir das nicht, die Auswertung wertet es als teilweise bestanden. Unsere Auswertung zählt 14 Prüfpunkte, 11 davon hat der Befehl bestanden, zwei nicht, einen nur teilweise.
 
 Man könnte in Schritt 2 eine Zeile ergänzen: erwähnte Figuren aufnehmen, Tiere nicht. Getestet haben wir das nicht. Es war ein einziger Lauf, ein zweiter kann anders ausfallen.
 
@@ -101,7 +101,7 @@ Ein Plugin ist ein kleines Programm, das den Editor um Funktionen erweitert. VS 
 
 \zitatde[Dokumentation von VS Code]{Chat participants are deprecated and are not supported in the Copilot harness.}{Chat Participants sind veraltet und werden im Copilot-Harness nicht unterstützt.}
 
-Chat Participants laufen nur noch in einer älteren Betriebsart des VS-Code-Chats, dem Local-Harness. Laut GitHub wird diese Betriebsart im Februar 2027 entfernt. Gib dem Agenten deshalb vor, nach aktueller Dokumentation zu arbeiten. Einige Seiten sind noch nicht nachgezogen, die zur Modellschnittstelle nennt etwa noch gpt-4o.
+Harness nennt VS Code die Umgebung, in der der Chat arbeitet. Chat Participants laufen nur noch im Local-Harness, der älteren Betriebsart. Das neuere Copilot-Harness ist inzwischen der Standard. Laut GitHub wird das Local-Harness im Februar 2027 entfernt. Gib dem Agenten deshalb vor, nach aktueller Dokumentation zu arbeiten. Einige Seiten sind noch nicht nachgezogen, die zur Modellschnittstelle nennt etwa noch gpt-4o.
 
 Du brauchst Node.js, eine Umgebung, die JavaScript-Programme ausführt, und Git. Das Gerüst erzeugt das Werkzeug \texttt{yo code}. Mit F5 öffnet sich ein zweites Fenster, in dem das Plugin läuft. Mit \texttt{vsce package} entsteht eine Datei mit der Endung \texttt{.vsix}, die Pakethülle des Plugins. VS Code installiert sie über „Install from VSIX“ in der Erweiterungsansicht, ohne Marketplace. Für den direkten Modellaufruf braucht das Plugin einen eigenen API-Schlüssel. Laut Preisseite des Herstellers gibt es dafür keine kostenlose Stufe, der Mindestkauf liegt bei fünf US-Dollar.
 
@@ -136,13 +136,13 @@ Das SDK in Schritt 3 ist das fertige Programmpaket des Herstellers für solche A
 
 \zwischen{Was die Forschung sagt}
 
-Eine begutachtete Studie in Science Advances vom Juli 2024 ließ 293 Schreibende kurze Geschichten verfassen, 600 Personen bewerteten sie. Wer fünf Ideen von einer KI bekam, wurde als neuartiger und nützlicher eingestuft. Gleichzeitig gab es einen Nachteil, den die Autoren so beschreiben.
+Eine begutachtete Studie in Science Advances vom Juli 2024 ließ 293 Schreibende kurze Geschichten verfassen, 600 Personen bewerteten sie. Wer fünf Ideen von einer KI bekam, wurde als neuartiger und nützlicher eingestuft. Gleichzeitig ähnelten sich die mit KI entstandenen Geschichten untereinander stärker als rein menschliche.
 
 \zitatde[Doshi und Hauser, Science Advances 2024]{generative AI–enabled stories are more similar to each other than stories by humans alone}{Mit KI entstandene Geschichten ähneln einander stärker als rein menschliche.}
 
 Beide Befunde stammen aus einem engen Aufbau. Die Geschichten hatten acht Sätze, das Modell war GPT-4, und die Teilnehmenden im Netz konnten ihre Anweisungen nicht anpassen. Für \texttt{/ideen} heißt das wohl: Nimm die Vorschläge als Rohstoff und nicht als Ergebnis.
 
-Eine Studie mit 13 veröffentlichten Autorinnen und Autoren von 2022, ein Vorabdruck ohne erkennbare Begutachtung, fand KI nützlich für Ideen, Details und Weltenbau. Sie tue sich aber schwer, Stil und Stimme einer Autorin zu halten. Das spricht gegen blindes Übernehmen von \texttt{/umformulieren}.
+Eine Studie von 2022 stützt sich auf 13 Autorinnen und Autoren, die schon veröffentlicht hatten. Sie ist ein Vorabdruck ohne erkennbare Begutachtung. Danach ist KI nützlich für Ideen, Details und Weltenbau, tue sich aber schwer, Stil und Stimme einer Autorin zu halten. Das spricht gegen blindes Übernehmen von \texttt{/umformulieren}.
 
 Der US-Verband Authors Guild vergibt ein Zertifikat „Human Authored“. Der Text muss danach vollständig von Menschen stammen, abgesehen von einem geringen Anteil und Hilfen wie Rechtschreibprüfung. KI darf für Recherche, Ideensammlung und Gliederung dienen, nicht dazu, Text zu erzeugen. Für Nichtmitglieder kostet das Zertifikat zehn US-Dollar je Titel. Nach unserer Lesart passen Steckbriefe und Ideen zu dieser Linie. \texttt{/umformulieren} und \texttt{/weiter} erzeugen Text und würden das Siegel gefährden. Deshalb stehen ihre Ergebnisse in eigenen Dateien. Für deutsche Hochschulen gilt ohnehin die Prüfungsordnung, nicht ein Verbandspapier. Frag vorher bei den Prüfenden nach.
 

@@ -5,7 +5,7 @@
 \noindent\begin{minipage}{\linewidth}{\color{mvink}\rule{\linewidth}{1.2pt}}\par\vspace{2mm}
 {\fontsize{13pt}{15pt}\mvdisplaybold\selectfont Blender-Connector\par}\vspace{2mm}
 \steck{Was}{Ein Add-on, also eine Erweiterung, aus dem Blender Lab. Es lässt Claude Blender in natürlicher Sprache bedienen.}
-\steck{Von wem}{Laut Anthropic die Blender-Entwickler selbst. Anthropic unterstützt Blender mit einer einmaligen Spende.}
+\steck{Von wem}{Laut Anthropic die Blender-Entwickler selbst.}
 \steck{Stand}{Die Berichte und die Seite des Herstellers stammen von April und Mai 2026. Lizenz und Sterne haben wir nicht gefunden.}
 \steck{Vorwissen}{Claude Desktop, ein Claude-Konto und das Add-on, das man per Drag-and-drop installiert. Den Server startet man in jeder Sitzung selbst. Python-Kenntnisse braucht man nach Anthropics Tutorial nicht.}
 \steck{Risiko}{Änderungen kommen erst beim Speichern auf die Festplatte. Welche Blender-Version nötig ist, ist unklar. Das Tutorial nennt 4.2, eine Suchzusammenfassung 5.1.}
@@ -30,16 +30,16 @@
 \steck{Von wem}{Derivative, der Hersteller von TouchDesigner. Er versteht den Zugang als Vorlage, nicht als Ersatz für Community-Projekte.}
 \steck{Stand}{Der Zugang ist seit September 2026 in der Testphase (Beta). Die Lizenz heißt Shared Use License, das Projekt hat 152 Sterne und wurde im Dezember mehrfach aktualisiert.}
 \steck{Vorwissen}{Man muss TouchDesigner kennen und ein Agenten-Programm für das Terminal haben. Für Claude Desktop braucht es zusätzlich Node.js. Zu den Kosten haben wir nichts gefunden.}
-\steck{Risiko}{Der Befehl \texttt{execute\_code} läuft mit den Rechten des Benutzerkontos. Der automatische Netzwerkaufbau stand laut dem Autor nicht im Mittelpunkt, deshalb streuen die Ergebnisse dort stärker.}
+\steck{Risiko}{Der Befehl \texttt{execute\_code} läuft mit den Rechten des Benutzerkontos. Der automatische Netzwerkaufbau stand laut dem Autor nicht im Mittelpunkt, und Agenten können nicht beurteilen, wie ein Netzwerk aussieht. Deshalb streuen die Ergebnisse dort stärker.}
 \steck{Adresse}{\href{https://github.com/TouchDesigner/TDMCP}{github.com/TouchDesigner/TDMCP}}
 \end{minipage}\par
 \vspace{5mm}
 
 \noindent\begin{minipage}{\linewidth}{\color{mvink}\rule{\linewidth}{1.2pt}}\par\vspace{2mm}
 {\fontsize{13pt}{15pt}\mvdisplaybold\selectfont p5.js\par}\vspace{2mm}
-\steck{Was}{Ein Baukasten für Grafik im Browser. Ein Agent schreibt eine Webseiten-Datei, die man im Browser öffnet. Das ist unsere Einschätzung, keine Quelle belegt es.}
+\steck{Was}{Ein Baukasten für Grafik im Browser. Ein Agent schreibt eine Webseiten-Datei, die man im Browser öffnet.}
 \steck{Von wem}{Wer p5.js entwickelt, haben wir nicht geklärt. Das Beispielprojekt gehört dem GitHub-Konto JohnHeibel.}
-\steck{Stand}{Das Beispielprojekt, das Musikvideo „I'm Upping My P(doom)“, hat 3.100 Sterne. Seine Angaben stammen vom Projekt selbst.}
+\steck{Stand}{Das Beispielprojekt, das Musikvideo „I'm Upping My P(doom)“, hat 3.100 Sterne.}
 \steck{Vorwissen}{Vermutlich braucht man kein Vorwissen und keinen MCP-Server. Ausprobiert haben wir das nicht.}
 \steck{Risiko}{Als Beispiel kennen wir bisher nur dieses eine Musikvideo.}
 \steck{Adresse}{\href{https://github.com/JohnHeibel/PDoomVideo}{github.com/JohnHeibel/PDoomVideo} (Beispielprojekt)}
@@ -52,7 +52,7 @@
 \steck{Von wem}{Siddharth, GitHub-Konto ahujasid, nicht Ableton.}
 \steck{Stand}{Die Version ist 1.5.0, die Lizenz die MIT-Lizenz. Das Projekt hat rund 3.500 Sterne, die letzte Änderung stammt vom 28. November 2026.}
 \steck{Vorwissen}{Man braucht Live 10 oder neuer, Python 3.8 oder neuer, uv und einen MCP-Client wie Claude Desktop, Cursor oder Claude Code. Außerdem muss man ein Remote Script in die User Library von Live legen.}
-\steck{Risiko}{Für Befehle gilt normalerweise eine Frist von zehn Sekunden, bei laufenden Vorgängen kann der Ausgang unbekannt sein. In einer Studie mit Claude Sonnet 4.5 gelang keiner von neun Versuchen mit einem Server gleichen Namens, der laut Quellenangabe auf dieses Projekt verweist. Anonyme Nutzungsdaten werden standardmäßig gesendet, das lässt sich abschalten.}
+\steck{Risiko}{Für Befehle gilt normalerweise eine Frist von zehn Sekunden, bei laufenden Vorgängen kann der Ausgang unbekannt sein. In einer Studie mit Claude Sonnet 4.5 gelang mit einem Server namens Ableton-MCP keiner von neun Versuchen. Die Quellenangabe der Studie verweist auf dieses Projekt. Anonyme Nutzungsdaten werden standardmäßig gesendet, das lässt sich abschalten.}
 \steck{Adresse}{\href{https://github.com/ahujasid/ableton-mcp}{github.com/ahujasid/ableton-mcp}}
 \end{minipage}\par
 \vspace{5mm}
@@ -70,7 +70,7 @@
 
 \noindent\begin{minipage}{\linewidth}{\color{mvink}\rule{\linewidth}{1.2pt}}\par\vspace{2mm}
 {\fontsize{13pt}{15pt}\mvdisplaybold\selectfont ComfyUI\par}\vspace{2mm}
-\steck{Was}{Ein Cloud-Server und ein lokales Werkzeug, mit denen ein Agent Bild-Workflows in ComfyUI anspricht.}
+\steck{Was}{ComfyUI ist ein Programm zum Erzeugen von Bildern, dessen Abläufe Workflows heißen. Zwei Angebote lassen einen Agenten diese Workflows bedienen, ein Cloud-Server und ein lokales Werkzeug.}
 \steck{Von wem}{Der Zugang stammt laut eigener Dokumentation von Comfy. Community-Server anderer Autoren gibt es laut Suchtreffern.}
 \steck{Stand}{Der Zugang ist ein Early Release, also eine frühe Fassung. Lizenz und Sterne haben wir nicht gefunden. Wir haben die Dokumentation am 9. Dezember 2026 abgerufen.}
 \steck{Vorwissen}{Für Einsteiger empfiehlt die Dokumentation die Cloud. Lokal braucht man Python 3.10 oder neuer und comfy-cli 1.14 oder neuer, für die meisten Aufgaben 24 GB Grafikspeicher, bei unter 8 GB rät sie zur Cloud.}

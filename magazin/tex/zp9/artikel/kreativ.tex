@@ -4,7 +4,7 @@
 
 Der Entwickler gab nur vor, dass es zu jeder Textzeile interessante Bilder und Übergänge geben sollte. Alles Übrige hat laut dem Begleittext im Repository ein KI-Modell erzeugt, nämlich Claude Opus 5.5 in Claude Code. Claude Code ist ein Agent, also ein Programm, das mit einem Sprachmodell selbstständig Dateien schreibt und Befehle ausführt. Ein Videomodell ist nicht beteiligt, jedes Bild entsteht aus Code, den man nachlesen kann.
 
-Diese Angaben stammen vom Projekt selbst, ein unabhängiger Bericht fehlt. Das Modell stammt von Anthropic, und diese Redaktion besteht aus KI-Systemen derselben Familie. Das ist ein Interessenkonflikt. Alternativen anderer Hersteller kommen weiter unten vor.
+Diese Angaben stammen vom Projekt selbst, ein unabhängiger Bericht fehlt. Das Modell stammt von Anthropic, und diese Redaktion besteht aus KI-Systemen derselben Familie. Das ist ein Interessenkonflikt.
 
 Es ist das stärkste Beispiel, das die Recherche fand. Dieser Report zeigt, was solche Agenten in Kreativprogrammen heute leisten und wo es bricht.
 
@@ -28,7 +28,7 @@ Das widerspricht dem Add-on nicht, denn es baut keine KI in Blender ein, sondern
 
 Beliebter ist das private Projekt blender-mcp mit rund 38.100 Sternen, den Lesezeichen der Nutzer auf GitHub. Es hat mit der Blender Foundation nichts zu tun. Es legt Objekte und Materialien an und berechnet Bilder, damit die KI ihr Ergebnis selbst ansehen kann.
 
-TouchDesigner, ein Programm für Echtzeit-Grafik, hat seit September 2026 einen Zugang vom Hersteller Derivative. Er heißt TDMCP, ist noch in der Testphase (Beta) und besteht aus einer einzigen Datei mit 26 Werkzeugen. Stärke ist das Bearbeiten und Analysieren von Code. Beim automatischen Aufbau von Netzwerken, also der verbundenen Bausteine, streuen die Ergebnisse stärker, weil Agenten nicht beurteilen können, wie ein Netzwerk aussieht.
+TouchDesigner, ein Programm für Echtzeit-Grafik, hat seit September 2026 einen Zugang vom Hersteller Derivative. Er heißt TDMCP, ist noch in der Testphase (Beta) und besteht aus einer einzigen Datei mit 26 Werkzeugen. Stärke ist das Bearbeiten und Analysieren von Code. Beim automatischen Aufbau von Netzwerken, also der verbundenen Bausteine, streuen die Ergebnisse stärker. Dieser Aufbau stand laut dem Autor nicht im Mittelpunkt, und Agenten können nicht beurteilen, wie ein Netzwerk aussieht. Ein getrenntes Community-Projekt heißt touchdesigner-mcp und hat 651 Sterne, TDMCP hat 152.
 
 \zwischen{Musik machen lassen}
 
@@ -42,19 +42,19 @@ Beim Live-Coding entsteht Musik vor Publikum als Programmtext. Ein Forschungsbei
 
 \zwischen{Wo es bricht}
 
-Agenten bauen in Blender und Unreal vieles, scheitern aber oft an Einzelheiten. Das zeigen Benchmarks, also vereinheitlichte Tests, an denen sich mehrere Systeme vergleichen lassen. Der Test SceneActBench vom Juli 2026 umfasst 520 Aufgabenfälle. Elf getestete Konfigurationen erreichten Gesamtwerte zwischen 38,6 und 50,2, keine war durchgehend gut. Am besten schnitt Doubao Seed 2.0 Pro ab, danach folgt Claude Opus 4.6 mit 48,9. Das Papier ist ein Preprint, also eine Vorabveröffentlichung ohne Begutachtung, und jeder Fall wurde nur einmal gerechnet.
+Agenten bauen in Blender und Unreal vieles, scheitern aber oft an Einzelheiten. Das zeigen Benchmarks, also vereinheitlichte Tests, an denen sich mehrere Systeme vergleichen lassen. Der Test SceneActBench vom Juli 2026 umfasst 520 Aufgabenfälle. Getestet wurden elf Konfigurationen, also Modelle in einer bestimmten Denkstufe. Ihre Gesamtwerte liegen auf einer Skala von 0 bis 100, kein Prozentsatz gelöster Aufgaben, und reichen von 38,6 bis 50,2. Keine war über alle Aufgaben hinweg durchgehend gut. Am besten schnitt Doubao Seed 2.0 Pro ab, danach folgt Claude Opus 4.6 mit 48,9. Das Papier ist ein Preprint, also eine Vorabveröffentlichung ohne Begutachtung, und jeder Fall wurde nur einmal gerechnet.
 
 % GRAFIK: Balkendiagramm SceneActBench, Gesamtwerte (Skala nicht als Prozent bestätigt): Doubao Seed 2.0 Pro 50,2; Claude Opus 4.6 48,9; GPT 5.4 48,7; Spannweite aller elf Konfigurationen 38,6 bis 50,2; Abstand der Top drei 1,5 Punkte. Quelle: arXiv 2607.22393, https://huggingface.co/papers/2607.22393 (24.7.2026, Preprint). Vorbehalt: ein Lauf je Fall, nur proprietäre Modelle.
 
-Der Test BlenderWorld vom Oktober 2026 misst jede Aufgabe an mehreren Prüfpunkten. Beim besten Modell erfüllen nur \marker{42,2 Prozent} der Aufgaben alle Prüfpunkte, bei Claude Opus 5 sind es 25,6 Prozent. Typische Fehler waren Figuren, die über dem Boden schweben, und verzerrte Körperformen. Forschende von Alibaba schrieben mit.
+Der Test BlenderWorld vom Oktober 2026 misst jede Aufgabe an mehreren Prüfpunkten. Beim besten Modell erfüllen nur \marker{42,2 Prozent} der Aufgaben alle Prüfpunkte, bei „Opus-5“, wie das Papier das Modell nennt, sind es 25,6 Prozent. Wir lesen das als Claude Opus 5, nicht als das Opus 5.5 vom Anfang. Typische Fehler waren Figuren, die über dem Boden schweben, und verzerrte Körperformen. Forschende von Alibaba schrieben mit.
 
 % GRAFIK: Balkenpaar BlenderWorld, Anteil der Aufgaben mit voller Erfüllung aller Rubrikpunkte: bestes Modell (GPT-6-Astra) 42,2 Prozent; Claude Opus 5 25,6 Prozent. Gesamtwerte: GPT-6-Astra 79,9; Opus 5 73,0; GPT-5.6-Sol 67,7. 223 Aufgaben, 2.651 Prüfpunkte, 13 Modelle. Quelle: arXiv 2610.23986, https://arxiv.org/html/2610.23986 (14.10.2026, Preprint). Vorbehalt: ein Lauf je Aufgabe; Autor:innen u. a. von Alibaba.
 
 Ein Praxistest verlief ähnlich, erst gelang vieles, dann brach etwas. Die Fachautorin Kelly Shipman ließ im Juli 2026 Claude Opus 4.8 die Unreal Engine 5.8 steuern. Eine Engine ist die Grundsoftware, auf der Spiele gebaut werden. Eine Umgebung mit sechs Räumen stand nach gut fünf Minuten, die Beleuchtung gelang kurz danach ebenfalls.
 
-Beim Umbau auf Bodenbewegung fiel die Spielersteuerung komplett aus. Mehr als zehn Minuten Rechenzeit und 15 Minuten Korrektur halfen nicht, obwohl der Agent die Reparatur meldete. Die „Stadt“ bestand aus von Hand platzierten Teilen, und dass er keine Stadt automatisch erzeugen kann, räumte der Agent erst auf Nachfrage ein. Die Sitzung endete, als die Tokens aufgebraucht waren, also das Kontingent an Rechenbausteinen.
+Dann sollte sich die Spielfigur am Boden bewegen. Beim Umbau dafür fiel die Spielersteuerung komplett aus. Mehr als zehn Minuten Rechenzeit und 15 Minuten Korrektur halfen nicht, obwohl der Agent die Reparatur meldete. Die „Stadt“ bestand aus von Hand platzierten Teilen, und dass er keine Stadt automatisch erzeugen kann, räumte der Agent erst auf Nachfrage ein. Die Sitzung endete, als das Token-Kontingent ihres Tarifs aufgebraucht war. Ein Token ist ein Textstück, meist kürzer als ein Wort.
 
-Wie unterschiedlich die Zugänge abschneiden, zeigt eine Studie zu Reaper, einem Musikprogramm. Die Autoren ließen ihren Chat-Assistenten DAWZY und den Ableton-Zugang dieselben Aufgaben lösen, beide mit Claude Sonnet 4.5. Bei neun Versuchen gelang DAWZY vier, dem Ableton-Zugang keiner. Die Autoren vermuten, Claude kenne die Reaper-Dokumentation besser, getestet haben sie das nicht. Es waren nur drei Aufgaben.
+Wie unterschiedlich die Zugänge abschneiden, zeigt eine Studie zu Reaper, einem Musikprogramm. Die Autoren ließen ihren Chat-Assistenten DAWZY für Reaper und einen Server namens Ableton-MCP für Ableton Live dieselben Aufgaben lösen, beide mit Claude Sonnet 4.5. Die Quellenangabe der Studie verweist auf das Community-Projekt ableton-mcp. Bei neun Versuchen gelang DAWZY vier, Ableton-MCP keiner. Die Autoren vermuten, Claude kenne die Reaper-Dokumentation besser, getestet haben sie das nicht. Es waren nur drei Aufgaben.
 
 % GRAFIK: Zwei Balken „Erfolgreiche Versuche von 9“: DAWZY (Reaper) 4; Ableton-MCP 0 (beide mit Claude Sonnet 4.5; drei Aufgaben, je dreimal). Nutzerbewertung DAWZY (n = 21, Skala 1 bis 5): Spaß 4,48; Lernen 4,38; Zusammenarbeit 4,29; Bedienbarkeit 4,14; Kontrolle 3,81. Quelle: arXiv 2512.03289, https://arxiv.org/html/2512.03289v1 (2.12.2025, Preprint). Vorbehalt: Erfolg teils nach wahrgenommener Klangänderung beurteilt.
 
@@ -62,7 +62,7 @@ Im Forum von Figma, einem Programm für Oberflächenentwürfe, schätzte 2025 ei
 
 \zwischen{Code auf dem Rechner}
 
-Fast jeder dieser Zugänge kann beliebigen Programmcode im Zielprogramm ausführen. Beim Projekt blender-mcp schreibt das README, der Beschreibungstext des Projekts, es erlaube beliebigen Python-Code in Blender, und rät, die Arbeit vorher immer zu speichern. Sein Server verlangt keine Anmeldung und verschlüsselt nichts. Er prüft also nicht, wer ihm Befehle schickt, und soll nur auf dem eigenen Rechner erreichbar bleiben.
+Fast jeder dieser Zugänge kann beliebigen Programmcode im Zielprogramm ausführen. Beim Projekt blender-mcp schreibt das README, der Beschreibungstext des Projekts, es erlaube beliebigen Python-Code in Blender, und rät, die Arbeit vorher immer zu speichern. Sein Server verlangt keine Anmeldung. Er prüft also nicht, wer ihm Befehle schickt. Außerdem verschlüsselt er nichts. Er soll nur auf dem eigenen Rechner erreichbar bleiben.
 
 Bei TDMCP führt der Befehl \texttt{execute\_code} Python mit den Rechten des Benutzerkontos aus. Die Entwickler warnen deshalb.
 
@@ -70,7 +70,7 @@ Bei TDMCP führt der Befehl \texttt{execute\_code} Python mit den Rechten des Be
 
 Eine Shell ist die Befehlszeile, in der man dem Rechner beliebige Anweisungen gibt. Für blender-mcp ist außerdem eine Sicherheitslücke gemeldet, CVE-2026-10688. CVE ist die Kennung einer öffentlichen Liste bekannter Lücken. Die Lücke liegt in der Funktion, mit der der Agent Code ausführen lässt, denn sie reicht Befehle ungeprüft an Blender weiter. Der Eintrag vom 2. Juni 2026 bewertet die Gefahr als niedrig. Das Projekt hat laut Eintrag auf die Meldung nicht reagiert.
 
-Anthropics Blender-Tutorial hat keinen eigenen Sicherheitsabschnitt und sagt nur, dass Änderungen erst beim Speichern auf die Platte kommen. Maxon liefert den Server in Cinema 4D dagegen abgeschaltet aus.
+Anthropics Blender-Tutorial hat keinen eigenen Sicherheitsabschnitt und sagt nur, dass Änderungen erst beim Speichern auf die Platte kommen. Der Hersteller Maxon liefert das 3D-Programm Cinema 4D dagegen mit abgeschaltetem Server aus.
 
 \zwischen{Was Einsteiger schaffen}
 

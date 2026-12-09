@@ -1,0 +1,21 @@
+Baue ein Browserspiel mit dem Arbeitstitel „Nebelmarkt“.
+Die Welt: Vier Wandernde kommen in eine Hafenstadt, die im Nebel liegt, und
+suchen im Keller unter dem Markt den gestohlenen Glockenschlegel.
+Kernmechanik: Eine Gruppe aus vier Figuren zieht durch Stadt und Keller.
+Beides sind Raster aus 12 mal 12 Feldern, man sieht sie von oben.
+Kämpfe laufen in Runden mit Textzeilen wie „Die Ratte beißt Mara“. In jeder
+Runde wählt man für jede Figur eine Handlung, dann handeln alle nacheinander.
+Eine Figur ist die Sängerin. Ihre drei Lieder wirken als Dauereffekt, bis sie
+ein anderes beginnt oder ausfällt. Ein Lied ist nur ein Zähler ohne Ton.
+Marschlied: mehr Schaden. Wiegenlied: Gegner setzen aus. Weckruf: Heilung.
+Umfang: eine Stadt, ein Keller, vier Klassen, drei Gegnerarten, ein Endgegner.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Alles wird aus gezeichneten
+Formen und Textzeilen gebaut.
+Steuerung: Pfeiltasten zum Gehen, Zifferntasten zum Wählen der Handlung.
+Nicht übernommen werden Titel, Namen von Städten, Figuren und Gegnern,
+Zaubercodes, Karten, Texte, Grafiken und Töne eines bestehenden Spiels.
+Das Spiel ist fertig, wenn erstens ein gewähltes Lied in jeder Runde ohne
+neue Wahl wirkt und beim Liedwechsel endet, zweitens in jeder Runde jede
+lebende Figur und jeder Gegner genau einmal handelt und drittens die
+Lebenspunkte beim Wechsel zwischen Stadt und Keller erhalten bleiben.

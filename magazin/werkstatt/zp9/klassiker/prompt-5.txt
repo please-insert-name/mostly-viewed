@@ -1,0 +1,20 @@
+Baue ein Browserspiel mit dem Arbeitstitel „Gipfelfest“.
+Die Welt: Im erfundenen Hochtal Wolkenhain treten vier Dörfer beim Gipfelfest
+in vier Wettkämpfen an. Du spielst Eibenau, drei Dörfer steuert der Computer.
+Kernmechanik: Vier kurze Disziplinen von höchstens 30 Sekunden.
+Rudern: Man drückt abwechselnd Linkspfeil und Rechtspfeil im Takt.
+Glockenschlag: Ein Marker läuft hin und her, die Leertaste stoppt ihn.
+Kürbiswurf: Auf und Ab stellen den Winkel, die Leertaste lädt die Kraft.
+Drachenflug: Auf und Ab steuern den Drachen durch fünf Ringe.
+Wertung: Platz eins bis vier ergibt 4, 3, 2 oder 1 Punkt je Disziplin.
+Die Computerdörfer erreichen zufällige Werte in einem festen Bereich.
+Umfang: vier Disziplinen statt acht, eine Gesamtwertung am Schluss.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Alles ist aus gezeichneten
+Formen gebaut, Eingabe nur per Tastatur.
+Nicht übernommen werden echte Länder und Flaggen, die Disziplinen eines
+bestehenden Spiels, Titel, Namen, Texte, Grafiken und Töne.
+Das Spiel ist fertig, wenn erstens zwei gleiche Tasten hintereinander beim
+Rudern keinen Vortrieb bringen, zweitens der Glockenschlag genau dann zählt,
+wenn der Marker beim Tastendruck in der grünen Zone von 0,2 Sekunden lag,
+und drittens nach der vierten Disziplin eine Tabelle Punkte und Platz zeigt.

@@ -1,0 +1,21 @@
+Baue ein Browserspiel mit dem Arbeitstitel „Flussfehde“.
+Die Welt: Im erfundenen Flusstal Brachwasser kämpfen fünf Häuser um zehn
+Landstriche. Du bist Haus Salweide, die anderen vier steuert der Computer.
+Kernmechanik: Die Karte zeigt zehn Landstriche als Flächen mit Nachbarn.
+Jede Runde bringt jedes Haus ein Gold je Landstrich. Ein Gold kauft einen
+Trupp. Trupps ziehen in einen Nachbarstrich. Beim Angriff verliert jede Seite
+so viele Trupps, wie die schwächere Seite hat. Die stärkere Seite hält den
+Landstrich. Vor jedem Angriff gibt es das Brückenduell: Ein Marker läuft über
+einen Balken, bei Leertaste in der grünen Zone erhält der Angreifer +2 Stärke.
+Umfang: eine Karte, fünf Häuser, ein Zwischenspiel, keine weiteren Systeme.
+Der Computer wirbt Trupps und greift den schwächsten Nachbarn an.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Karte und Figuren sind gezeichnete
+Flächen und Formen.
+Steuerung: Maus zum Wählen von Landstrichen und Knöpfen, Leertaste im Duell.
+Nicht übernommen werden England, das Jahr 1149, Robin Hood, Turnier,
+Belagerung, Jungfrau, Titel, Namen, Karten, Texte, Grafiken und Töne.
+Das Spiel ist fertig, wenn erstens Trupps nur in Nachbarlandstriche ziehen,
+zweitens die Leertaste in der grünen Zone immer +2 bringt und außerhalb nie
+und drittens das Spiel mit einer Meldung endet, sobald ein Haus sechs von
+zehn Landstrichen hält.

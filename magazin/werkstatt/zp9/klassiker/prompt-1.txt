@@ -1,0 +1,21 @@
+Baue ein Browserspiel mit dem Arbeitstitel „Stollenlicht“.
+Die Welt: Drei Salzsieder steigen in ein überflutetes Salzbergwerk unter
+ihrem Dorf und suchen die verschollene Sole-Quelle. Alle Namen erfindest du.
+Kernmechanik: Der Stollen ist ein Raster aus 12 mal 12 Feldern. Man sieht
+ihn aus der Ich-Perspektive. Alles läuft in Echtzeit, es gibt keine Runden.
+Jeder Tastendruck bewegt die Gruppe genau ein Feld oder dreht sie um 90 Grad.
+Gegenstände nimmt man auf und benutzt man, indem man sie im Bild anklickt.
+Hunger und Lampenöl sinken mit der Zeit. Fertigkeiten steigen durch Gebrauch.
+Zwei von sechs selbst erfundenen Zeichen ergeben zusammen einen Zauber.
+Umfang: ein Stollen, drei Figuren, zwei Gegnerarten, drei Zauber, ein Ziel.
+Das Ziel ist die Sole-Quelle auf dem letzten Feld, dort endet das Spiel.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Wände, Gegner und Oberfläche
+werden aus gezeichneten Formen gebaut, die Tiefe in drei Stufen.
+Steuerung: Pfeiltasten zum Gehen und Drehen, Maus zum Anklicken.
+Nicht übernommen werden Titel, Namen, Texte, Karten, Grafiken, Töne, Runen
+und Zauber eines bestehenden Spiels. Reproduziere nichts aus dem Gedächtnis.
+Das Spiel ist fertig, wenn erstens jeder Tastendruck die Gruppe genau ein
+Feld bewegt, zweitens ein Angriff erst nach zwei Sekunden Abklingzeit
+wiederholbar ist und drittens eine Fertigkeit nach zehn Anwendungen um
+einen Punkt steigt.

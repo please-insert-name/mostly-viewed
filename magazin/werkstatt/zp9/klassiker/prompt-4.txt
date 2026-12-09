@@ -1,0 +1,20 @@
+Baue ein Browserspiel mit dem Arbeitstitel „Drahtwind“.
+Die Welt: Ein Wartungsgleiter fliegt über den Wüstenmond Orrin. Rostschwärme
+haben die Funkmasten des Mondes besetzt, du sollst sie abschalten.
+Kernmechanik: Man fliegt aus der Ich-Perspektive über einer ebenen Fläche.
+Alles besteht aus Drahtgitter, also nur aus Kanten. Die Bildposition ist
+Weltposition mal Brennweite geteilt durch die Tiefe. Es gibt Rostdrohnen als
+Gegner und Funkmasten als Bodenziele. Der Schild sinkt bei Treffern, der
+Treibstoff nur bei Schub. Tankbojen füllen ihn wieder auf.
+Umfang: drei Wellen mit je vier Drohnen und drei Masten, Sieg nach Welle drei.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Alle Linien werden im Code
+gezeichnet, die 3D-Rechnung schreibst du selbst.
+Steuerung: Pfeiltasten lenken die Nase, W und S regeln den Schub, die
+Leertaste feuert.
+Nicht übernommen werden Titel, Planet, Gegner, Namen, Texte, Sprachaufnahmen,
+Grafiken, Töne und die Novelle eines bestehenden Spiels.
+Das Spiel ist fertig, wenn erstens ein Schuss genau dann trifft, wenn das Ziel
+beim Abfeuern im Fadenkreuz liegt, zweitens der Treibstoff nur bei Schub
+sinkt und bei null der Schub ausfällt und drittens das Spiel bei einem
+Schild von null mit einer Meldung endet.

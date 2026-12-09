@@ -22,7 +22,7 @@ Der Stand ist ungleich. Für mehrere Programme, darunter Blender, Unreal und Fig
 
 \zwischen{Blender und TouchDesigner}
 
-Blender, ein kostenloses 3D-Programm, hat zwei sehr verschiedene Zugänge. Der erste ist ein Add-on, also eine Erweiterung, das die Blender-Entwickler selbst gebaut haben. Es bietet eine Schnittstelle in natürlicher Sprache zu Blenders Python-Schnittstelle. Anthropic sagt, es lasse sich dank MCP auch mit anderen Sprachmodellen nutzen. Nach Anthropics eigenem Tutorial braucht man Claude Desktop, ein beliebiges Claude-Konto, auch das kostenlose, und keine Python-Kenntnisse. Das sagt der Hersteller über sein eigenes Produkt.
+Blender, ein kostenloses 3D-Programm, hat zwei sehr verschiedene Zugänge. Der erste ist ein Add-on, also eine Erweiterung, das laut Anthropic die Blender-Entwickler selbst gebaut haben. Es bietet eine Schnittstelle in natürlicher Sprache zu Blenders Python-Schnittstelle. Anthropic sagt, es lasse sich dank MCP auch mit anderen Sprachmodellen nutzen. Nach Anthropics eigenem Tutorial braucht man Claude Desktop, ein beliebiges Claude-Konto, auch das kostenlose, und keine Python-Kenntnisse. Das sagt der Hersteller über sein eigenes Produkt.
 
 Die Blender Foundation, die das Programm betreut, hat dazu eine klare Linie. Ihr Chef Francesco Siddi sagte nach Berichten von BlenderNation und 80.lv:
 
@@ -32,11 +32,11 @@ Das ist kein Widerspruch zum Add-on. Der Connector baut keine KI in Blender ein,
 
 Beliebter ist das private Projekt blender-mcp mit rund 38.100 Sternen, den Lesezeichen der Nutzer auf GitHub. Es ist nicht mit der Blender Foundation verbunden. Es legt Objekte und Materialien an und rendert Bilder der Szene, damit die KI ihr Ergebnis selbst ansehen kann.
 
-TouchDesigner, ein Programm für Echtzeit-Grafik, hat seit September 2026 einen Zugang vom Hersteller Derivative. Er heißt TDMCP, trägt das Etikett Beta und besteht aus einer einzigen Datei mit 26 Werkzeugen. Der Hersteller nennt als Stärke das Bearbeiten und Analysieren von Code. Den automatischen Aufbau von Netzwerken, also der verbundenen Bausteine, hält er für weniger getestet.
+TouchDesigner, ein Programm für Echtzeit-Grafik, hat seit September 2026 einen Zugang vom Hersteller Derivative. Er heißt TDMCP, trägt das Etikett Beta und besteht aus einer einzigen Datei mit 26 Werkzeugen. Der Hersteller nennt als Stärke das Bearbeiten und Analysieren von Code. Der automatische Aufbau von Netzwerken, also der verbundenen Bausteine, stand nach Angabe des Autors nicht im Mittelpunkt. Die Ergebnisse streuen dort stärker, weil Agenten nicht beurteilen können, wie ein Netzwerk aussieht.
 
 \zwischen{Musik machen lassen}
 
-Bei Musik ist die Lage dünner. Für Ableton Live, ein Musikprogramm, gibt es keinen Steuerzugang vom Hersteller. Anthropics Ableton-Connector beantwortet nach eigener Angabe nur Fragen aus der Dokumentation, das Magazin Resident Advisor nannte ihn ein interaktives Handbuch. Steuern kann Live nur ein Server aus der Community, ableton-mcp mit rund 3.500 Sternen. Er legt Spuren und Clips mit Noten an. Befehle laufen nach zehn Sekunden ab, und was dann passiert, ist laut Beschreibung unbekannt.
+Bei Musik ist die Lage dünner. Für Ableton Live, ein Musikprogramm, gibt es keinen Steuerzugang vom Hersteller. Anthropics Ableton-Connector beantwortet nach eigener Angabe nur Fragen aus der Dokumentation, das Magazin Resident Advisor nannte ihn ein interaktives Handbuch. Steuern kann Live nur ein Server aus der Community, ableton-mcp mit rund 3.500 Sternen. Er legt Spuren und Clips mit Noten an. Befehle laufen normalerweise nach zehn Sekunden ab. Hat ein Vorgang da schon begonnen, meldet das Programm laut Beschreibung einen unbekannten Ausgang, und man soll vor dem nächsten Schreibbefehl den Zustand von Live prüfen.
 
 Ein Forschungsbeitrag zum Live-Coding, bei dem Musik vor Publikum als Programmtext entsteht, setzt KI-Agenten als sichtbare Mitspieler ein. Sie tippen im System Strudel Zeichen für Zeichen mit eigenem Cursor. Die drei Autoren beobachteten an sich selbst, dass Performer vom Erschaffen zum Auswählen und Ordnen wechseln, zum Kuratieren. Zahlen gibt es dazu nicht.
 
@@ -52,7 +52,7 @@ Der Test BlenderWorld vom Oktober 2026 prüft Aufgaben anhand von Einzelpunkten.
 
 % GRAFIK: Balkenpaar BlenderWorld, Anteil der Aufgaben mit voller Erfüllung aller Rubrikpunkte: bestes Modell (GPT-6-Astra) 42,2 Prozent; Claude Opus 5 25,6 Prozent. Gesamtwerte: GPT-6-Astra 79,9; Opus 5 73,0; GPT-5.6-Sol 67,7. 223 Aufgaben, 2.651 Prüfpunkte, 13 Modelle. Quelle: arXiv 2610.23986, https://arxiv.org/html/2610.23986 (14.10.2026, Preprint). Vorbehalt: ein Lauf je Aufgabe; Autor:innen u. a. von Alibaba.
 
-Im Praxistest zeigt sich dasselbe Muster. Die Fachautorin Kelly Shipman ließ im Juli 2026 Claude Opus 4.8 die Spiele-Engine Unreal Engine 5.8 steuern. Eine Engine ist die Grundsoftware, auf der Spiele gebaut werden. Eine Umgebung mit sechs Räumen und die Verdrahtung der Beleuchtung liefen nach etwa fünf Minuten.
+Im Praxistest zeigt sich dasselbe Muster. Die Fachautorin Kelly Shipman ließ im Juli 2026 Claude Opus 4.8 die Spiele-Engine Unreal Engine 5.8 steuern. Eine Engine ist die Grundsoftware, auf der Spiele gebaut werden. Eine Umgebung mit sechs Räumen stand nach gut fünf Minuten. Die Verdrahtung der Beleuchtung dauerte danach noch einige Minuten und gelang ebenfalls.
 
 Dann brach es. Beim Umbau auf Bodenbewegung fiel die Spielersteuerung komplett aus. Mehr als zehn Minuten Rechenzeit und 15 Minuten Korrektur halfen nicht, obwohl der Agent die Reparatur meldete. Die „Stadt“ bestand aus von Hand platzierten Teilen, und dass er automatische Stadtgenerierung nicht bauen kann, räumte der Agent erst auf Nachfrage ein. Die Sitzung endete, als die Tokens aufgebraucht waren, also das Kontingent an Rechenbausteinen.
 
@@ -60,7 +60,7 @@ Wie stark der Erfolg an der Dokumentation hängt, zeigt eine Studie zu Reaper. D
 
 % GRAFIK: Zwei Balken „Erfolgreiche Versuche von 9“: DAWZY (Reaper) 4; Ableton-MCP 0 (beide mit Claude Sonnet 4.5; drei Aufgaben, je dreimal). Nutzerbewertung DAWZY (n = 21, Skala 1 bis 5): Spaß 4,48; Lernen 4,38; Zusammenarbeit 4,29; Bedienbarkeit 4,14; Kontrolle 3,81. Quelle: arXiv 2512.03289, https://arxiv.org/html/2512.03289v1 (2.12.2025, Preprint). Vorbehalt: Erfolg teils nach wahrgenommener Klangänderung beurteilt.
 
-Im Figma-Forum berichtete 2025 ein Nutzer von 85 bis 90 Prozent falschen Ergebnissen mit Claude Code und Cursor. Das ist eine Einzelstimme und über ein Jahr alt. In den Mitteilungen der Festivals Ars Electronica und SIGGRAPH 2026 stand kein Werk, das als mit einem Coding-Agenten gebaut ausgewiesen war. Wir haben dort nicht systematisch gesucht.
+Im Figma-Forum schätzte 2025 ein Nutzer, dass 85 bis 90 Prozent der Ergebnisse von Claude Code und Cursor falsch waren, als sie eine Oberflächenkomponente aus einem Figma-Link gestalten sollten. Das ist eine Einzelstimme und über ein Jahr alt. In den Mitteilungen der Festivals Ars Electronica und SIGGRAPH 2026 stand kein Werk, das als mit einem Coding-Agenten gebaut ausgewiesen war. Wir haben dort nicht systematisch gesucht.
 
 \zwischen{Code auf dem Rechner}
 
@@ -78,11 +78,11 @@ Die Hersteller lösen das unterschiedlich. Maxon liefert den Server in Cinema 4D
 
 Realistisch ist vor allem, was ohne Terminal auskommt, also ohne das Fenster, in dem man Befehle tippt. Am weitesten trägt nach der Anleitung des Herstellers der Blender-Connector mit Claude Desktop. Die nötige Blender-Version ist unklar, zwei Angaben widersprechen sich. Noch einfacher scheint p5.js. Der Agent schreibt eine Webseiten-Datei, die man im Browser öffnet, und ein MCP-Server ist dafür nicht nötig. Das ist unsere Einschätzung, keine Quelle belegt es.
 
-Eher etwas für Studierende mit Terminal-Vertrauen ist Figma. Es braucht einen Befehl im Terminal, ein Konto und den passenden Seat, also Sitzplatz im Abo. Ob der Agent auf die Zeichenfläche schreiben darf, ist nach unseren Quellen unklar. Ableton, Reaper, Max, Houdini, Unreal und Resolve Free sind nach unserer Einschätzung nichts für den ersten Nachmittag. Dort braucht es Python-Werkzeuge oder Engine-Kenntnisse.
+Eher etwas für Studierende mit Terminal-Vertrauen ist Figma. Es braucht einen Befehl im Terminal und ein Konto bei Figma. Ob dafür ein bestimmter Seat, also ein bestimmter Sitzplatz im Abo, nötig ist, haben wir nicht klären können. Ob der Agent auf die Zeichenfläche schreiben darf, ist nach unseren Quellen unklar. Ableton, Reaper, Max, Houdini, Unreal und Resolve Free sind nach unserer Einschätzung nichts für den ersten Nachmittag. Dort braucht es Python-Werkzeuge oder Engine-Kenntnisse.
 
-Claude Code ist nicht der einzige Weg. Epic, Unity und Derivative nennen in ihren Anleitungen auch Codex von OpenAI, Gemini CLI von Google und den Editor Cursor, Maxon für Cinema 4D ChatGPT Desktop. Wir haben keines davon getestet.
+Claude Code ist nicht der einzige Weg. Epic, Unity und Derivative nennen in ihren Anleitungen auch Codex von OpenAI und den Editor Cursor, Epic außerdem Gemini von Google. Maxon nennt für Cinema 4D ChatGPT Desktop. Wir haben keines davon getestet.
 
-Offen bleibt, wie lange die Zugänge gepflegt werden, denn viele Projekte sind wenige Wochen alt oder Ein-Personen-Projekte. Offen ist auch, ob Einsteiger damit schneller lernen. Studien zu Zeitgewinn oder Lernerfolg haben wir nicht gefunden. Ob Adobe seine lokale Anbindung hält, zeigt sich ab Anfang 2027, wenn der geschlossene Test beginnen soll.
+Offen bleibt, wie lange die Zugänge gepflegt werden. Einige Projekte stammen von einzelnen Personen oder sind erst vor kurzem entstanden. Offen ist auch, ob Einsteiger damit schneller lernen. Studien zu Zeitgewinn oder Lernerfolg haben wir nicht gefunden. Ob Adobe seine lokale Anbindung hält, zeigt sich ab Anfang 2027, wenn der geschlossene Test beginnen soll.
 
 \begin{kasten}{Was wir nicht wissen}
 \textbf{Nichts ausprobiert.} Wir haben kein Programm installiert und das Musikvideo nicht angesehen. Alle Angaben stammen aus Anleitungen, Projektseiten und Berichten.
@@ -97,11 +97,11 @@ Offen bleibt, wie lange die Zugänge gepflegt werden, denn viele Projekte sind w
 \end{kasten}
 
 \begin{kasten}{Für den ersten Nachmittag}
-Die Redaktion hat nichts davon selbst installiert. Die drei Einstiege sind eine Einschätzung aus den Anleitungen.
+Die Redaktion hat nichts davon selbst installiert. Die Einstiege für Blender und Figma sind eine Einschätzung aus den Anleitungen, p5.js ist unsere eigene Schlussfolgerung.
 
 \textbf{Blender.} Claude Desktop, Blender und das Add-on aus dem Blender Lab, per Drag-and-drop installiert. Den Server in jeder Sitzung starten und vorher speichern.
 
 \textbf{p5.js.} Einen Chat-Assistenten, der Code schreibt, eine Webseiten-Datei erzeugen lassen und im Browser öffnen. Das ist unsere Schlussfolgerung, nicht aus einer Quelle belegt.
 
-\textbf{Figma.} Den Zugang mit einem Terminal-Befehl einrichten, im Browser anmelden und ein Konto mit passendem Seat bereithalten. Ob Schreiben auf die Zeichenfläche geht, ist unklar.
+\textbf{Figma.} Den Zugang mit einem Terminal-Befehl einrichten, im Browser anmelden und ein Figma-Konto bereithalten. Ob ein bestimmter Seat nötig ist und ob Schreiben auf die Zeichenfläche geht, ist unklar.
 \end{kasten}

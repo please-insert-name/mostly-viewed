@@ -40,7 +40,7 @@
   }
 
   // Strombahnen mit gleichmaessigem Abstand
-  const DS = 9.5, DT = DS * 0.55, CELL = DS;
+  const DS = 9.5, DT = DS * 0.72, CELL = DS;
   const gw = Math.ceil(W / CELL), gh = Math.ceil(H / CELL), grid = Array.from({ length: gw * gh }, () => []);
   const near = (x, y, lim) => { const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL); for (let j = cy - 1; j <= cy + 1; j++) for (let i = cx - 1; i <= cx + 1; i++) { if (i < 0 || j < 0 || i >= gw || j >= gh) continue; const c = grid[j * gw + i]; for (let k = 0; k < c.length; k++) if ((c[k][0] - x) ** 2 + (c[k][1] - y) ** 2 < lim * lim) return true; } return false; };
   const add = (x, y) => grid[Math.floor(y / CELL) * gw + Math.floor(x / CELL)].push([x, y]);
@@ -63,7 +63,7 @@
     if (!ok(sx, sy) || near(sx, sy, DS)) continue;
     const f = trace(sx, sy, 1), b = trace(sx, sy, -1);
     const pts = b.reverse().concat([[sx, sy]], f);
-    if (pts.length < 14) continue;
+    if (pts.length < 22) continue;
     pts.forEach(p => add(p[0], p[1]));
     lines.push(pts);
   }

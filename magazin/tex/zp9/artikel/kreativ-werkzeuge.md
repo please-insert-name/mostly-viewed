@@ -35,7 +35,7 @@ Alle Angaben aus Dossier 01 und 02, Stand 9.12.2026. Die Redaktion hat nichts in
 - **Kann:** Eine einzige .tox-Datei bietet 26 Werkzeuge, mit denen ein Agent Code in TouchDesigner bearbeitet und analysiert.
 - **Für wen:** Es ist für Menschen gedacht, die TouchDesigner kennen und einen Agenten wie Claude Code, Codex oder Cursor nutzen.
 - **Vorwissen:** Man braucht ein Agenten-Programm für das Terminal, für Claude Desktop über ein Plugin zusätzlich Node.js, Kosten sind nicht belegt.
-- **Haken:** Der Befehl `execute_code` läuft mit den Rechten des Benutzerkontos, und der automatische Netzwerkaufbau ist laut dem Autor des Beitrags weniger getestet.
+- **Haken:** Der Befehl `execute_code` läuft mit den Rechten des Benutzerkontos, und der automatische Netzwerkaufbau stand laut dem Autor nicht im Mittelpunkt, die Ergebnisse streuen dort stärker.
 - **Text (Service-Karte):** Der Hersteller Derivative bietet seit September 2026 eine Beta an, die aus einer einzigen Datei mit 26 Werkzeugen besteht. Sie läuft im gebündelten Python von TouchDesigner. Das README warnt, die Verbindung sei wie eine Shell auf dem eigenen Rechner. Das Projekt wurde im Dezember mehrfach aktualisiert. Ein beliebteres Community-Projekt hat 651 Sterne.
 
 ## 4. p5.js
@@ -59,8 +59,8 @@ Alle Angaben aus Dossier 01 und 02, Stand 9.12.2026. Die Redaktion hat nichts in
 - **Kann:** Es legt MIDI- und Audiospuren sowie Clips mit Noten an, lädt Instrumente und steuert Arrangement und Transport.
 - **Für wen:** Es ist für Musikproduzierende mit Live 10 oder neuer gedacht, die mit Python-Werkzeugen umgehen können.
 - **Vorwissen:** Man muss ein Remote Script in die User Library von Live kopieren und braucht Python 3.8 oder neuer, uv und einen MCP-Client wie Claude Desktop, Cursor oder Claude Code.
-- **Haken:** Befehle laufen nach zehn Sekunden ab und der Ausgang ist dann unbekannt, und in einer Studie gelang dem Zugang kein einziger von neun Versuchen.
-- **Text (Service-Karte):** Dieser Community-Server lässt eine KI Spuren, Clips mit Noten und Instrumente in Ableton Live anlegen. Er stammt nicht von Ableton und sendet standardmäßig anonyme Nutzungsdaten, abschaltbar. Befehle laufen nach zehn Sekunden ab. In einer Studie mit Claude Sonnet 4.5 gelang ihm keiner von neun Versuchen. Der Anthropic-Connector für Live beantwortet nur Fragen.
+- **Haken:** Befehle laufen normalerweise nach zehn Sekunden ab, bei schon begonnenen Vorgängen kann der Ausgang unbekannt sein, und in einer Studie gelang einem Server desselben Namens kein einziger von neun Versuchen.
+- **Text (Service-Karte):** Dieser Community-Server lässt eine KI Spuren, Clips mit Noten und Instrumente in Ableton Live anlegen. Er stammt nicht von Ableton und sendet standardmäßig anonyme Nutzungsdaten, abschaltbar. Befehle laufen normalerweise nach zehn Sekunden ab, bei laufenden Vorgängen kann der Ausgang unbekannt sein. In einer Studie mit Claude Sonnet 4.5 gelang einem Server mit demselben Namen, der laut Quellenangabe auf dieses Projekt verweist, keiner von neun Versuchen (drei Aufgaben, je dreimal). Der Anthropic-Connector für Live beantwortet nur Fragen.
 
 ## 6. Figma
 
@@ -72,7 +72,7 @@ Alle Angaben aus Dossier 01 und 02, Stand 9.12.2026. Die Redaktion hat nichts in
 - **Für wen:** Es ist für Studierende mit etwas Terminal-Vertrauen gedacht, die Layout und Code übergeben wollen.
 - **Vorwissen:** Man gibt einen Befehl im Terminal ein, meldet sich im Browser mit „Allow access“ an und braucht ein Figma-Konto, dessen nötiger Plan nicht geklärt ist.
 - **Haken:** Nur von Figma geprüfte Clients können sich verbinden, und ein Forumsnutzer berichtete 2025 von 85 bis 90 Prozent falschen Ergebnissen.
-- **Text (Service-Karte):** Figma bietet einen eigenen Server in der Beta an, mit dem sich Claude Code per Plugin oder Befehl verbinden lässt. Man meldet sich im Browser an. Nur von Figma geprüfte Programme dürfen sich verbinden. Ob der Agent auf die Zeichenfläche schreiben darf, ist nach unseren Quellen unklar. Ein Forumsbericht von 2025 nennt viele falsche Ergebnisse.
+- **Text (Service-Karte):** Figma bietet einen eigenen Server an, der im September 2025 als Beta startete und mit dem sich Claude Code per Plugin oder Befehl verbinden lässt. Man meldet sich im Browser an. Nur von Figma geprüfte Programme dürfen sich verbinden. Ob der Agent auf die Zeichenfläche schreiben darf, ist nach unseren Quellen unklar. Ein Forumsbericht von 2025 nennt viele falsche Ergebnisse.
 
 ## 7. ComfyUI
 

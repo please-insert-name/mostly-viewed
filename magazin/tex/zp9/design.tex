@@ -40,6 +40,6 @@
   \ifcsname mvfy@#2\endcsname
     \dimen0=\dimexpr\csname mvfy@#2\endcsname-\mvfuss-14mm\relax
     \ifdim\dimen0>\dimexpr#1\relax\dimen0=\dimexpr#1\relax\fi
-    \ifdim\dimen0>36mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#3}\par\bildunterschrift{#4}\fi
+    \ifdim\csname mvfy@#2\endcsname>268mm \dimen0=0pt \fi\ifdim\dimen0>27mm\edef\mvresth{\the\dimen0}\noindent\cropbild{\textwidth}{\mvresth}{#3}\par\bildunterschrift{#4}\fi
   \fi}
 \makeatother

@@ -146,11 +146,6 @@ Der US-Verband Authors Guild vergibt ein Zertifikat „Human Authored“. Der Te
 
 \zwischen{Kosten, Daten, Alternativen}
 
-\begin{kasten}{Was es kostet, was den Rechner verlässt}
-\textbf{Kosten.} Der Hersteller nennt für Claude Sonnet 5.5 zwei US-Dollar je Million Eingabe-Tokens und zehn je Million Ausgabe-Tokens. Ein Token ist ein Textstück, meist kürzer als ein Wort, in dem das Modell Text zählt. Wir schätzen 10.000 deutsche Wörter auf 25.000 Tokens. Das ist eine eigene Annahme, gemessen haben wir es nicht. Lesen und 5.000 Tokens Steckbriefe schreiben kostet dann etwa zehn US-Cent. Das gilt nur für einen einzelnen direkten Aufruf. In einer Sitzung mit Claude Code fällt mehr an, weil der Text wiederholt mitgeschickt wird.
-
-\textbf{Daten.} Jeder Aufruf schickt Text an Server des Anbieters, auch unveröffentlichten. Nach Angaben des Herstellers speichert seine API Inhalte standardmäßig nicht. Für die Modelle der Reihen Fable und Mythos gelten 30 Tage, für Sonnet 5.5 gilt das laut Seite nicht. Als bedenklich markierte Inhalte können bis zu zwei Jahre gespeichert werden. Das gilt für die API. Läufst du in Stufe 1 über ein Abo (Free, Pro, Max oder Ultra), gelten die Regeln für Verbraucher-Tarife, die diese Seite nicht beschreibt. Lies dort nach, bevor du unveröffentlichte Texte schickst. Echte Namen gehören nicht in den Prompt.
-\end{kasten}
 
 Claude Code ist nicht der einzige Weg. Auch der Copilot, der KI-Assistent von GitHub in VS Code, kennt Skills und liest sie aus \texttt{.github/skills/}. Laut Dokumentation von VS Code gibt es das Muster zudem für Codex, das Programmierwerkzeug von OpenAI, im Ordner \texttt{.agents/skills/}. Getestet haben wir beides nicht. VS Code erlaubt außerdem eigene Schlüssel und lokale Modelle, etwa über Ollama. Ollama ist ein Programm, das offene Modelle auf deinem Rechner ausführen kann. Läuft das Modell lokal, verlässt der Text den Rechner nicht. Ollama bietet auch Cloud-Modelle an, bei denen das nicht gilt.
 
@@ -158,12 +153,3 @@ Fertige Werkzeuge gibt es auch. Sudowrite bietet nach eigenen Angaben Fortsetzen
 
 Offen ist, ob der Befehl aus Stufe 1 bei längeren Texten wie Jules zwölf Seiten ebenso zuverlässig arbeitet wie im kurzen Test. Wie lange die alte Betriebsart des Chats noch läuft, entscheidet sich im Februar 2027.
 
-\begin{kasten}{Was wir nicht wissen}
-\textbf{Plugin-Voraussetzungen.} Welcher Copilot-Tarif für die Modellschnittstelle von VS Code oder für eigene Schlüssel nötig ist, steht in der Dokumentation nicht. Zum Schlüsselspeicher SecretStorage nennt die offizielle Seite zu den Grundfunktionen von Erweiterungen einen verschlüsselten Speicher, der nicht zwischen Rechnern synchronisiert wird. Die genaue Referenz der Schnittstelle haben wir nicht vollständig gelesen.
-
-\textbf{Skills.} Ob jeder eigene Skill im Panel von VS Code in der Befehlsliste erscheint, ist offen. Skills können Formate ignorieren. Unser Test umfasst nur einen Lauf mit einem Kurztext.
-
-\textbf{Recht.} Eine Prüfung nach Datenschutzrecht haben wir nicht gelesen. Die Regeln einzelner Hochschulen kennen wir nicht. Wir geben keine Rechtsberatung.
-
-\textbf{Forschung.} Die Studien messen nicht unseren Ablauf aus Auslesen und Umformulieren.
-\end{kasten}

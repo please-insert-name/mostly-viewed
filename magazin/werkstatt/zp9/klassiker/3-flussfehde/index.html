@@ -276,7 +276,7 @@ function buttons(){
   L.push({id:'mode',x:bx,y:522,w:bw,h:44,label:'Ziehen: '+(S.mode==='all'?'alle bereiten Trupps':'je ein Trupp'),on:pl,fn:()=>{S.mode=S.mode==='all'?'one':'all';}});
   L.push({id:'end',x:bx,y:574,w:bw,h:44,label:'Zug beenden',on:pl,fn:endPlayerTurn});
   if(S.phase==='title')L.push({id:'start',x:310,y:610,w:300,h:56,label:'Spiel beginnen',on:true,fn:newGame,big:true});
-  if(S.phase==='interlude')L.push({id:'next',x:310,y:560,w:300,h:52,label:'Nächste Runde',on:true,fn:startRound,big:true});
+  if(S.phase==='interlude')L.push({id:'next',x:310,y:600,w:300,h:52,label:'Nächste Runde',on:true,fn:startRound,big:true});
   if(S.phase==='over')L.push({id:'again',x:310,y:520,w:300,h:52,label:'Neues Spiel',on:true,fn:newGame,big:true});
   return L;
 }
@@ -439,8 +439,9 @@ function wrap(s,maxw,size){
   for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxw&&cur){out.push(cur);cur=w;}else cur=t;}
   if(cur)out.push(cur);return out;
 }
-function drawButtons(){
+function drawButtons(bigOnly){
   for(const b of buttons()){
+    if(bigOnly&&!b.big)continue;
     const hov=S.hoverBtn===b.id&&b.on;
     ctx.fillStyle=!b.on?'#2e3a34':hov?'#4f8a64':'#3a6b4e';
     rrect(b.x,b.y,b.w,b.h,8);ctx.fill();
@@ -469,7 +470,7 @@ function drawTitle(){
    'gibt dem Angreifer +2 Stärke.',
    'Wer sechs von zehn Landstrichen hält, beendet das Spiel.'];
   L.forEach((s,i)=>txt(s,460,y+176+i*34,18,'#2f2714','center'));
-  drawButtons();
+  drawButtons(true);
 }
 function drawDuel(){
   const d=S.duel;veil();
@@ -499,7 +500,7 @@ function drawDuel(){
 const FLAVOR=['Nebel steigt vom Fluss auf.','Die Weiden am Ufer rascheln im Wind.','Boten reiten über die Furten.','Der Fluss führt Hochwasser.','Auf den Brücken wird Wache gehalten.'];
 function drawInterlude(){
   veil();
-  const x=130,y=150,w=660,h=490;
+  const x=130,y=130,w=660,h=540;
   ctx.fillStyle='#e8dfc4';rrect(x,y,w,h,16);ctx.fill();ctx.strokeStyle='#5a4a2a';ctx.lineWidth=4;ctx.stroke();
   txt('Zwischenspiel',x+w/2,y+54,38,'#3b2f17','center','bold','Georgia,serif');
   txt('Ende von Runde '+S.round+' · '+FLAVOR[(S.round-1)%FLAVOR.length],x+w/2,y+84,16,'#5a4a2a','center');
@@ -514,7 +515,7 @@ function drawInterlude(){
   const ev=S.events.slice(-3);
   if(!ev.length)txt('In dieser Runde wechselte kein Landstrich den Besitzer.',x+w/2,y+384,14,'#5a4a2a','center');
   ev.forEach((e,i)=>txt(wrap(e,w-50,13)[0]+(wrap(e,w-50,13).length>1?' …':''),x+w/2,y+384+i*20,13,'#5a4a2a','center'));
-  drawButtons();
+  drawButtons(true);
 }
 function drawOver(){
   veil();
@@ -524,7 +525,7 @@ function drawOver(){
   txt(S.over.house===0?'Sieg!':'Das Spiel ist entschieden',x+w/2,y+84,48,'#3b2f17','center','bold','Georgia,serif');
   wrap(S.over.text,w-80,24).forEach((s,i)=>txt(s,x+w/2,y+150+i*34,24,'#2f2714','center'));
   txt('Nach Runde '+S.round+'. Landstriche: '+HOUSES.map((h,i)=>h.name+' '+count(i)).join(' · '),x+w/2,y+300,13,'#5a4a2a','center');
-  drawButtons();
+  drawButtons(true);
 }
 function frame(t){
   const dt=Math.min(0.1,((t-(frame.last||t))/1000));frame.last=t;
@@ -532,7 +533,7 @@ function frame(t){
   drawSea(t);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(S.phase!=='title'){
-    drawMap(t);drawHeader();drawPanel();drawButtons();
+    drawMap(t);drawHeader();drawPanel();drawButtons(false);
     if(S.duel)drawDuel();
     else if(S.phase==='interlude')drawInterlude();
     else if(S.phase==='over')drawOver();

@@ -4,12 +4,11 @@
 % Akzentfarbe der Ausgabe: Signalorange (statt Limette)
 \definecolor{mvlime}{HTML}{FF8A1F}
 % Promptkasten: woertlich gesetzter Prompt oder Dateiinhalt
-\newenvironment{promptkasten}[1]{\par\vspace{5mm}\adjustwidth{-\dimexpr\mvrand+\mvrandsep\relax}{0mm}\noindent
-  {\color{mvink}\rule{\linewidth}{1.6pt}}\par\vspace{2.2mm}%
-  {\noindent\fontsize{6.6pt}{9pt}\selectfont\color{mvviolet}\mvlabel{#1}\par}\vspace{1.6mm}%
-  \VerbatimEnvironment\begin{Verbatim}[fontsize=\fontsize{8.8pt}{12.2pt}\selectfont,formatcom=\mvmono\color{mvink},xleftmargin=0mm]}
-  {\end{Verbatim}\vspace{-1mm}\noindent{\color{mvline}\rule{\linewidth}{0.4pt}}\par\endadjustwidth\vspace{6mm}}
-% Vorstellungsgespraech: \gbranche{Name}{Satz}, \gfrage{Branche}{Frage}{Zielt auf}{Antwort}{B|V}
+\newcommand{\mvpk}{\dimexpr\mvrand+\mvrandsep\relax}
+\newenvironment{promptkasten}[1]{\par\vspace{5mm}\noindent\hspace*{-\mvpk}{\color{mvink}\rule{\dimexpr\linewidth+\mvpk\relax}{1.6pt}}\par\vspace{2.2mm}%
+  {\noindent\hspace*{-\mvpk}\fontsize{6.6pt}{9pt}\selectfont\color{mvviolet}\mvlabel{#1}\par}\vspace{1.6mm}%
+  \VerbatimEnvironment\begin{Verbatim}[fontsize=\fontsize{8.8pt}{12.2pt}\selectfont,formatcom=\mvmono\color{mvink},xleftmargin=-\mvpk]}
+  {\end{Verbatim}\vspace{-1mm}\noindent\hspace*{-\mvpk}{\color{mvline}\rule{\dimexpr\linewidth+\mvpk\relax}{0.4pt}}\par\vspace{6mm}}
 \newcommand{\gbranche}[2]{\par\vspace{4mm}\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvink}\rule{\linewidth}{3.2pt}}\par\vspace{3mm}%
   {\fontsize{22pt}{24pt}\mvdisplay\selectfont #1\par}\vspace{1.6mm}%
@@ -20,3 +19,4 @@
   {\fontsize{12.4pt}{15.4pt}\mvdisplaybold\selectfont „#2“\par}\vspace{2.2mm}%
   \steck{Zielt auf}{#3}\end{minipage}\par\vspace{1.6mm}%
   {\noindent\mvservicetext #4\par}\vspace{8mm plus 2mm minus 1mm}}
+\newcommand{\spielbild}[2]{\par\noindent\hspace*{-\mvpk}\begin{minipage}{\dimexpr\linewidth+\mvpk\relax}\begin{minipage}[b]{0.66\linewidth}\includegraphics[width=\linewidth]{#1}\end{minipage}\hfill\begin{minipage}[b]{0.30\linewidth}{\color{mvrubrik}\rule{\linewidth}{2.2pt}}\par\vspace{2mm}\bildunterschrift{#2}\end{minipage}\end{minipage}\par\vspace{7mm}}

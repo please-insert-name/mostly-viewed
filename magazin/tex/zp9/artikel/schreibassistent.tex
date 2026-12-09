@@ -87,7 +87,7 @@ Eine Falle steckt in älteren Anleitungen. Viele zeigen die Chat-Participant-Sch
 
 \zitatde[Dokumentation von VS Code]{Chat participants are deprecated and are not supported in the Copilot harness.}{Chat Participants sind veraltet und werden im Copilot-Harness nicht unterstützt.}
 
-Das Local-Harness, die ältere Betriebsart des VS-Code-Chats, in der sie noch laufen, wird nach GitHub im Februar 2027 entfernt. Gib dem Agenten deshalb vor, nach aktueller Dokumentation zu arbeiten. Nicht alle Seiten sind nachgezogen: Die Seite zur Modellschnittstelle nennt noch Modelle wie gpt-4o. Lass Beispielcode des Agenten also gegen neue Seiten prüfen.
+Das Local-Harness, die ältere Betriebsart des VS-Code-Chats, in der sie noch laufen, wird nach GitHub im Februar 2027 entfernt. Gib dem Agenten deshalb vor, nach aktueller Dokumentation zu arbeiten. Nicht alle Seiten sind nachgezogen: Die Seite zur Modellschnittstelle nennt noch Modelle wie gpt-4o.
 
 Du brauchst Node.js, eine Umgebung, die JavaScript-Programme ausführt, und Git. Das Gerüst erzeugt das Werkzeug \texttt{yo code}. Mit der Taste F5 öffnet sich ein zweites Fenster, in dem das Plugin läuft. Mit \texttt{vsce package} entsteht eine Datei mit der Endung \texttt{.vsix}. Das ist die Pakethülle für ein Plugin. VS Code installiert sie über „Install from VSIX“ in der Erweiterungsansicht, ohne Marketplace. Für den direkten Modellaufruf braucht das Plugin einen eigenen API-Schlüssel. Laut Preisseite des Herstellers gibt es dafür keine kostenlose Stufe, der Mindestkauf liegt bei fünf US-Dollar.
 
@@ -114,7 +114,7 @@ Teste mit einer erfundenen Geschichte von 600 Wörtern mit drei Figuren.
 Ersetze in automatischen Tests den Modellaufruf durch eine Attrappe.
 \end{promptkasten}
 
-Das SDK in Schritt 3 ist das fertige Programmpaket des Herstellers für solche Aufrufe. Halte den Agenten an, nach jedem Schritt zu stoppen, damit du das Ergebnis ansehen kannst. Ein Plugin ist außerdem Programmcode, der nachgezogen werden muss, wenn sich VS Code ändert. Eine Textdatei verlangt das kaum.
+Das SDK in Schritt 3 ist das fertige Programmpaket des Herstellers für solche Aufrufe. Ein Plugin ist außerdem Programmcode, der nachgezogen werden muss, wenn sich VS Code ändert. Eine Textdatei verlangt das kaum.
 
 \zwischen{Was die Forschung sagt}
 
@@ -122,9 +122,9 @@ Eine begutachtete Studie in Science Advances vom Juli 2024 ließ 293 Schreibende
 
 \zitatde[Doshi und Hauser, Science Advances 2024]{generative AI–enabled stories are more similar to each other than stories by humans alone}{Mit KI entstandene Geschichten ähneln einander stärker als rein menschliche.}
 
-Das Ergebnis betrifft nur Geschichten von acht Sätzen, nur das Modell GPT-4 und Teilnehmende im Netz, die ihre Anweisungen nicht anpassen konnten. Für \texttt{/ideen} heißt das wohl: Nimm die Vorschläge als Rohstoff und nicht als Ergebnis. Die Studie misst auch nicht unseren Ablauf.
+Das gilt nur für Geschichten von acht Sätzen, nur für das Modell GPT-4 und nur für Teilnehmende im Netz, die ihre Anweisungen nicht anpassen konnten. Für \texttt{/ideen} heißt das wohl: Nimm die Vorschläge als Rohstoff und nicht als Ergebnis.
 
-Eine Befragung unter 13 veröffentlichten Autorinnen und Autoren von 2022, ein Vorabdruck ohne erkennbare Begutachtung, fand KI nützlich für Ideen, Details und Weltenbau. Sie tue sich aber schwer, Stil und Stimme einer Autorin zu halten. Das spricht gegen blindes Übernehmen von \texttt{/umformulieren}.
+Eine Studie mit 13 veröffentlichten Autorinnen und Autoren von 2022, ein Vorabdruck ohne erkennbare Begutachtung, fand KI nützlich für Ideen, Details und Weltenbau. Sie tue sich aber schwer, Stil und Stimme einer Autorin zu halten. Das spricht gegen blindes Übernehmen von \texttt{/umformulieren}.
 
 Der US-Verband Authors Guild vergibt ein Zertifikat „Human Authored“. Der Text muss danach vollständig von Menschen stammen. KI darf für Recherche, Ideensammlung und Gliederung dienen, nicht dazu, Text zu erzeugen. Für Nichtmitglieder kostet das Zertifikat zehn US-Dollar je Titel. Nach unserer Lesart passen Steckbriefe und Ideen zu dieser Linie. \texttt{/umformulieren} und \texttt{/weiter} erzeugen Text und würden das Siegel gefährden. Deshalb stehen ihre Ergebnisse in eigenen Dateien. Für deutsche Hochschulen gilt ohnehin die Prüfungsordnung, nicht ein Verbandspapier. Frag vorher bei den Prüfenden nach.
 

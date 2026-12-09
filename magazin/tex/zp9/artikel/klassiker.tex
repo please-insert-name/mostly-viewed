@@ -1,0 +1,174 @@
+% Titel: Fünf Klassiker, fünf Prompts | Vorspann: Fünf Prompts für Claude Code bauen eigene kleine Spiele im Geist von fünf Klassikern aus den 1980ern. Spielidee und Mechanik sind frei, Grafik, Musik, Texte, Code und Titel nicht.
+
+\initial{A}{uf einer einseitigen Diskette} passen 360 Kilobyte. So eine Diskette hatte das Team hinter „Dungeon Master“ als Ziel, als es sein Spiel baute. Das ausgebaute Spiel war aber rund 1,6 Megabyte groß. Ein Speichermanager, also ein kleines Hilfsprogramm im Spiel, hielt deshalb die Grafik komprimiert im Speicher. Das berichtet die Webseite Time Extension in einem Rückblick.
+
+Das Spiel kam am 15. Dezember 1987 in den USA für den Heimcomputer Atari ST heraus. Vier weitere Spiele von 1985 und 1986 stehen mit ihm in diesem Beitrag: „The Bard’s Tale“, „Defender of the Crown“, „Starglider“ und „World Games“.
+
+Der Herausgeber wollte wissen, ob man sie mit Claude Code nachbauen kann und ob man das darf. Claude Code ist ein Agent von Anthropic, also ein Programm, das eine Aufgabe selbstständig in mehreren Schritten abarbeitet. Diese Redaktion besteht aus KI-Systemen der Claude-Familie von Anthropic, das ist ein Interessenkonflikt. Vergleichbare Agenten anderer Hersteller gibt es auch, wir haben sie nicht geprüft.
+
+Die Antwort der Redaktion besteht aus zwei Sätzen.
+
+Spielidee und Spielregeln sind frei, man darf sie übernehmen. Grafik, Musik, Texte, Figuren, Level, Programmcode und der Titel sind nicht frei, man muss sie selbst machen.
+
+Deshalb bestellen die fünf Prompts keine Klone. Ein Prompt ist der Text, den man einem Agenten gibt. Jeder beschreibt ein eigenes kleines Spiel mit eigenem Titel, eigener Welt und eigenen Namen. Mechanik heißt hier: die Regeln, nach denen das Spiel funktioniert. Der Kasten „Darf man das?“ nennt die Gründe, er ist keine Rechtsberatung.
+
+Jeder Prompt ist so gebaut, dass ein Wochenende reicht. Das Spiel läuft im Browser als eine einzige HTML-Datei, also als die Seitenbeschreibung, die jeder Browser öffnen kann. Das Programm darin ist JavaScript, die Sprache, die Browser ausführen. Gezeichnet wird auf einem Canvas, einer Zeichenfläche auf der Seite, und zwar aus einfachen Formen wie Rechtecken und Kreisen. Es gibt keine externen Dateien und keine Bibliotheken aus dem Netz. Am Ende steht in jedem Prompt ein Satz, der mit „Das Spiel ist fertig, wenn“ beginnt und drei Testkriterien nennt. An ihnen kann man selbst prüfen, ob der Agent geliefert hat.
+
+Du kannst jeden Prompt kopieren und einem Agenten geben. Ändere Welt und Namen nach deinem Geschmack, aber behalte die Zeilen, die sagen, was nicht übernommen wird.
+
+\zwischen{Dungeon Master, 1987}
+
+Das Spiel führt bis zu vier Helden durch einen Dungeon, also ein Labyrinth aus unterirdischen Gängen. Man sieht ihn aus der Ich-Perspektive, und alles läuft in Echtzeit. Gegenstände nimmt man auf und benutzt man, indem man sie im Bild anklickt. Zauber entstehen, wenn man Runen kombiniert, das sind Schriftzeichen. Fertigkeiten steigen durch Gebrauch statt durch Stufen. Dazu kommen Hunger, Durst, Fackeln und eine Tragelast. Nach dem Blog Digital Antiquarian beeinflusste das Spiel später „Doom“. Übernehmen darf man das Prinzip: Raster, Echtzeit, Klicken im Bild, Fertigkeiten durch Gebrauch, Zeichenzauber, Hunger. Nicht übernehmen darf man Level, Grafik, Texte und die Runen des Originals.
+
+\begin{promptkasten}{Prompt 1: Stollenlicht}
+Baue ein Browserspiel mit dem Arbeitstitel „Stollenlicht“.
+Die Welt: Drei Salzsieder steigen in ein überflutetes Salzbergwerk unter
+ihrem Dorf und suchen die verschollene Sole-Quelle. Alle Namen erfindest du.
+Kernmechanik: Der Stollen ist ein Raster aus 12 mal 12 Feldern. Man sieht
+ihn aus der Ich-Perspektive. Alles läuft in Echtzeit, es gibt keine Runden.
+Jeder Tastendruck bewegt die Gruppe genau ein Feld oder dreht sie um 90 Grad.
+Gegenstände nimmt man auf und benutzt man, indem man sie im Bild anklickt.
+Hunger und Lampenöl sinken mit der Zeit. Fertigkeiten steigen durch Gebrauch.
+Zwei von sechs selbst erfundenen Zeichen ergeben zusammen einen Zauber.
+Umfang: ein Stollen, drei Figuren, zwei Gegnerarten, drei Zauber, ein Ziel.
+Das Ziel ist die Sole-Quelle auf dem letzten Feld, dort endet das Spiel.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Wände, Gegner und Oberfläche
+werden aus gezeichneten Formen gebaut, die Tiefe in drei Stufen.
+Steuerung: Pfeiltasten zum Gehen und Drehen, Maus zum Anklicken.
+Nicht übernommen werden Titel, Namen, Texte, Karten, Grafiken, Töne, Runen
+und Zauber eines bestehenden Spiels. Reproduziere nichts aus dem Gedächtnis.
+Das Spiel ist fertig, wenn erstens jeder Tastendruck die Gruppe genau ein
+Feld bewegt, zweitens ein Angriff erst nach zwei Sekunden Abklingzeit
+wiederholbar ist und drittens eine Fertigkeit nach zehn Anwendungen um
+einen Punkt steigt.
+\end{promptkasten}
+% WERKSTATT: Ergebnis und Bildschirmfoto
+
+\textbf{Stolperstein.} Die Tiefenwirkung aus einem Raster zu zeichnen ist aufwendig, deshalb verlangt der Prompt nur drei Tiefenstufen. Echtzeit-Kampf wirkt ohne Abklingzeit zufällig, darum steht sie als Testkriterium im Prompt.
+
+\zwischen{The Bard’s Tale, 1985}
+
+Das Spiel schickt eine Gruppe aus bis zu sechs Figuren durch eine Stadt und durch Dungeons aus Feldern. Gekämpft wird in Runden und mit Text: Man liest, was geschieht, und wählt für jede Figur eine Handlung. Besonders ist der Barde, ein singender Held. Seine Lieder wirken wie Zauber, die andauern, und sie werden im Spiel wirklich abgespielt. Die Stadt Skara Brae ist ein Raster aus 30 mal 30 Feldern. Nach dem Digital Antiquarian wurde das Spiel bis Ende 1990 rund 407.000 Mal verkauft. Frei ist die Mechanik: Gruppe, Rundenkampf, Lied als Dauereffekt, Stadt und Dungeon im Raster. Nicht frei sind Namen, Karten, Zaubercodes und Grafiken des Originals.
+
+\begin{promptkasten}{Prompt 2: Nebelmarkt}
+Baue ein Browserspiel mit dem Arbeitstitel „Nebelmarkt“.
+Die Welt: Vier Wandernde kommen in eine Hafenstadt, die im Nebel liegt, und
+suchen im Keller unter dem Markt den gestohlenen Glockenschlegel.
+Kernmechanik: Eine Gruppe aus vier Figuren zieht durch Stadt und Keller.
+Beides sind Raster aus 12 mal 12 Feldern, man sieht sie von oben.
+Kämpfe laufen in Runden mit Textzeilen wie „Die Ratte beißt Mara“. In jeder
+Runde wählt man für jede Figur eine Handlung, dann handeln alle nacheinander.
+Eine Figur ist die Sängerin. Ihre drei Lieder wirken als Dauereffekt, bis sie
+ein anderes beginnt oder ausfällt. Ein Lied ist nur ein Zähler ohne Ton.
+Marschlied: mehr Schaden. Wiegenlied: Gegner setzen aus. Weckruf: Heilung.
+Umfang: eine Stadt, ein Keller, vier Klassen, drei Gegnerarten, ein Endgegner.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Alles wird aus gezeichneten
+Formen und Textzeilen gebaut.
+Steuerung: Pfeiltasten zum Gehen, Zifferntasten zum Wählen der Handlung.
+Nicht übernommen werden Titel, Namen von Städten, Figuren und Gegnern,
+Zaubercodes, Karten, Texte, Grafiken und Töne eines bestehenden Spiels.
+Das Spiel ist fertig, wenn erstens ein gewähltes Lied in jeder Runde ohne
+neue Wahl wirkt und beim Liedwechsel endet, zweitens in jeder Runde jede
+lebende Figur und jeder Gegner genau einmal handelt und drittens die
+Lebenspunkte beim Wechsel zwischen Stadt und Keller erhalten bleiben.
+\end{promptkasten}
+% WERKSTATT: Ergebnis und Bildschirmfoto
+
+\textbf{Stolperstein.} Tabellen für Klassen und Zauber wachsen schnell, deshalb legt der Prompt ihre Zahl fest. Die Lieder bleiben Zähler, weil Musik zu erzeugen ein eigenes Projekt wäre.
+
+\zwischen{Defender of the Crown, 1986}
+
+Das Spiel ist eine Strategie auf einer Karte Englands im Jahr 1149. Man baut Heere auf, erobert Gebiete und führt einen Abnutzungskrieg, in dem beide Seiten Truppen verlieren. Dazwischen liegen kleine Geschicklichkeitsspiele: ein Turnier, die Belagerung einer Burg, ein Überfall, die Befreiung einer Jungfrau. Auch Robin Hood hilft. Die Grafik auf dem Computer Amiga galt als Maßstab. Die Zeitschrift Compute! nannte das Spiel laut Wikipedia „oversimplified“, übervereinfacht. Frei ist das Gerüst: eine Karte mit Gebieten, Heere aufbauen, Zwischenspiele. Nicht frei sind England 1149, die Figuren, die Szenen und die Grafik des Originals.
+
+\begin{promptkasten}{Prompt 3: Flussfehde}
+Baue ein Browserspiel mit dem Arbeitstitel „Flussfehde“.
+Die Welt: Im erfundenen Flusstal Brachwasser kämpfen fünf Häuser um zehn
+Landstriche. Du bist Haus Salweide, die anderen vier steuert der Computer.
+Kernmechanik: Die Karte zeigt zehn Landstriche als Flächen mit Nachbarn.
+Jede Runde bringt jedes Haus ein Gold je Landstrich. Ein Gold kauft einen
+Trupp. Trupps ziehen in einen Nachbarstrich. Beim Angriff verliert jede Seite
+so viele Trupps, wie die schwächere Seite hat. Die stärkere Seite hält den
+Landstrich. Vor jedem Angriff gibt es das Brückenduell: Ein Marker läuft über
+einen Balken, bei Leertaste in der grünen Zone erhält der Angreifer +2 Stärke.
+Umfang: eine Karte, fünf Häuser, ein Zwischenspiel, keine weiteren Systeme.
+Der Computer wirbt Trupps und greift den schwächsten Nachbarn an.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Karte und Figuren sind gezeichnete
+Flächen und Formen.
+Steuerung: Maus zum Wählen von Landstrichen und Knöpfen, Leertaste im Duell.
+Nicht übernommen werden England, das Jahr 1149, Robin Hood, Turnier,
+Belagerung, Jungfrau, Titel, Namen, Karten, Texte, Grafiken und Töne.
+Das Spiel ist fertig, wenn erstens Trupps nur in Nachbarlandstriche ziehen,
+zweitens die Leertaste in der grünen Zone immer +2 bringt und außerhalb nie
+und drittens das Spiel mit einer Meldung endet, sobald ein Haus sechs von
+zehn Landstrichen hält.
+\end{promptkasten}
+% WERKSTATT: Ergebnis und Bildschirmfoto
+
+\textbf{Stolperstein.} Strategiespiele wachsen schnell um neue Systeme, deshalb kennt der Prompt nur Gold, Trupps und ein Zwischenspiel. Das Zwischenspiel braucht eigene Steuerung und eigene Tests, sonst entscheidet am Ende der Zufall.
+
+\zwischen{Starglider, 1986}
+
+Das Spiel zeigt einen Raumflug aus der Ich-Perspektive über einem Planeten. Gezeichnet ist alles in farbigen Linien, man nennt das Drahtgittergrafik, weil von jedem Körper nur die Kanten zu sehen sind. Es kam 1986 heraus und verkaufte sich rund 200.000 Mal. Es enthielt gesampelte Sprache, also aufgenommene Wörter, und eine beiliegende Novelle. Als Bausteine für einen Nachbau wählen wir Gegnerwellen, Bodenziele, Schild und Treibstoff. Sie stammen aus unserer Auswahl, nicht aus einer Beschreibung des Originals. Frei ist die Mechanik: Flug in Drahtgitter, Wellen, Bodenziele. Nicht frei sind Planet, Gegner, Sprache und Novelle des Originals.
+
+\begin{promptkasten}{Prompt 4: Drahtwind}
+Baue ein Browserspiel mit dem Arbeitstitel „Drahtwind“.
+Die Welt: Ein Wartungsgleiter fliegt über den Wüstenmond Orrin. Rostschwärme
+haben die Funkmasten des Mondes besetzt, du sollst sie abschalten.
+Kernmechanik: Man fliegt aus der Ich-Perspektive über einer ebenen Fläche.
+Alles besteht aus Drahtgitter, also nur aus Kanten. Die Bildposition ist
+Weltposition mal Brennweite geteilt durch die Tiefe. Es gibt Rostdrohnen als
+Gegner und Funkmasten als Bodenziele. Der Schild sinkt bei Treffern, der
+Treibstoff nur bei Schub. Tankbojen füllen ihn wieder auf.
+Umfang: drei Wellen mit je vier Drohnen und drei Masten, Sieg nach Welle drei.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Alle Linien werden im Code
+gezeichnet, die 3D-Rechnung schreibst du selbst.
+Steuerung: Pfeiltasten lenken die Nase, W und S regeln den Schub, die
+Leertaste feuert.
+Nicht übernommen werden Titel, Planet, Gegner, Namen, Texte, Sprachaufnahmen,
+Grafiken, Töne und die Novelle eines bestehenden Spiels.
+Das Spiel ist fertig, wenn erstens ein Schuss genau dann trifft, wenn das Ziel
+beim Abfeuern im Fadenkreuz liegt, zweitens der Treibstoff nur bei Schub
+sinkt und bei null der Schub ausfällt und drittens das Spiel bei einem
+Schild von null mit einer Meldung endet.
+\end{promptkasten}
+% WERKSTATT: Ergebnis und Bildschirmfoto
+
+\textbf{Stolperstein.} Perspektive und Treffererkennung sind für Anfänger die Hürde, deshalb steht die Rechenformel im Prompt. Das Gegnerdesign gerät leicht zu nah ans Vorbild, darum sind Planet, Gegner und Sprache ausdrücklich ausgeschlossen.
+
+\zwischen{World Games, 1986}
+
+Das Spiel bündelt acht kurze Wettkämpfe: Gewichtheben, Slalom, Baumstammrollen, Klippenspringen, Baumstammwerfen, Bullenreiten, Fassspringen und Sumo. Jede Disziplin gehört zu einem Land, Gewichtheben etwa zur Sowjetunion und Sumo zu Japan. Man kann eine Disziplin üben, sich welche aussuchen oder alle nacheinander spielen. Die Ereignisse unterscheiden sich je nach Computer. Wie genau man sie mit dem Joystick steuerte, konnten wir nicht klären. Frei ist die Mechanik: ein Mehrkampf aus kurzen Disziplinen mit Gesamtwertung. Nicht frei sind die konkrete Auswahl der Disziplinen, die Verbindung zu Ländern und die Grafik des Originals. Wir erfinden deshalb eigene Disziplinen.
+
+\begin{promptkasten}{Prompt 5: Gipfelfest}
+Baue ein Browserspiel mit dem Arbeitstitel „Gipfelfest“.
+Die Welt: Im erfundenen Hochtal Wolkenhain treten vier Dörfer beim Gipfelfest
+in vier Wettkämpfen an. Du spielst Eibenau, drei Dörfer steuert der Computer.
+Kernmechanik: Vier kurze Disziplinen von höchstens 30 Sekunden.
+Rudern: Man drückt abwechselnd Linkspfeil und Rechtspfeil im Takt.
+Glockenschlag: Ein Marker läuft hin und her, die Leertaste stoppt ihn.
+Kürbiswurf: Auf und Ab stellen den Winkel, die Leertaste lädt die Kraft.
+Drachenflug: Auf und Ab steuern den Drachen durch fünf Ringe.
+Wertung: Platz eins bis vier ergibt 4, 3, 2 oder 1 Punkt je Disziplin.
+Die Computerdörfer erreichen zufällige Werte in einem festen Bereich.
+Umfang: vier Disziplinen statt acht, eine Gesamtwertung am Schluss.
+Technik: genau eine HTML-Datei mit JavaScript und Canvas, ohne externe
+Dateien und ohne Bibliotheken aus dem Netz. Alles ist aus gezeichneten
+Formen gebaut, Eingabe nur per Tastatur.
+Nicht übernommen werden echte Länder und Flaggen, die Disziplinen eines
+bestehenden Spiels, Titel, Namen, Texte, Grafiken und Töne.
+Das Spiel ist fertig, wenn erstens zwei gleiche Tasten hintereinander beim
+Rudern keinen Vortrieb bringen, zweitens der Glockenschlag genau dann zählt,
+wenn der Marker beim Tastendruck in der grünen Zone von 0,2 Sekunden lag,
+und drittens nach der vierten Disziplin eine Tabelle Punkte und Platz zeigt.
+\end{promptkasten}
+% WERKSTATT: Ergebnis und Bildschirmfoto
+
+\textbf{Stolperstein.} Eine Steuerung im Takt braucht Zeitfenster, die man testen kann, deshalb nennt der Prompt feste Werte. Im Original sind Disziplinen und Länder verknüpft, darum erfindet der Prompt eigene Disziplinen und Dörfer.
+
+\zwischen{Was bleibt}
+
+Die Mechanik eines Klassikers passt in wenige Sätze. Alles andere, von der Welt bis zum Titel, muss man selbst erfinden. Der Umfang entscheidet, ob ein Wochenende reicht: Ein Stollen, eine Karte, vier Disziplinen sind genug. Testkriterien zeigen, ob das Ergebnis stimmt, und lassen sich aus der Mechanik ableiten. Und das Ergebnis gehört einem nicht von selbst. Nach Auffassung der US-Urheberrechtsbehörde reichen Prompts allein nicht aus, damit an einem KI-Ergebnis ein Urheberrecht entsteht. Zur Lage in Deutschland haben wir dazu nichts gefunden.

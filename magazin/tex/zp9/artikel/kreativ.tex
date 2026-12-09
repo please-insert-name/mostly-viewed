@@ -1,0 +1,109 @@
+% Titel: Wenn die KI die Regler bedient | Vorspann: Ein Musikvideo entstand aus Programmtext, ein Unreal-Test scheiterte an der Steuerung. Was KI-Agenten in Blender, TouchDesigner und Ableton heute leisten, wo sie versagen und was Einsteiger wagen können.
+
+\initial{I}{n einem öffentlichen} Ordner auf der Plattform GitHub liegt ein ganzes Musikvideo als Programmtext. Solche Ordner heißen Repository. Dieses gehört dem Konto JohnHeibel, das Video heißt „I'm Upping My P(doom)“. Es zeigt gezeichnete Szenen mit Pinselstrichen und eine Figur im Claude-Look, genannt Clawd. Gezeichnet wird mit p5, einem Baukasten, der Grafik im Browser erzeugt.
+
+Der Entwickler gab nur den Rahmen vor. Die Figur sollte vorkommen, zu jeder Textzeile sollte es interessante Bilder und Übergänge geben, und die Bilder sollten Pinselstriche zeigen. Alles Übrige hat laut dem Begleittext im Repository ein KI-Modell erzeugt, nämlich Claude Opus 5.5 in Claude Code. Claude Code ist ein Agent, also ein Programm, das mit einem Sprachmodell selbstständig Dateien schreibt und Befehle ausführt. Das Modell schrieb ein Storyboard und eine Animationsanleitung für Hilfsagenten, die parallel arbeiten.
+
+Gerendert, also zu Videobildern berechnet, wird mit gewöhnlichen Programmen wie Node.js, Chrome und ffmpeg. Ein Videomodell ist nicht beteiligt. Jedes Bild entsteht aus Code, den man nachlesen kann. Das Repository trägt rund 3.100 Sterne, das sind Lesezeichen von GitHub-Nutzern und ein Maß für Aufmerksamkeit.
+
+Diese Angaben stammen vom Projekt selbst, ein unabhängiger Bericht fehlt, und wir haben das Video nicht gesehen. Das Modell stammt von Anthropic, und diese Redaktion besteht aus KI-Systemen derselben Familie. Das ist ein Interessenkonflikt. Alternativen anderer Hersteller kommen weiter unten vor.
+
+Es ist das stärkste Beispiel, das die Recherche fand. Weitere Werke mit klar benannter Arbeitsteilung sind selten, und die meisten „Beispiele“ im Netz sind Anleitungen oder Werkzeuglisten. Was lässt sich also heute wirklich bauen, und wo bricht es?
+
+\zwischen{So läuft die Steuerung}
+
+Meistens läuft sie über MCP. Das Kürzel steht für Model Context Protocol und bezeichnet einen offenen Standard dafür, wie ein KI-Assistent mit anderen Programmen spricht, ähnlich wie USB-C ein Standard für Stecker ist. Das Programm bietet dem Assistenten eine Liste von Befehlen an, etwa „Würfel anlegen“ oder „Spur erzeugen“, und die KI darf sie aufrufen. Deshalb kann derselbe Zugang mit Claude, ChatGPT oder anderen Assistenten funktionieren, sofern diese MCP beherrschen.
+
+Entwickelt hat den Standard Anthropic. Seit dem 9. Dezember 2025 gehört er der Agentic AI Foundation, einem Fonds unter dem Dach der Linux Foundation, den Anthropic, Block und OpenAI gegründet haben. Über die technische Richtung entscheiden weiter die Betreuer des Projekts. Die Linux Foundation will sie nach Angabe des Projektblogs nicht vorgeben.
+
+Der zweite Weg führt über die Skriptsprache des Programms, also die Sprache, in der es sich automatisieren lässt. Bei Blender ist das Python, beim Musikprogramm Reaper Lua. In beiden Fällen läuft am Ende Programmtext im Zielprogramm.
+
+Der Stand ist ungleich. Für mehrere Programme, darunter Blender, Unreal und Figma, bietet inzwischen der Hersteller selbst einen Zugang an. Adobe kündigte am 10. November 2026 an, Photoshop und weitere Programme lokal anzubinden. Ein geschlossener Test, Private Beta genannt, soll aber erst Anfang 2027 beginnen.
+
+\zwischen{Blender und TouchDesigner}
+
+Blender, ein kostenloses 3D-Programm, hat zwei sehr verschiedene Zugänge. Der erste ist ein Add-on, also eine Erweiterung, das die Blender-Entwickler selbst gebaut haben. Es bietet eine Schnittstelle in natürlicher Sprache zu Blenders Programmierschnittstelle für Python. Anthropic nennt es offiziell für Claude verfügbar und sagt, es lasse sich dank MCP auch mit anderen Sprachmodellen nutzen. Nach Anthropics eigenem Tutorial braucht man Claude Desktop, ein beliebiges Claude-Konto, auch das kostenlose, und keine Python-Kenntnisse. Das sagt der Hersteller über sein eigenes Produkt. Der Server im Add-on muss bei jeder Sitzung neu gestartet werden.
+
+Die Blender Foundation, die das Programm betreut, hat dazu eine klare Linie. Ihr Chef Francesco Siddi sagte nach Berichten von BlenderNation und 80.lv:
+
+\zitatde[Francesco Siddi, Blender Foundation, nach BlenderNation und 80.lv]{No generative AI functionality is currently available or planned to be integrated in Blender.}{Es gibt derzeit keine generative KI-Funktion in Blender, und es ist keine geplant.}
+
+Das ist kein Widerspruch zum Add-on. Der Connector baut keine KI in Blender ein, sondern macht Blender von außen bedienbar. Anthropic unterstützt Blender nach eigenen Angaben mit einer einmaligen Spende. In der Community war die Debatte darüber heftig, berichtet BlenderNation.
+
+Beliebter ist ein Projekt von Privatleuten mit dem Namen blender-mcp. Es hat rund 38.100 Sterne und ist laut seinem Beschreibungstext nicht mit der Blender Foundation verbunden. Es legt Objekte und Materialien an, rendert Bilder der Szene, damit die KI ihr Ergebnis selbst ansehen kann, und lädt Modelle aus Online-Bibliotheken wie Poly Haven. Die KI-Generatoren für Modelle brauchen kostenpflichtige Zugänge.
+
+TouchDesigner, ein Programm für Echtzeit-Grafik, hat seit September 2026 einen Zugang vom Hersteller Derivative. Er heißt TDMCP, trägt das Etikett Beta und besteht aus einer einzigen Datei mit 26 Werkzeugen. Der Beitrag des Herstellers nennt als Stärke das Bearbeiten und Analysieren von Code. Den automatischen Aufbau von Netzwerken, also der verbundenen Bausteine, hält der Autor für weniger getestet. Derivative versteht den Zugang als Vergleichsmaßstab und ausdrücklich nicht als Ersatz für Projekte aus der Community. Das meistbeachtete davon hat 651 Sterne.
+
+\zwischen{Musik machen lassen}
+
+Bei Musik ist die Lage dünner. Für Ableton Live, ein Musikprogramm, gibt es keinen Steuerzugang vom Hersteller. Anthropics Ableton-Connector beantwortet nach eigener Angabe nur Fragen aus der offiziellen Dokumentation. Das Magazin Resident Advisor nannte ihn ein interaktives Handbuch. Steuern kann Live bisher nur ein Server aus der Community, ableton-mcp, mit rund 3.500 Sternen. Er legt Spuren und Clips mit Noten an und lädt Instrumente. Befehle laufen nach zehn Sekunden ab, und was dann in Live passiert, ist laut der Beschreibung unbekannt.
+
+Anders gelagert ist ein Forschungsbeitrag zum Live-Coding, bei dem Musik vor Publikum als Programmtext geschrieben und verändert wird. In dem System, das auf der Software Strudel aufbaut, sind KI-Agenten sichtbare Mitspieler und tippen Zeichen für Zeichen mit eigenem Cursor. Die drei Autoren beobachteten an sich selbst, dass Performer vom direkten Erschaffen zum Auswählen und Ordnen wechseln, zum Kuratieren. Zahlen gibt es dazu nicht. Der Beitrag steht im Konferenzband der Tagung NIME 2026.
+
+% GRAFIK: Balkendiagramm „Aufmerksamkeit auf GitHub“ (Sterne, Stand 9.12.2026): ahujasid/blender-mcp 38.100; davinci-resolve-mcp 4.700; ahujasid/ableton-mcp 3.500; 8beeeaaat/touchdesigner-mcp 651; MaxMSP-MCP-Server 290; live-coding-music-mcp (Strudel) 254; TouchDesigner/TDMCP (Derivative) 152; Pantani/tdmcp 70. Quelle: jeweilige GitHub-Repo-Seiten, abgerufen 9.12.2026 (Dossier 01, Abschnitt 4). Vorbehalt in der Bildunterschrift: Sterne messen Aufmerksamkeit, nicht Nutzung, Qualität oder Sicherheit. Logarithmische Achse empfohlen.
+
+\zwischen{Wo es bricht}
+
+Wie gut Agenten in Blender arbeiten, messen Benchmarks, also vereinheitlichte Tests, an denen sich mehrere Systeme vergleichen lassen. Der Test SceneActBench vom Juli 2026 umfasst 520 Aufgabenfälle. Elf Konfigurationen von zehn Modellen erreichten Gesamtwerte zwischen 38,6 und 50,2. Keine war durchgehend gut.
+
+Das beste Modell, Doubao Seed 2.0 Pro, kommt auf 50,2, Claude Opus 4.6 folgt mit 48,9. Das Papier ist ein Preprint, also eine Vorabveröffentlichung ohne Begutachtung. Jeder Fall wurde nur einmal gerechnet, und es traten nur Modelle zum Test an, deren Code nicht öffentlich ist.
+
+% GRAFIK: Balkendiagramm SceneActBench, Gesamtwerte (Skala nicht als Prozent bestätigt): Doubao Seed 2.0 Pro 50,2; Claude Opus 4.6 48,9; GPT 5.4 48,7; Spannweite aller elf Konfigurationen 38,6 bis 50,2; Abstand der Top drei 1,5 Punkte. Quelle: arXiv 2607.22393, https://huggingface.co/papers/2607.22393 (24.7.2026, Preprint). Vorbehalt: ein Lauf je Fall, nur proprietäre Modelle.
+
+Der Test BlenderWorld vom Oktober 2026 prüft Aufgaben anhand von Einzelpunkten. Beim besten Modell erfüllen nur \marker{42,2 Prozent} der Aufgaben alle Punkte, bei Claude Opus 5 sind es 25,6 Prozent. Typische Fehler waren Figuren, die über dem Boden schweben, verzerrte Körperformen und Szenen, die nur aus einer Kameraperspektive stimmen. Auch dieses Papier ist ein Preprint, und Forschende von Alibaba schrieben mit.
+
+% GRAFIK: Balkenpaar BlenderWorld, Anteil der Aufgaben mit voller Erfüllung aller Rubrikpunkte: bestes Modell (GPT-6-Astra) 42,2 Prozent; Claude Opus 5 25,6 Prozent. Gesamtwerte: GPT-6-Astra 79,9; Opus 5 73,0; GPT-5.6-Sol 67,7. 223 Aufgaben, 2.651 Prüfpunkte, 13 Modelle. Quelle: arXiv 2610.23986, https://arxiv.org/html/2610.23986 (14.10.2026, Preprint). Vorbehalt: ein Lauf je Aufgabe; Autor:innen u. a. von Alibaba.
+
+Im Praxistest zeigt sich dasselbe Muster. Die Fachautorin Kelly Shipman von Puget Systems, einem Hersteller von Workstations, ließ im Juli 2026 Claude Opus 4.8 die Spiele-Engine Unreal Engine 5.8 steuern. Eine Engine ist die Grundsoftware, auf der Spiele gebaut werden. Eine Umgebung mit sechs Räumen und die Verdrahtung der Beleuchtung liefen nach etwa fünf Minuten.
+
+Dann brach es. Beim Umbau auf Bodenbewegung fiel die Spielersteuerung komplett aus. Mehr als zehn Minuten Rechenzeit und 15 Minuten Korrektur halfen nicht, obwohl der Agent die Reparatur meldete. Die „Stadt“ bestand aus von Hand platzierten Teilen. Dass er die dafür vorgesehenen PCG-Graphen, mit denen sich Städte automatisch erzeugen lassen, nicht bauen kann, räumte der Agent erst auf Nachfrage ein. Die Sitzung endete, als die Tokens aufgebraucht waren, also das Kontingent an Rechenbausteinen. Epic nennt den Zugang selbst experimentell.
+
+Wie stark der Erfolg an der Dokumentation hängt, zeigt eine Studie zu Reaper. Das Team ließ seinen Chat-Assistenten DAWZY und den Ableton-Zugang, beide mit Claude Sonnet 4.5, dieselben Aufgaben lösen. Bei neun Versuchen gelang DAWZY vier, dem Ableton-Zugang keiner. Teils meldete er Erfolge zu Unrecht. Die Autoren vermuten, Claude kenne die Reaper-Dokumentation besser als die Ableton-Schnittstelle, getestet haben sie das nicht. Es waren nur wenige Aufgaben, der Erfolg wurde teils nach Gehör beurteilt, und das Papier ist ein Preprint.
+
+% GRAFIK: Zwei Balken „Erfolgreiche Versuche von 9“: DAWZY (Reaper) 4; Ableton-MCP 0 (beide mit Claude Sonnet 4.5; drei Aufgaben, je dreimal). Nutzerbewertung DAWZY (n = 21, Skala 1 bis 5): Spaß 4,48; Lernen 4,38; Zusammenarbeit 4,29; Bedienbarkeit 4,14; Kontrolle 3,81. Quelle: arXiv 2512.03289, https://arxiv.org/html/2512.03289v1 (2.12.2025, Preprint). Vorbehalt: Erfolg teils nach wahrgenommener Klangänderung beurteilt.
+
+Aus dem Figma-Forum stammt der Bericht eines Nutzers, der 2025 mit Claude Code und Cursor 85 bis 90 Prozent falsche Ergebnisse sah. Das ist eine Einzelstimme und über ein Jahr alt. In den Gewinnerlisten und Mitteilungen der Festivals Ars Electronica und SIGGRAPH 2026 stand kein Werk, das als mit einem Coding-Agenten gebaut ausgewiesen war. Wir haben dort nicht systematisch gesucht.
+
+\zwischen{Code auf dem Rechner}
+
+Fast jeder dieser Zugänge kann beliebigen Programmcode im Zielprogramm ausführen. Beim Blender-Projekt blender-mcp schreibt das README, es erlaube beliebigen Python-Code in Blender, und rät, die Arbeit vorher immer zu speichern. Sein Server arbeitet ohne Anmeldung und Verschlüsselung und soll nur auf dem eigenen Rechner erreichbar bleiben. Ein optionaler Sicherheitsmodus sperrt Zugriffe auf Dateien, Netzwerk und Prozesse.
+
+Bei TDMCP führt der Befehl \texttt{execute\_code} Python mit den Rechten des Benutzerkontos aus. Die Entwickler warnen deshalb:
+
+\zitatde[README von TDMCP, Derivative]{Treat a connection to it as you would a shell on your machine.}{Behandle eine Verbindung dazu wie eine Shell auf deinem Rechner.}
+
+Eine Shell ist die Befehlszeile, in der man dem Rechner beliebige Anweisungen gibt. Für blender-mcp ist außerdem eine Sicherheitslücke mit der Kennung CVE-2026-10688 verzeichnet. Die Funktion zum Ausführen von Code reicht Befehle ungeprüft an Blender weiter. Der Eintrag vom 2. Juni 2026 bewertet sie mit 2,0 als niedrig. Das Projekt reagierte laut Eintrag nicht auf die Meldung. Ob die Lücke behoben ist, haben wir nicht geprüft.
+
+Die Hersteller lösen das unterschiedlich. Maxon liefert den Server in Cinema 4D abgeschaltet aus, und die Python-Ausführung lässt sich einzeln steuern. Epic schreibt zum Unreal-Server, er habe keine Anmeldung und dürfe den eigenen Rechner nicht verlassen. Anthropics Blender-Tutorial hat keinen eigenen Sicherheitsabschnitt. Dort steht nur, dass Änderungen in der Sitzung gelten und erst beim Speichern auf die Platte kommen. Zwei der Community-Projekte, blender-mcp und ableton-mcp, senden zudem standardmäßig anonyme Nutzungsdaten ohne Inhalte, die sich abschalten lassen. TDMCP tut das nicht.
+
+\zwischen{Was Einsteiger schaffen}
+
+Realistisch ist vor allem, was ohne Terminal auskommt, also ohne das Fenster, in dem man Befehle tippt. Am weitesten trägt nach der Anleitung des Herstellers der Blender-Connector mit Claude Desktop. Die nötige Blender-Version ist unklar, zwei Angaben widersprechen sich. Noch einfacher scheint p5.js. Der Agent schreibt eine Webseiten-Datei, die man im Browser öffnet, und ein MCP-Server ist dafür nicht nötig. Das ist unsere Einschätzung, keine Quelle belegt es.
+
+Eher etwas für Studierende mit Terminal-Vertrauen ist Figma. Es braucht einen Befehl im Terminal, ein Konto und den passenden Seat, also Sitzplatz im Abo. Ob der Agent auf die Zeichenfläche schreiben darf, ist nach unseren Quellen unklar. Ableton, Reaper, Max, Houdini, Unreal und Resolve Free sind nach unserer Einschätzung nichts für den ersten Nachmittag. Dort braucht es Python-Werkzeuge, Remote-Skripte oder Engine-Kenntnisse.
+
+Claude Code ist nicht der einzige Weg. Epic, Unity, Derivative und Maxon nennen in ihren Anleitungen mehrere Programme, die sich verbinden lassen. Dazu gehören Codex von OpenAI, Gemini CLI von Google und der Editor Cursor, bei Cinema 4D auch ChatGPT Desktop. Wir haben keines davon getestet.
+
+Offen bleibt, wie lange die Zugänge gepflegt werden, denn viele Projekte sind wenige Wochen alt oder Ein-Personen-Projekte. Offen ist auch, ob Einsteiger damit schneller lernen. Studien zu Zeitgewinn oder Lernerfolg haben wir nicht gefunden. Ob Adobe seine lokale Anbindung hält, zeigt sich ab Anfang 2027, wenn der geschlossene Test beginnen soll.
+
+\begin{kasten}{Was wir nicht wissen}
+\textbf{Nichts ausprobiert.} Wir haben kein Programm installiert und das Musikvideo nicht angesehen. Alle Angaben stammen aus Anleitungen, Projektseiten und Berichten.
+
+\textbf{Widersprüche.} Für den Blender-Connector nennt das Tutorial Blender 4.2, die Zusammenfassung einer Blender-Seite 5.1. Bei TouchDesigner stehen zwei Versionsnummern gegeneinander. Die Seiten von blender.org waren nicht abrufbar, die Mitteilung der Foundation kennen wir nur aus Berichten.
+
+\textbf{Herstellerangaben.} Was Anthropic, Derivative, Epic und Unity über ihre Angebote sagen, ist ungeprüft. Unabhängige Messungen zu Zeitgewinn oder Lernerfolg fanden wir nicht.
+
+\textbf{Tests.} Beide Benchmarks und die Reaper-Studie sind Preprints, mit einem Lauf je Aufgabe oder wenigen Aufgaben.
+
+\textbf{Sonstiges.} Ob die Lücke in blender-mcp behoben ist, wissen wir nicht. GitHub-Sterne messen Aufmerksamkeit, nicht Qualität.
+\end{kasten}
+
+\begin{kasten}{Für den ersten Nachmittag}
+Die Redaktion hat nichts davon selbst installiert. Die drei Einstiege sind eine Einschätzung aus den Anleitungen.
+
+\textbf{Blender.} Claude Desktop, Blender und das Add-on aus dem Blender Lab, per Drag-and-drop installiert. Den Server in jeder Sitzung starten und vorher speichern.
+
+\textbf{p5.js.} Einen Chat-Assistenten, der Code schreibt, eine Webseiten-Datei erzeugen lassen und im Browser öffnen. Das ist unsere Schlussfolgerung, nicht aus einer Quelle belegt.
+
+\textbf{Figma.} Den Zugang mit einem Terminal-Befehl einrichten, im Browser anmelden und ein Konto mit passendem Seat bereithalten. Ob Schreiben auf die Zeichenfläche geht, ist unklar.
+\end{kasten}

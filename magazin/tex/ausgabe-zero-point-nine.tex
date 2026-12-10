@@ -4,7 +4,7 @@
 \renewcommand{\mvissue}{Ausgabe Zero Point Nine}
 \hypersetup{pdftitle={Mostly Viewed – Ausgabe Zero Point Nine},pdfauthor={Mostly Viewed},pdfsubject={Schwerpunkt: KI und Software}}
 \input{zp9/design}
-\newcommand{\mvtextzeile}{Text: KI-Redaktion Mostly Viewed · Bild: als Programm geschrieben, siehe Werkstatt}
+\newcommand{\mvtextzeile}{Text: KI-Redaktion Mostly Viewed · Bild: mit Higgsfield generiert, siehe Werkstatt}
 \newcommand{\wsDossier}{26.000}\newcommand{\wsPruef}{300}\newcommand{\wsA}{13}\newcommand{\wsB}{77}
 \begin{document}
 \input{zp9/seiten/cover}
@@ -16,30 +16,33 @@
 \aufmacher{kuenstler.jpg}{Titel · Essay}{Bin ich noch Künstler?}{Ein Agent baut das Bild, die Studentin gibt es ab. Was bleibt dann als eigener Anteil, wie zeigt man ihn, und was sollten Kunst- und Medienhochschulen dafür lehren?}{\mvtextzeile}
 \hell\rubrik{Titel · Essay}{mvviolet}
 \zwischenreset
-\bildbeiband{3}{kuenstler2.jpg}{72mm}{Links mit dem Lineal, rechts mit der Hand: Die Korrektur ist der eigene Anteil. Als Programm gezeichnet.}
+\bildbeiband{3}{kuenstler2.jpg}{72mm}{Die Maschine mischt mit. Wer wählt die Farbe?}
 \kurz{Ein Agent kann heute ein Bild oder ein Spiel fast allein bauen. Als eigener Anteil bleiben die Frage, die Auswahl und das begründete Nein.}{Wer das Werkzeug selbst lernt, kann Vorschläge der Maschine vermutlich besser ablehnen. Eine Studie, die das beweist, haben wir nicht gefunden.}{Hochschulen empfehlen bisher vor allem, den KI-Einsatz offenzulegen. Wie man Entscheidungen prüft statt Ergebnisse, ist offen.}
 \begin{fliess}
 \input{zp9/artikel/kuenstler}
 \end{fliess}
+\zitatseite{schaf2.jpg}{Ich fühle mich weder als Journalist noch als Game Developer. Eher wie ein staunendes Kind, das Wünsche erfüllt bekommt.}{Der Herausgeber, Antwort auf Frage 1 · nächste Seite}
 \input{zp9/seiten/interview}
-\input{zp9/artikel/kuenstler-kasten}
-\fuellbild{kue}{kuenstler3.jpg}{Viele verworfene Äste, ein gewählter Weg: das begründete Nein als Baum. Als Programm gezeichnet.}
+\kastendunkel\input{zp9/artikel/kuenstler-kasten}
+\fuellbild{kue}{kuenstler3.jpg}{Der Papierkorb gehört zum Werk: Was man verwirft, ist auch eine Entscheidung.}
+\kastenhell
 
 % ============================================================ Report Kreativ
 \clearpage\rubrik{Report · Kreativprogramme}{mvlime}\ziel{kreativ}
 \aufmacher{kreativ.jpg}{Report · Kreativprogramme steuern}{Wenn die KI die Regler bedient}{Ein Musikvideo entstand aus Programmtext, ein Unreal-Test scheiterte an der Steuerung. Was KI-Agenten in Blender, TouchDesigner und Ableton heute leisten, wo sie versagen und was Einsteiger wagen können.}{\mvtextzeile}
 \hell\rubrik{Report · Kreativprogramme}{mvviolet}
 \zwischenreset
-\bildbeiband{3}{kreativ2.jpg}{72mm}{Wer bedient hier wen? Regler, die einer Kurve folgen. Als Programm gezeichnet.}
+\bildbeiband{3}{kreativ2.jpg}{90mm}{Wer führt hier wen? Der Agent zieht die Fäden, das Programm gehorcht.}
 \kurz{Für Blender, TouchDesigner, Unreal, Unity und Figma gibt es Anbindungen, über die ein KI-Agent das Programm bedient. Einige kommen vom Hersteller.}{In Tests lösen die besten Modelle weniger als die Hälfte der Aufgaben vollständig. Bei Musik schlugen in einer Studie alle neun Versuche mit einem Ableton-Server fehl.}{Fertige Arbeiten sind selten. Wer einsteigt, speichert vorher und gibt dem Agenten keine Rechte, die er nicht braucht.}
 \input{zp9/seiten/kreativ-rand}
 \begin{fliess}
 \input{zp9/artikel/kreativ}
 \end{fliess}
-\input{zp9/artikel/kreativ-kasten}
-\fuellbild{kre}{kreativ3.jpg}{Bausteine und Kabel wie in einem Knoten-Editor. Ein Kabel kommt von außen. Als Programm gezeichnet.}
+\kastendunkel\input{zp9/artikel/kreativ-kasten}
+\fuellbild{kre}{kreativ3.jpg}{Die Teekanne ist seit den 1970ern das Testobjekt der 3D-Grafik. Heute baut sie ein Agent.}
+\kastenhell
 \input{zp9/seiten/kreativ-werkzeuge}
-\fuellbild{wz}{werkzeuge.jpg}{Acht Anschlüsse, ein Ziel. Als Programm gezeichnet.}
+\fuellbild{wz}{werkzeuge.jpg}{Acht Stecker, eine Dose: Jedes Programm braucht seinen eigenen Anschluss.}
 \input{zp9/seiten/zahlen}
 
 % ============================================================ Anleitung
@@ -51,8 +54,10 @@
 \begin{fliess}
 \input{zp9/artikel/schreibassistent}
 \end{fliess}
-\input{zp9/artikel/schreibassistent-kasten}
-\fuellbild{sch}{schreiben2.jpg}{Sieben Steckbriefe, einer davon für den Hund Pfeffer. Als Programm gezeichnet.}
+\fuellbild{schb}{schreiben3.jpg}{Wer kommt in der Geschichte vor? Der Befehl stellt die Figuren auf, den Hund gleich mit.}
+\kastendunkel\input{zp9/artikel/schreibassistent-kasten}
+\fuellbild{sch}{schreiben2.jpg}{Sieben Steckbriefe. Einer davon gehört dem Hund Pfeffer.}
+\kastenhell
 
 % ============================================================ Klassiker
 \clearpage\rubrik{Werkbank · Klassiker}{mvlime}\ziel{klassiker}
@@ -63,8 +68,9 @@
 \begin{fliess}
 \input{zp9/artikel/klassiker}
 \end{fliess}
-\input{zp9/artikel/klassiker-recht}
-\fuellbild{kla}{klassiker2.jpg}{Was auf eine Diskette passte, schreibt heute ein Agent in Minuten. Ob es Spaß macht, weiß er nicht. Als Programm gezeichnet.}
+\fuellbild{kla}{klassiker2.jpg}{Was früher auf eine Diskette passte, schreibt heute ein Agent in Minuten. Ob es Spaß macht, weiß er nicht.}
+\kastendunkel\input{zp9/artikel/klassiker-recht}
+\kastenhell
 
 
 % ============================================================ Gespraech
@@ -72,17 +78,18 @@
 \aufmacher{gespraech.jpg}{Service · Bewerbung}{KI im Vorstellungs\-gespräch}{Eine Firma erwartet KI im Gespräch und bewertet den Umgang damit, andere verbieten sie. Was Arbeitgeber erwarten, und 18 mögliche Fragen mit Musterantworten für sechs Branchen.}{\mvtextzeile}
 \hell\rubrik{Service · Bewerbung}{mvviolet}
 \zwischenreset
-\bildbeiband{1}{gespraech2.jpg}{62mm}{Ein Tisch, zwei Stühle, 18 Fragen. Als Programm gezeichnet.}
+\bildbeiband{1}{gespraech2.jpg}{80mm}{Ein Tisch, zwei Stühle. Wer sitzt auf dem zweiten?}
 \kurz{Manche Firmen erwarten KI im Bewerbungsgespräch, andere verbieten sie. Es lohnt, vorher zu fragen.}{Gefragt wird meist dreierlei: Wie prüfst du KI-Ergebnisse, was war dein Anteil, und wo setzt du KI nicht ein?}{Die 18 Musterantworten sind Vorschläge. Sie taugen nur, wenn du sie mit einem eigenen Beispiel füllst.}
 \begin{fliess}
 \input{zp9/artikel/gespraech}
 \end{fliess}
-\input{zp9/artikel/gespraech-kasten}
-\clearpage
+\kastendunkel\input{zp9/artikel/gespraech-kasten}
+\fuellbild{gesa}{gespraech3.jpg}{Die wichtigste Frage stellt man am besten selbst: Darf ich hier KI benutzen?}
+\kastenhell
 \begin{multicols}{2}
 \input{zp9/artikel/gespraech-fragen}
 \end{multicols}
-\fuellbild{ges}{gespraech3.jpg}{18 Karten, 18 Fragen. Als Programm gezeichnet.}
+\fuellbild{ges}{gespraech4.jpg}{Am Ende zählt, ob man sich einig wird, wer was gemacht hat.}
 
 
 % ============================================================ Bildung
@@ -90,14 +97,16 @@
 \aufmacher{bildung.jpg}{Report · Bildung}{Zwei Sätze, geprüft}{Für Bildung, Betreuung und Wissenschaft sah der Bund 1,22 Milliarden Euro vor, bis Ende Oktober waren 7,2 Millionen ausgezahlt. Und raten US-Tech-Größen wirklich zum Studienabbruch? Wir prüfen zwei oft gehörte Sätze.}{\mvtextzeile}
 \hell\rubrik{Report · Bildung}{mvviolet}
 \zwischenreset
-\bildbeiband{3}{bildung2b.jpg}{62mm}{Der lange Balken ist das vorgesehene Geld, das orange Stück links das ausgezahlte, maßstäblich. Als Programm gezeichnet.}
+\bildbeiband{3}{bildung2b.jpg}{62mm}{Der lange Balken ist das vorgesehene Geld, das orange Stück links das ausgezahlte, maßstäblich. Diagramm der Redaktion.}
 \kurz{Der Bund sah 2026 für Bildung, Betreuung und Wissenschaft 1,22 Milliarden Euro vor. Bis Ende Oktober waren 7,2 Millionen ausgezahlt.}{Ausgezahlt heißt nicht dasselbe wie fest zugesagt. Wie viel schon zugesagt ist, wissen wir nicht. Die Vereinbarungen mit den Ländern kamen spät.}{Einige Tech-Größen raten, gar nicht erst zu studieren. Zum Abbruch rät in unseren Quellen niemand. Für Deutschland zeigen die Zahlen kaum einen Vorsprung des Hochschulabschlusses vor einem beruflichen Abschluss.}
 \input{zp9/seiten/bildung-rand}
 \begin{fliess}
 \input{zp9/artikel/bildung}
 \end{fliess}
-\input{zp9/artikel/bildung-kasten}
-\fuellbild{bil}{bildung3.jpg}{Die meisten bleiben auf dem Weg, wenige zweigen ab. Als Programm gezeichnet.}
+\fuellbild{bilb}{bildung4.jpg}{1,22 Milliarden Euro liegen bereit. Herausgekommen ist bisher wenig.}
+\kastendunkel\input{zp9/artikel/bildung-kasten}
+\fuellbild{bil}{bildung3.jpg}{Abbrechen oder bleiben? Die Tür steht nur einen Spalt offen.}
+\kastenhell
 
 \input{zp9/seiten/werkstatt}
 \input{zp9/seiten/impressum}

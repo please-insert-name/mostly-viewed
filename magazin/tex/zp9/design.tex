@@ -7,11 +7,11 @@
 % Promptkasten: woertlich gesetzter Prompt oder Dateiinhalt
 \newcommand{\mvpk}{\dimexpr\mvrand+\mvrandsep\relax}
 \newenvironment{promptkasten}[1]{\par\vspace{4mm}\VerbatimEnvironment
-  \begin{tcolorbox}[enhanced,breakable,sharp corners,boxrule=0pt,colback=mvink,colframe=mvink,
+  \begin{tcolorbox}[enhanced,breakable,sharp corners,boxrule=0pt,colback=mvink,colframe=mvink,colupper=mvpaper,
     grow to left by=\mvpk,left=5mm,right=3mm,top=4mm,bottom=4mm,before skip=0pt,after skip=0pt,
     borderline west={2.6pt}{0pt}{mvlime}]
   {\noindent\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{#1 · zum Kopieren}\par}\vspace{2.4mm}%
-  \begin{Verbatim}[fontsize=\fontsize{11.9pt}{14.4pt}\selectfont,formatcom=\mvmono\color{mvpaper}]}
+  \begin{Verbatim}[fontsize=\fontsize{11.9pt}{14.4pt}\selectfont,formatcom=\mvmono]}
   {\end{Verbatim}\end{tcolorbox}\par\vspace{6mm}}
 \newcommand{\gbranche}[2]{\par\vspace{4mm}\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
   {\color{mvink}\rule{\linewidth}{3.2pt}}\par\vspace{3mm}%
@@ -49,3 +49,25 @@
 % Steckbrief: Kennzeile größer und kräftiger, mehr Luft zwischen den Zeilen
 \renewcommand{\steck}[2]{\noindent\begin{minipage}[t]{19mm}\vspace{0pt}{\fontsize{7.4pt}{12.6pt}\selectfont\color{mvviolet}\mvlabel{#1}}\end{minipage}%
   \begin{minipage}[t]{\dimexpr\linewidth-19mm\relax}\vspace{0pt}\raggedright\fontsize{9.2pt}{12.6pt}\mvmed\selectfont #2\par\end{minipage}\par\vspace{2.4mm}}
+% Kastenseite auf dunklem Grund: Kästen mit feinem Rahmen
+\newcommand{\kastendunkel}{\dunkel\begingroup\color{mvpaper}%
+  \renewtcolorbox{kasten}[2][]{enhanced,colback=mvink!92!mvpaper,colframe=mvpaper!40!mvink,coltext=mvpaper,
+    boxrule=0.5pt,arc=0pt,left=7mm,right=7mm,top=5mm,bottom=7mm,before skip=8mm,after skip=8mm,
+    fontupper=\fontsize{9pt}{13pt}\sffamily\selectfont,
+    title={\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{##2}},
+    coltitle=mvpaper,colbacktitle=mvink!92!mvpaper,titlerule=0pt,toptitle=7mm,bottomtitle=0mm,
+    before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{2.4mm}\raggedright},##1}}
+\newcommand{\kastenhell}{\par\endgroup\hell}
+% Ganzseitiges Bild mit Zitat
+\newcommand{\zitatseite}[3]{\clearpage\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0,anchor=center] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{#1}};
+    \fill[mvink,path fading=north,opacity=0.94] (current page.south west) rectangle ($(current page.south east)+(0,120mm)$);
+    \node[anchor=south west,inner sep=0] at ($(current page.south west)+(15mm,19mm)$) {%
+      \begin{minipage}{150mm}\raggedright\setlength{\parindent}{0pt}%
+      {\color{mvlime}\rule{24mm}{2.2pt}}\par\vspace{5mm}%
+      {\color{mvpaper}\fontsize{27pt}{32pt}\mvserifdisplay\itshape\selectfont #2\par}\vspace{6mm}%
+      {\fontsize{7pt}{9pt}\selectfont\color{mvlime}\mvlabel{#3}}%
+      \end{minipage}};
+  \end{tikzpicture}\null\clearpage}

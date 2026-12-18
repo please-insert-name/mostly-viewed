@@ -26,7 +26,7 @@ Alles in diesem Ordner ist nachvollziehbar: `python3 wasserzeichen.py` (nur Pyth
 |---|---|
 | eingebettet | `101100111010` |
 | B0 unverändert | `101100111010` (alle zwölf richtig) |
-| B1 abgetippt | `101100111010` (alle zwölf richtig) |
+| B1 „abgetippt“ | kein eigener Test: Der Filter aus A5 entfernt nur unsichtbare Zeichen und ändert diesen Text nicht. Von Hand abgetippt hat niemand. Dass sichtbare Wörter das Abtippen überstehen, ist eine Überlegung, kein Messergebnis. |
 | B2 von einem Sprachmodell umformuliert | `??????0??101`: acht Stellen nicht mehr lesbar, die vier lesbaren zeigen alle den falschen Wert (das Modell wählte dort jeweils die andere Formulierung) |
 
 ## Was der Versuch zeigt und was nicht
@@ -35,3 +35,8 @@ Alles in diesem Ordner ist nachvollziehbar: `python3 wasserzeichen.py` (nur Pyth
 - Ein Lauf, ein kurzer Text, ein Sprachmodell. Andere PDF-Programme, andere Schriften oder andere Modelle können sich anders verhalten. Wer die Zeichen kennt, entfernt sie mit einer Zeile Programmtext.
 - Der Versuch sagt nichts darüber, ob ein KI-Modell mit einem Text trainiert wurde. Das haben wir nicht getestet und können es nicht testen.
 - Bei A8 hat der Agent die Datei über sein Lesewerkzeug geöffnet. Ob die unsichtbaren Zeichen schon dabei oder erst beim Umformulieren verloren gingen, haben wir nicht getrennt geprüft.
+
+## Berichtigungen
+- B2: Im ersten Protokoll stand „von den vier lesbaren stimmen drei“. Richtig ist: Alle vier lesbaren Stellen zeigen den falschen Wert. Aufgefallen ist das dem Autoren-Agenten.
+- B1: war kein Test (siehe Tabelle). Aufgefallen ist das der Dokumentation. Im Heft stehen deshalb elf Versuche, nicht zwölf.
+- A5: „abgetippt“ ist simuliert (nur sichtbare Zeichen behalten).

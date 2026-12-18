@@ -1,0 +1,104 @@
+% Mostly Viewed -- Ausgabe One Point Zero (Dezember 2026), Schwerpunkt KI und Verlagswesen
+\documentclass{mostlyviewed}
+\graphicspath{{../bilder/opz/}{../bilder/}}
+\renewcommand{\mvissue}{Ausgabe One Point Zero}
+\hypersetup{pdftitle={Mostly Viewed – Ausgabe One Point Zero},pdfauthor={Mostly Viewed},pdfsubject={Schwerpunkt: KI und Verlagswesen}}
+\input{opz/design}
+\newcommand{\mvtextzeile}{Text: KI-Redaktion Mostly Viewed · Bild: mit Higgsfield generiert, siehe Werkstatt}
+\newcommand{\wsDossier}{19.000}\newcommand{\wsPruef}{???}\newcommand{\wsA}{?}\newcommand{\wsB}{?}\newcommand{\wsBilder}{??}\newcommand{\wsBilderHeft}{??}
+\begin{document}
+\input{opz/seiten/cover}
+\input{opz/seiten/editorial}
+\input{opz/seiten/inhalt}
+
+% ============================================================ Titel: Jobs
+\clearpage\rubrik{Titel · Essay}{mvlime}\ziel{jobs}
+\aufmacher{jobs.jpg}{Titel · Essay}{Wer macht das Heft?}{Im Impressum dieses Hefts steht ein Mensch, die übrige Arbeit machen Programme. Wir prüfen, was über KI und Stellenverluste in Verlagen gemessen ist, was nur vermutet wird und was diesem Heft fehlt.}{\mvtextzeile}
+\hell\rubrik{Titel · Essay}{mvviolet}
+\zwischenreset
+\bildbeiband{3}{garderobe.jpg}{74mm}{Eine Jacke hängt noch. Wem sie gehört, steht im Impressum.}
+\kurz{Stellen fallen weg, und KI wird als ein Grund genannt. Dass sie den größten Teil des Abbaus verursacht, ist nicht belegt.}{Am deutlichsten berichten Freiberufler:innen von Verlusten. In einer britischen Umfrage sagten das 36 Prozent der Übersetzer:innen.}{Dieses Heft ist eine Testausgabe ohne Auflage. Es beweist nicht, dass es ohne Redaktion geht.}
+\input{opz/seiten/jobs-rand}
+\begin{fliess}
+\input{opz/artikel/jobs}
+\end{fliess}
+\kastendunkel\input{opz/artikel/jobs-kasten}
+\fuellbild{job}{tisch.jpg}{Redaktionskonferenz. Zwei am Tisch, keiner davon wird bezahlt.}
+\kastenhell
+\zitatseite{rueckseite.jpg}{Hab Spaß und verhalte dich ethisch korrekt.}{Der Herausgeber, Auftrag an die Redaktion für dieses Heft}
+
+% ============================================================ Report: Einsatz
+\clearpage\rubrik{Report · Verlage}{mvlime}\ziel{einsatz}
+\aufmacher{einsatz.jpg}{Report · KI im Verlag}{Wo KI im Verlag arbeitet}{Verlage nutzen KI laut einer Umfrage unter 196 Fachleuten vor allem beim Korrektorat und bei neuen Audioformaten. Namentlich belegte Einsätze sind selten. Einige Verlage versprechen ausdrücklich, ohne KI zu arbeiten.}{\mvtextzeile}
+\hell\rubrik{Report · KI im Verlag}{mvviolet}
+\zwischenreset
+\bildbeiband{3}{katalog.jpg}{74mm}{Ordnen, suchen, prüfen: Die stille Arbeit übernimmt die Maschine zuerst.}
+\kurz{Verlage nutzen KI laut einer Umfrage unter 196 Fachleuten am häufigsten für Korrektorat, Plagiatsprüfung und neue Audioformate.}{Für Satz, Metadaten, künstliche Hörbuchstimmen und KI-Cover haben wir im deutschsprachigen Raum keinen belegten Fall gefunden.}{„Ohne KI“ und „Von Menschen“ sind Versprechen der Verlage. Eine unabhängige Kontrolle kennen wir nicht.}
+\input{opz/seiten/einsatz-rand}
+\begin{fliess}
+\input{opz/artikel/einsatz}
+\end{fliess}
+\kastendunkel\input{opz/artikel/einsatz-kasten}
+\fuellbild{ein}{stempel.jpg}{Ein Stempel ist schnell gemacht. Wer prüft, ob er stimmt?}
+\kastenhell
+\input{opz/seiten/zahlen}
+
+% ============================================================ Report: Konflikt
+\clearpage\rubrik{Report · Recht}{mvlime}\ziel{konflikt}
+\aufmacher{konflikt.jpg}{Report · Verlage gegen KI-Anbieter}{Wer darf mit Texten lernen?}{Der Bundesgerichtshof hat am 17. Dezember 2026 den Europäischen Gerichtshof gefragt, wann ein Verbot gegen KI-Crawler gilt. Ein Überblick über Klagen, Lizenzen und Sperren. Auch in eigener Sache: Anthropic ist Beklagte.}{\mvtextzeile}
+\hell\rubrik{Report · Verlage gegen KI-Anbieter}{mvviolet}
+\zwischenreset
+\bildbeiband{3}{waage.jpg}{74mm}{Auf der einen Schale Bücher, auf der anderen ein Rechner. Die Waage steht noch nicht still.}
+\kurz{Verlage klagen, vergeben Lizenzen oder sperren Crawler aus. Die wichtigsten Rechtsfragen sind in den USA und in der EU noch offen.}{Anthropic hat einen Vergleich über 1,5 Milliarden US-Dollar für rund 482.000 Bücher geschlossen. Ein Urteil über das Training ist das nicht.}{Dass KI-Zusammenfassungen Klicks kosten, ist nur mit Vorbehalten belegt. Die Studien kommen meist aus den USA und weichen stark voneinander ab.}
+\input{opz/seiten/konflikt-rand}
+\begin{fliess}
+\input{opz/artikel/konflikt}
+\end{fliess}
+\kastendunkel\input{opz/artikel/konflikt-kasten}
+\fuellbild{kon}{tor.jpg}{Vor dem Tor wartet der Crawler. Ob er hinein darf, entscheidet eine Textdatei.}
+\kastenhell
+\dunkel\rubrik{Zeittafel}{mvlime}
+{\noindent\fontsize{7.2pt}{9pt}\selectfont\color{mvlime}\mvlabel{Zeittafel · Juli 2025 bis Dezember 2026}}\par\vspace{4mm}
+{\noindent\raggedright\fontsize{40pt}{40pt}\mvdisplay\selectfont Zwölf Daten\\ eines Streits\par}\vspace{9mm}
+\begingroup\color{mvpaper}\begin{multicols}{2}
+\input{opz/seiten/konflikt-zeittafel}
+\end{multicols}\endgroup
+\fuellbild{zei}{schredder.jpg}{Ein Verfahren in den USA drehte sich um gekaufte Bücher, die zerschnitten und gescannt wurden.}
+\hell
+
+% ============================================================ Technik: Wasserzeichen
+\clearpage\rubrik{Technik}{mvlime}\ziel{wasser}
+\aufmacher{wasser.jpg}{Technik · Selbstversuch}{Wasserzeichen für Texte}{Ein Wasserzeichen sichert kein Urheberrecht. Es kann höchstens einen Nachweis erleichtern. Wir stellen vier Verfahren vor und zeigen, was unser Selbstversuch mit unsichtbaren Zeichen ergab.}{\mvtextzeile}
+\hell\rubrik{Technik · Wasserzeichen}{mvviolet}
+\zwischenreset
+\bildbeiband{3}{lupe.jpg}{74mm}{Unter der Lupe: Zwischen den Wörtern steckt mehr, als man sieht.}
+\kurz{Das Urheberrecht entsteht mit dem Werk. Ein Wasserzeichen kann höchstens einen Nachweis erleichtern.}{Unsere unsichtbaren Zeichen überstanden das Kopieren. Sie überstanden weder Abtippen noch ein gesetztes PDF noch das Umformulieren durch ein Sprachmodell.}{Ob ein KI-Modell mit einem Text trainiert wurde, lässt sich mit den bekannten Verfahren bisher kaum sicher nachweisen.}
+\input{opz/seiten/wasser-rand}
+\begin{fliess}
+\input{opz/artikel/wasserzeichen}
+\end{fliess}
+\input{opz/seiten/wasser-versuchseite}
+\kastendunkel\input{opz/artikel/wasserzeichen-kasten}
+\fuellbild{was}{schlaf.jpg}{Der Testtext handelt von einem lesenden Schaf. Nach dem Versuch war es müde.}
+\kastenhell
+
+% ============================================================ Service: Schreibhilfen
+\clearpage\rubrik{Service}{mvlime}\ziel{schreiben}
+\aufmacher{schreiben.jpg}{Service · Selbst schreiben}{KI-Helfer für Hobby-Autor:innen}{Chatprogramme lesen dein Manuskript mit, manche lernen daraus. Wettbewerbe und Plattformen haben eigene Regeln für KI. Wir erklären beides und zeigen sechs Arbeitsweisen, bei denen der Text bei dir bleibt.}{\mvtextzeile}
+\hell\rubrik{Service · Schreibhilfen}{mvviolet}
+\zwischenreset
+\bildbeiband{3}{mikro.jpg}{74mm}{Vorlesen lassen hilft: Wo die Stimme stolpert, stolpert auch die Leserin.}
+\kurz{Ob ein Anbieter dein Manuskript fürs Training nutzt, hängt vom Anbieter und von einer Einstellung ab.}{Plattformen verlangen teils Angaben zur KI. Ein Wettbewerb verbietet KI sogar beim Überarbeiten.}{Wir schlagen sechs Arbeitsweisen vor, bei denen die KI nur Rückmeldung gibt und den Text nicht schreibt.}
+\input{opz/seiten/schreiben-rand}
+\begin{fliess}
+\input{opz/artikel/schreibhilfen}
+\end{fliess}
+\kastendunkel\input{opz/artikel/schreibhilfen-kasten}
+\fuellbild{sch}{schaf-schreibt.jpg}{Schreiben muss man selbst. Beim Tippen darf jemand helfen.}
+\kastenhell
+\input{opz/seiten/schreibhilfen-werkzeuge}
+
+\input{opz/seiten/werkstatt}
+\input{opz/seiten/impressum}
+\input{opz/seiten/rueckseite}
+\end{document}

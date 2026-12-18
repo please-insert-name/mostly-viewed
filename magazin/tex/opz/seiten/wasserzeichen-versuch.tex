@@ -1,0 +1,12 @@
+\versuch{A0}{Text mit unsichtbaren Zeichen unverändert kopiert}{ja}{Alle 109 Zeichen waren noch da.}
+\versuch{A1}{Unicode-Normalisierung NFC angewendet}{ja}{Die Zeichen blieben stehen.}
+\versuch{A2}{Unicode-Normalisierung NFKC angewendet}{ja}{Auch diese Variante ließ die Zeichen stehen.}
+\versuch{A3}{Nur die zweite Hälfte des Textes kopiert}{nein}{Es blieben 54 Zeichen, aber der Anfang der Kennung fehlte.}
+\versuch{A4}{Als Latin-1 gespeichert, einer alten Zeichenkodierung}{nein}{Danach war kein unsichtbares Zeichen mehr übrig.}
+\versuch{A5}{Abgetippt, im Programm nachgestellt, indem nur sichtbare Zeichen blieben}{nein}{Von Hand haben wir nicht abgetippt.}
+\versuch{A6}{Leerraum mit einem gängigen Suchmuster bereinigt}{ja}{Alle 109 Zeichen blieben stehen.}
+\versuch{A7}{Mit LuaLaTeX als PDF gesetzt und den Text mit pdftotext wieder herausgezogen}{nein}{Im herausgezogenen Text war kein unsichtbares Zeichen mehr.}
+\versuch{A8}{Von einem Sprachmodell (Claude Sonnet, ein Agent) umformulieren lassen}{nein}{Ob die Zeichen schon beim Öffnen der Datei oder erst beim Umformulieren verloren gingen, haben wir nicht getrennt geprüft.}
+\versuch{B0}{Wortwahl-Markierung unverändert ausgelesen}{ja}{Alle zwölf Bit waren richtig.}
+\versuch{B1}{Wortwahl-Text abgetippt}{ja}{Alle zwölf Bit waren richtig.}
+\versuch{B2}{Wortwahl-Text von einem Sprachmodell umformulieren lassen}{nein}{Acht von zwölf Stellen waren nicht mehr lesbar. Die vier übrigen zeigten den falschen Wert.}

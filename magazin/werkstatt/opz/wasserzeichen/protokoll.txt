@@ -1,0 +1,16 @@
+Zeichen original: 645 | markiert: 754 | unsichtbare Zeichen: 109
+Sichtbar gleich: True
+A0 unverändert kopiert                     unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+A1 Unicode-Normalisierung NFC              unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+A2 Unicode-Normalisierung NFKC             unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+A3 nur zweite Hälfte kopiert               unsichtbar:  54  Kennung: ''
+A4 als Latin-1 gespeichert                 unsichtbar:   0  Kennung: ''
+A5 abgetippt (nur sichtbare Zeichen)       unsichtbar:   0  Kennung: ''
+A6 Leerraum bereinigt (Regex \s+)          unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+A7 aus dem gesetzten PDF kopiert           unsichtbar:   0  Kennung: ''
+A8 von einem Sprachmodell umformuliert     unsichtbar:   0  Kennung: ''
+
+B  eingebettet: 101100111010
+B0 unverändert:   101100111010
+B1 abgetippt:     101100111010
+B2 umformuliert:  ??????0??101

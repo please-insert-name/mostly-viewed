@@ -1,0 +1,20 @@
+% Mostly Viewed -- Ausgabe One Point Zero: Designsystem 2 mit den Ergänzungen aus Zero Point Nine
+\input{zp9/design}
+% Akzentfarbe der Ausgabe: Cyan, die erste Druckfarbe
+\definecolor{mvlime}{HTML}{19C8F0}
+% Zeittafel: \zeit{Datum}{Ort}{Text}
+\newcommand{\zeit}[3]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvlime}\rule{\linewidth}{1.2pt}}\par\vspace{2.4mm}%
+  \begin{minipage}[t]{31mm}\vspace{0pt}\raggedright{\fontsize{12.4pt}{14pt}\mvdisplaybold\selectfont\color{mvlime}#1\par}\vspace{1.2mm}%
+    {\fontsize{6.8pt}{9pt}\selectfont\color{mvpaper}\mvlabel{#2}\par}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-31mm\relax}\vspace{0pt}\raggedright
+    {\fontsize{9.6pt}{13.4pt}\sffamily\selectfont #3\par}\end{minipage}\end{minipage}\par\vspace{3.4mm}}
+% Versuchstabelle: \versuch{Nr}{Was}{ja/nein}{Anmerkung}
+\makeatletter
+\newcommand{\versuch}[4]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{0pt}\raggedright
+  {\color{mvpaper!40!mvink}\rule{\linewidth}{0.5pt}}\par\vspace{2mm}%
+  \begin{minipage}[t]{11mm}\vspace{0pt}{\fontsize{11pt}{13pt}\mvdisplaybold\selectfont\color{mvlime}#1}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-34mm\relax}\vspace{0pt}\raggedright{\fontsize{9.8pt}{13.4pt}\sffamily\selectfont #2\par}%
+    \if\relax\detokenize{#4}\relax\else\vspace{0.6mm}{\fontsize{8.4pt}{11.6pt}\sffamily\selectfont\color{mvpaper!70!mvink}#4\par}\fi\end{minipage}\hfill
+  \begin{minipage}[t]{19mm}\vspace{0pt}\raggedleft{\fontsize{11pt}{13pt}\mvdisplaybold\selectfont\ifnum\pdf@strcmp{#3}{ja}=0 \color{mvlime}\else\color{mvpaper!55!mvink}\fi #3}\end{minipage}\end{minipage}\par\vspace{2mm}}
+\makeatother

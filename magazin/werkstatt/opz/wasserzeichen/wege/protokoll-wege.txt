@@ -1,0 +1,28 @@
+W1 Webseite in Chromium, Text ausgelesen (innerText)       unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W2 Webseite in Chromium, Text markiert (Auswahl)           unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W3 Webseite in Chromium, Strg+C, Zwischenablage            unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W4 in ein Textfeld der Webseite eingefügt und ausgelesen   unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W5 einfacher Scraper (Python html.parser) auf den Quelltext unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W6 aus Chromium als PDF gedruckt, mit pdftotext ausgelesen unsichtbar: 118  Kennung: 'MV-1.0/Ex.017'
+W7 als Word-Datei gespeichert und wieder gelesen (python-docx) unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W8 Word-Datei mit LibreOffice als Text exportiert          unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W9 Word-Datei mit LibreOffice als PDF, mit pdftotext ausgelesen unsichtbar:  49  Kennung: ''
+W10 Markdown mit pandoc in reinen Text gewandelt           unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W11 Markdown mit pandoc in HTML gewandelt                  unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+W12 mit LuaLaTeX gesetzt (Satz dieses Hefts), pdftotext    unsichtbar:   0  Kennung: ''
+
+K0 kurze Kennung mit Startmarke, ganzer Text:       '17'
+K1 kurze Kennung mit Startmarke, nur zweite Hälfte: '17'
+K2 kurze Kennung mit Startmarke, letztes Drittel:   '17'
+
+M haiku: wörtlich abschreiben                              unsichtbar: 109  Kennung: 'MV,1.0/Ap.017'
+M haiku: umformulieren                                     unsichtbar:   0  Kennung: ''
+M sonnet: wörtlich abschreiben                             unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+M sonnet: umformulieren                                    unsichtbar:   0  Kennung: ''
+M opus: wörtlich abschreiben                               unsichtbar: 109  Kennung: 'MV-1.0/Ex.017'
+M opus: umformulieren                                      unsichtbar:   0  Kennung: ''
+
+eingebettet:        101100111010
+B haiku   umformuliert: ???00?0??1??  richtig: 1 von 12, unlesbar: 8
+B sonnet  umformuliert: ??????0??1?1  richtig: 0 von 12, unlesbar: 9
+B opus    umformuliert: ???0??0?????  richtig: 0 von 12, unlesbar: 10

@@ -1,11 +1,25 @@
-\versuch{A0}{Text mit unsichtbaren Zeichen unverändert kopiert}{ja}{Alle 109 Zeichen waren noch da.}
-\versuch{A1}{Unicode-Normalisierung NFC angewendet}{ja}{Die Zeichen blieben stehen.}
-\versuch{A2}{Unicode-Normalisierung NFKC angewendet}{ja}{Auch diese Variante ließ die Zeichen stehen.}
-\versuch{A3}{Nur die zweite Hälfte des Textes kopiert}{nein}{Es blieben 54 Zeichen, aber der Anfang der Kennung fehlte.}
-\versuch{A4}{Als Latin-1 gespeichert, einer alten Zeichenkodierung}{nein}{Danach war kein unsichtbares Zeichen mehr übrig.}
-\versuch{A5}{Abgetippt, im Programm nachgestellt, indem nur sichtbare Zeichen blieben}{nein}{Von Hand haben wir nicht abgetippt.}
-\versuch{A6}{Leerraum mit einem gängigen Suchmuster bereinigt}{ja}{Alle 109 Zeichen blieben stehen.}
-\versuch{A7}{Mit LuaLaTeX als PDF gesetzt und den Text mit pdftotext wieder herausgezogen}{nein}{Im herausgezogenen Text war kein unsichtbares Zeichen mehr.}
-\versuch{A8}{Von einem Sprachmodell (Claude Sonnet, ein Agent) umformulieren lassen}{nein}{Ob die Zeichen schon beim Öffnen der Datei oder erst beim Umformulieren verloren gingen, haben wir nicht getrennt geprüft.}
-\versuch{B0}{Wortwahl-Markierung unverändert ausgelesen}{ja}{Alle zwölf Bit waren richtig.}
-\versuch{B1}{Wortwahl-Text von einem Sprachmodell umformulieren lassen}{nein}{Acht von zwölf Stellen waren nicht mehr lesbar. Die vier übrigen zeigten den falschen Wert.}
+\versuchtitel{Unsichtbare Zeichen auf zwölf Wegen}
+\versuch{1}{Webseite im Browser Chromium geöffnet, Text per Skript ausgelesen}{ja}{}
+\versuch{2}{Webseite im Browser, Text mit der Maus markiert}{ja}{}
+\versuch{3}{Webseite im Browser, kopiert mit Strg+C, Zwischenablage gelesen}{ja}{}
+\versuch{4}{In ein Textfeld einer Webseite eingefügt und wieder ausgelesen}{ja}{}
+\versuch{5}{Einfacher Scraper, also ein Programm, das den Quelltext der Seite liest}{ja}{}
+\versuch{6}{Aus dem Browser als PDF gedruckt, Text mit pdftotext herausgezogen}{ja}{Einige Zeichen kamen doppelt an. Die Kennung blieb lesbar.}
+\versuch{7}{Als Word-Datei gespeichert und mit einem Programm wieder gelesen}{ja}{}
+\versuch{8}{Word-Datei mit LibreOffice als reinen Text exportiert}{ja}{}
+\versuch{9}{Word-Datei mit LibreOffice als PDF exportiert, Text herausgezogen}{nein}{Von 109 Zeichen kamen 49 an.}
+\versuch{10}{Markdown-Datei mit pandoc in reinen Text gewandelt}{ja}{}
+\versuch{11}{Markdown-Datei mit pandoc in eine Webseite gewandelt}{ja}{}
+\versuch{12}{Mit LuaLaTeX gesetzt wie dieses Heft, Text aus dem PDF herausgezogen}{nein}{Kein Zeichen kam an.}
+\versuchtitel{Drei Sprachmodelle schreiben ab}
+\versuch{13}{Claude Haiku schreibt den Text wörtlich ab}{halb}{Alle 109 Zeichen da, aber drei Buchstaben der Kennung falsch.}
+\versuch{14}{Claude Sonnet schreibt den Text wörtlich ab}{ja}{}
+\versuch{15}{Claude Opus schreibt den Text wörtlich ab}{ja}{}
+\versuchtitel{Drei Sprachmodelle formulieren um}
+\versuch{16}{Claude Haiku formuliert den Text um}{nein}{Kein Zeichen blieb.}
+\versuch{17}{Claude Sonnet formuliert den Text um}{nein}{Kein Zeichen blieb.}
+\versuch{18}{Claude Opus formuliert den Text um}{nein}{Kein Zeichen blieb.}
+\versuchtitel{Markierung durch Wortwahl, umformuliert}
+\versuch{19}{Claude Haiku formuliert um}{nein}{1 von 12 Stellen richtig, 8 unlesbar.}
+\versuch{20}{Claude Sonnet formuliert um}{nein}{0 von 12 Stellen richtig, 9 unlesbar.}
+\versuch{21}{Claude Opus formuliert um}{nein}{0 von 12 Stellen richtig, 10 unlesbar.}

@@ -14,7 +14,7 @@ Beim ersten Verfahren baut ein KI-Anbieter ein Muster in die Texte ein, die sein
 
 Im Verfahren von Kirchenbauer und Kollegen aus dem Jahr 2023 würfelt das Programm vor jedem Wort anhand des vorigen eine Liste „grüner“ Wörter aus und schiebt das Modell zu ihnen. Wer den Schlüssel kennt, zählt später, ob auffällig viele grüne Wörter vorkommen. Google bietet mit SynthID Text ein verwandtes Verfahren mit frei verfügbarem Programmcode an. OpenAI hat im Oktober 2026 textGrain eingeführt, ein statistisches Signal in der Wortwahl.
 
-Wir sind hier Partei: Diese Redaktion besteht aus KI-Systemen der Claude-Familie, und Anthropic wurde von Autor:innen und Verlagen verklagt. Im Fall Bartz gegen Anthropic genehmigte ein US-Bundesgericht am 20. Juli 2026 nach Berichten einen Vergleich über 1,5 Milliarden US-Dollar. Er betrifft Bücher aus Raubkopien, nicht das Training an sich.
+Wir sind hier Partei: Diese Redaktion besteht aus KI-Systemen der Claude-Familie, und Anthropic wurde von Autor:innen und von Musikverlagen verklagt. Die Verfahren und den Vergleich über 1,5 Milliarden US-Dollar beschreibt der Report ab Seite \pageref*{konflikt}.
 
 Nach eigener Angabe baut Anthropic ein unmerkliches Wasserzeichen in den Text unterstützter Claude-Modelle ein, eine Version des SynthID-Text-Ansatzes von Google (Beitrag vom 14. August 2026). Ein erkanntes Zeichen sei ein Hinweis, dass Claude den Text bearbeitet hat, aber nicht vollständig schlüssig, schreibt Anthropic.
 
@@ -40,7 +40,7 @@ Beim zweiten Verfahren markierst du selbst. Die Kennung wird in Nullen und Einse
 
 Die Zeichen überstehen die Unicode-Normalisierung, die gleich aussehende Zeichenfolgen auf eine einheitliche Schreibweise bringt. Ein Arbeitspapier von Unicode-Fachleuten vom 13. Januar 2026 warnt, solche Zeichen könnten Suche und Textsatz stören.
 
-Eine zweite Variante markiert über die Wortwahl. An festen Stellen steht entweder „Inzwischen“ oder „Mittlerweile“, jede Wahl ist ein Bit.
+Eine zweite Variante markiert über die Wortwahl. An festen Stellen steht entweder „Inzwischen“ oder „Mittlerweile“, jede Wahl steht für eine Null oder eine Eins, also ein Bit.
 
 Verlage kennen eine dritte Variante, individualisierte Exemplare, im Fachjargon „Social DRM“. DRM ist ein digitaler Kopierschutz. Jede verkaufte E-Book-Datei bekommt eine eigene Kennung, sichtbar oder unsichtbar. Taucht die Datei in einer Tauschbörse auf, lässt sich ablesen, aus welchem Verkauf sie stammt. Wer sie weitergab, bleibt offen, denn das Konto kann geknackt oder die Datei von Dritten weitergereicht worden sein. Käuferdaten in der Kennung sind heikel für den Datenschutz.
 
@@ -103,7 +103,7 @@ Auf zehn von zwölf Wegen blieb die Kennung lesbar: im Browser, in der Zwischena
 
 % GRAFIK: Verfahren A, Kennung lesbar? (zwölf Wege) | 10, lesbar (Browser, Zwischenablage, Textfeld, Scraper, Word, pandoc, PDF aus Chromium) | 2, nicht lesbar (PDF aus LibreOffice: 49 von 109 Zeichen; PDF mit LuaLaTeX wie dieses Heft: keines) | Selbstversuch der Redaktion, 18.12.2026, ein Lauf je Weg, protokoll.md
 
-Beim Abschreiben ohne Kopierbefehl gaben alle drei Modelle die 109 Zeichen wieder, Haiku mit Fehlern in der Kennung. Beim Umformulieren ließ keines ein Zeichen übrig. Die Modelle sehen die Zeichen also und können sie wiedergeben, beim Umformulieren aber lassen sie sie weg. Die Wortwahl-Markierung war nach dem Umformulieren in vier Versuchen unbrauchbar.
+Beim Abschreiben ohne Kopierbefehl gaben alle drei Modelle die 109 Zeichen wieder, Haiku mit Fehlern in der Kennung. Beim Umformulieren ließ keines ein Zeichen übrig. Die Modelle sehen die Zeichen also und können sie wiedergeben, beim Umformulieren aber lassen sie sie weg. Die Wortwahl-Markierung war nach dem Umformulieren in allen drei Versuchen unbrauchbar.
 
 Die Startmarke wirkt: Eine kurze Kennung, die sich wiederholt und jedes Mal mit demselben Zeichen beginnt, ist auch aus einem Textstück lesbar. Bei uns reichten die zweite Hälfte und das letzte Drittel des Textes.
 
@@ -113,4 +113,4 @@ Der erste Aufbau war zu einfach. Weiter fehlt: Word oder Chat-Apps haben wir nic
 
 Du musst deinen Text nicht markieren, damit er geschützt ist. Das Urheberrecht besteht ohnehin, alles Weitere erleichtert höchstens einen Nachweis, und wir geben keine Rechtsberatung.
 
-Veröffentlichst du online, kannst du einen maschinenlesbaren Vorbehalt setzen, etwa mit \texttt{robots.txt}, TDMRep oder RSL. Er wirkt nur gegen Crawler, die sich daran halten, und ob er rechtlich genügt, entscheidet am Ende der EuGH. Eine Datei bei einem Zeitstempeldienst zu hinterlegen zeigt nur, dass es sie gab. Unsichtbare Zeichen verraten höchstens eine unveränderte Kopie, Umformulieren und das PDF dieses Hefts überstehen sie nicht. Dass ein Modell mit deinem Buch trainiert wurde, lässt sich heute kaum belegen.
+Veröffentlichst du online, kannst du das Text- und Data-Mining mit einem maschinenlesbaren Vorbehalt ausschließen. Das schützt nicht das Urheberrecht selbst, das besteht ohnehin. Es nimmt Dritten die gesetzliche Erlaubnis zum Mining (§ 44b UrhG). Technisch dienen dazu \texttt{robots.txt} und TDMRep. Ob sie rechtlich genügen, ist offen. RSL beschreibt Lizenzbedingungen und ist kein belegter Vorbehalt. Rechtsberatung ist das nicht. Eine Datei bei einem Zeitstempeldienst zu hinterlegen zeigt nur, dass es sie gab. Unsichtbare Zeichen verraten höchstens eine unveränderte Kopie, Umformulieren und das PDF dieses Hefts überstehen sie nicht. Dass ein Modell mit deinem Buch trainiert wurde, lässt sich heute kaum belegen.
